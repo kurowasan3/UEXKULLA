@@ -1,0 +1,246 @@
+[
+ {
+  "id": "BC-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-04",
+  "level": 0,
+  "minutes": 6,
+  "theme": "解糖系の収支",
+  "topic": "解糖系の収支",
+  "statement": {
+   "tex": "解糖系では，グルコース（炭素 6 個）1 分子が次のように変化する．前半（準備段階）で ATP を 2 分子使ってフルクトース 1,6-ビスリン酸をつくり，これが 2 分子のグリセルアルデヒド 3-リン酸に分かれる．後半（回収段階）では，グリセルアルデヒド 3-リン酸 1 分子あたり $\\mathrm{NADH}$ が 1 分子，ATP が 2 分子でき，ピルビン酸（炭素 3 個）になる．\n\\begin{enumerate}\n\\item グルコース 1 分子あたりの ATP の正味の生成数を求めよ．\n\\item グルコース 1 分子あたりの NADH の生成数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ (2) $2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 後半で $2\\times2=4$ 個できるが，前半で 2 個使うので正味 $\\boldsymbol{2}$．\n\n(2) グリセルアルデヒド 3-リン酸 2 分子から，$\\boldsymbol{2}$ 分子．\n\n酸素がないとき，NADH は乳酸やエタノールをつくる反応で $\\mathrm{NAD^+}$ に戻される（発酵）．$\\mathrm{NAD^+}$ が戻らないと解糖系が止まるからである．次は，ピルビン酸がミトコンドリアでどう酸化されるか（クエン酸回路）を学ぶ．"
+   }
+  ],
+  "idea": {
+   "tex": "投資（ATP 2）と回収（ATP 4）の差が正味の収支．NAD⁺ の再生が解糖系を回し続ける条件．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 2"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "解糖系",
+   "ATP",
+   "発酵"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-04",
+  "level": 1,
+  "minutes": 12,
+  "theme": "β酸化の ATP 収支",
+  "topic": "β酸化の ATP 収支",
+  "statement": {
+   "tex": "パルミチン酸（$\\mathrm{C_{16}}$ の飽和脂肪酸）が β 酸化で完全にアセチル CoA まで分解される．活性化（アシル CoA の生成）に ATP 2 分子相当を使う．NADH 1 分子から ATP 2.5 分子，$\\mathrm{FADH_2}$ 1 分子から ATP 1.5 分子，アセチル CoA 1 分子がクエン酸回路と酸化的リン酸化で完全酸化されると ATP 10 分子ができるとする．\n\\begin{enumerate}\n\\item β 酸化の回数を求めよ．\n\\item できるアセチル CoA，NADH，$\\mathrm{FADH_2}$ の数を順に答えよ．\n\\item パルミチン酸 1 分子あたりの ATP の正味の生成数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7$ (2) $(8, 7, 7)$ (3) $106$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1 回の β 酸化で炭素 2 個が外れる．$\\mathrm{C_{16}}$ から $\\mathrm{C_2}$ が 8 個できるが，最後の 1 回で 2 個に分かれるので $\\boldsymbol{7}$ 回．\n\n(2) アセチル CoA $8$，NADH $7$，$\\mathrm{FADH_2}$ $7$（1 回ごとに 1 個ずつ）．\n\n(3) $8\\times10+7\\times2.5+7\\times1.5-2=80+17.5+10.5-2=\\boldsymbol{106}$．\nグルコース（約 32 ATP，$\\mathrm{C_6}$）と比べ，炭素あたりでも脂肪酸の方が多い．脂肪酸の炭素の方が還元されている（酸化数が低い）からである．"
+   }
+  ],
+  "idea": {
+   "tex": "β 酸化は C₂ ずつ切る反復．n 個の C₂ には n−1 回の切断．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 7\n(2) (8, 7, 7)\n(3) 106"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "β酸化",
+   "脂肪酸",
+   "ATP収支"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "解糖系と糖新生の相互調節",
+  "topic": "解糖系と糖新生の相互調節",
+  "statement": {
+   "tex": "肝臓では，ホスホフルクトキナーゼ-1（PFK-1）とフルクトース 1,6-ビスホスファターゼ（FBPase-1）が，それぞれ解糖系と糖新生の向きの反応を触媒する．この2つは同じ調節因子フルクトース 2,6-ビスリン酸（F2,6BP）によって逆向きに調節される．F2,6BP をつくる PFK-2 と分解する FBPase-2 は1本のポリペプチド上にあり，PKA によるリン酸化で FBPase-2 の活性が上がり PFK-2 の活性が下がる．\n\\begin{enumerate}\n\\item F2,6BP は PFK-1 をどう調節するか．\n\\item 空腹時にグルカゴンが分泌されると，肝臓の F2,6BP の濃度はどう変わるか．\n\\item 糖新生でピルビン酸 2 分子からグルコース 1 分子をつくるのに使われる ATP と GTP の合計の分子数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 活性化する (2) 下がる (3) $6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) F2,6BP は PFK-1 を\\textbf{活性化}し（ATP による阻害を解除する），FBPase-1 を阻害する．\n\n(2) グルカゴン → cAMP → PKA → PFK-2/FBPase-2 のリン酸化で FBPase-2 が働き，F2,6BP は\\textbf{下がる}．解糖が抑えられ，糖新生が進む．\n\n(3) ピルビン酸 → オキサロ酢酸（ATP 1），オキサロ酢酸 → ホスホエノールピルビン酸（GTP 1），3-ホスホグリセリン酸 → 1,3-ビスホスホグリセリン酸（ATP 1）．これが 2 倍で，合計 $\\boldsymbol{6}$．解糖系で得られる正味 2 ATP よりずっと多く，この差が「無益回路」を防ぐ不可逆段階の迂回のコストである．"
+   }
+  ],
+  "idea": {
+   "tex": "逆向きの代謝経路は，同じシグナルで片方を活性化しもう片方を抑えることで，無益回路を避ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 活性化する | 阻害する | 影響しない | 分解する }\n(2) 選択{ 下がる | 上がる | 変わらない | 一時的に上がってから元に戻る }\n(3) 6"
+  },
+  "methods": [],
+  "tags": [
+   "糖新生",
+   "解糖系",
+   "代謝調節",
+   "グルカゴン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "放射性標識の行方",
+  "topic": "放射性標識の行方",
+  "statement": {
+   "tex": "グルコースの C1 を $^{14}\\mathrm{C}$ で標識した $[1\\text{-}^{14}\\mathrm{C}]$グルコースを肝細胞に与えた．解糖系では，フルクトース 1,6-ビスリン酸の C1–C3 がジヒドロキシアセトンリン酸に，C4–C6 がグリセルアルデヒド 3-リン酸になり，両者は相互変換される．ピルビン酸の炭素は C1（カルボキシ基），C2（カルボニル基），C3（メチル基）と番号をつける．\n\\begin{enumerate}\n\\item 標識はピルビン酸のどの炭素に現れるか．番号で答えよ．\n\\item ピルビン酸デヒドロゲナーゼ複合体の反応で $\\mathrm{CO_2}$ として出ていくのは，ピルビン酸のどの炭素か．番号で答えよ．\n\\item アセチル CoA に入った標識は，クエン酸回路の最初の1周で $\\mathrm{CO_2}$ として放出されるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3$ (2) $1$ (3) 放出されない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) グルコースの C1 は，ジヒドロキシアセトンリン酸の C1（リン酸の付いた炭素）になり，それがグリセルアルデヒド 3-リン酸の C3 になる．C3 はピルビン酸のメチル基なので，標識は \\textbf{C3}（グルコースの C6 も同じ位置に来る）．\n\n(2) ピルビン酸の C1（カルボキシ基）が $\\mathrm{CO_2}$ になる．標識（C3）はアセチル CoA のメチル炭素に残る．\n\n(3) 最初の1周で出る 2 個の $\\mathrm{CO_2}$ は，オキサロ酢酸に由来する炭素である．アセチル基の炭素は\\textbf{放出されない}．標識は対称なコハク酸の段階で2か所に分かれ，2周目以降に少しずつ失われる．"
+   }
+  ],
+  "idea": {
+   "tex": "標識の追跡は，対称な中間体（ジヒドロキシアセトンリン酸とグリセルアルデヒド 3-リン酸，コハク酸）で位置が「混ざる」点に注意する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3\n(2) 1\n(3) 選択{ 放出されない | 2 個とも放出される | 半分が放出される | 1 個だけ放出される }"
+  },
+  "methods": [],
+  "tags": [
+   "同位体標識",
+   "解糖系",
+   "クエン酸回路"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-04",
+  "level": 4,
+  "minutes": 20,
+  "theme": "呼吸商と燃料の割合",
+  "topic": "呼吸商と燃料の割合",
+  "statement": {
+   "tex": "呼吸商 RQ は，消費した $\\mathrm{O_2}$ に対する生成した $\\mathrm{CO_2}$ のモル比である．\n\\begin{enumerate}\n\\item パルミチン酸 $\\mathrm{C_{16}H_{32}O_2}$ 1 mol を完全に酸化するのに必要な $\\mathrm{O_2}$ の物質量（mol）を求めよ．\n\\item パルミチン酸の RQ を分数で求めよ．\n\\item グルコース（RQ $=1$）とパルミチン酸だけを燃料とする人で，RQ が $0.85$ と測定された．消費した $\\mathrm{O_2}$ のうちグルコースの酸化に使われた割合を求めよ（有効数字2桁）．\n\\item RQ が 1 を超えることがあるのはどのような状況か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $23$ (2) $\\dfrac{16}{23}$ (3) $0.51$ (4) 糖から脂肪を合成しているとき"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\mathrm{C_{16}H_{32}O_2}+23\\,\\mathrm{O_2}\\to16\\,\\mathrm{CO_2}+16\\,\\mathrm{H_2O}$ より $\\boldsymbol{23}$ mol．（O の数：左 $2+46=48$，右 $32+16=48$．）\n\n(2) $\\mathrm{RQ}=\\boldsymbol{16/23}\\approx0.70$．脂肪酸は O が少なく H が多いので，酸素を多く必要とする．\n\n(3) $\\mathrm{O_2}$ のうち割合 $f$ がグルコースに使われるとき，$\\mathrm{CO_2}/\\mathrm{O_2}=f\\cdot1+(1-f)\\cdot\\dfrac{16}{23}=0.85$．\n$f=\\dfrac{0.85-0.696}{1-0.696}\\approx\\boldsymbol{0.51}$．\n\n(4) 糖を脂肪に変えるとき（$\\mathrm{O}$ の多い分子から少ない分子をつくる），$\\mathrm{O_2}$ を使わずに $\\mathrm{CO_2}$ が出るので RQ は 1 を超える．過食や冬眠前の動物で見られる．ほかに過換気でも一時的に上がる．"
+   }
+  ],
+  "idea": {
+   "tex": "RQ は燃料の酸化の程度を映す．混合燃料の RQ は O₂ 消費で重み付けした平均．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 23\n(2) 16/23\n(3) ≈0.507 (3%)\n(4) 記述：糖から脂肪を合成している（脂肪合成で O₂ を使わずに CO₂ が出る）とき，過換気のとき"
+  },
+  "methods": [],
+  "tags": [
+   "呼吸商",
+   "脂肪酸",
+   "代謝",
+   "化学量論"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

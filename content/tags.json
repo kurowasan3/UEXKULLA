@@ -1,0 +1,270 @@
+{
+ "schema": "lemma.tags/1",
+ "note": "正規名（name）と別名（aliases）。別名や表記ゆれのタグは、アプリでは正規名で表示・検索される。このファイルは手で直してよい（tools/tags.py は既存の項目を消さない）。count は自動で更新される。",
+ "tags": [
+  {
+   "name": "ATP",
+   "count": 3
+  },
+  {
+   "name": "ATP合成酵素",
+   "count": 3
+  },
+  {
+   "name": "自由エネルギー",
+   "count": 3
+  },
+  {
+   "name": "解糖系",
+   "count": 3
+  },
+  {
+   "name": "P/O比",
+   "count": 2
+  },
+  {
+   "name": "アミノ酸",
+   "count": 2
+  },
+  {
+   "name": "ミカエリス＝メンテン",
+   "count": 2
+  },
+  {
+   "name": "ミトコンドリア",
+   "count": 2
+  },
+  {
+   "name": "化学浸透説",
+   "count": 2
+  },
+  {
+   "name": "呼吸調節",
+   "count": 2
+  },
+  {
+   "name": "脂肪酸",
+   "count": 2
+  },
+  {
+   "name": "電子伝達系",
+   "count": 2
+  },
+  {
+   "name": "1分子生物物理",
+   "count": 1
+  },
+  {
+   "name": "ADP/O比",
+   "count": 1
+  },
+  {
+   "name": "ATP収支",
+   "count": 1
+  },
+  {
+   "name": "kcat",
+   "count": 1
+  },
+  {
+   "name": "kcat/Km",
+   "count": 1
+  },
+  {
+   "name": "pKa",
+   "count": 1
+  },
+  {
+   "name": "αヘリックス",
+   "count": 1
+  },
+  {
+   "name": "β酸化",
+   "count": 1
+  },
+  {
+   "name": "キモトリプシン",
+   "count": 1
+  },
+  {
+   "name": "クエン酸回路",
+   "count": 1
+  },
+  {
+   "name": "グルカゴン",
+   "count": 1
+  },
+  {
+   "name": "タンパク質の安定性",
+   "count": 1
+  },
+  {
+   "name": "バースト",
+   "count": 1
+  },
+  {
+   "name": "ヒルの式",
+   "count": 1
+  },
+  {
+   "name": "プロトン",
+   "count": 1
+  },
+  {
+   "name": "プロトン駆動力",
+   "count": 1
+  },
+  {
+   "name": "ヘモグロビン",
+   "count": 1
+  },
+  {
+   "name": "ヘンダーソン＝ハッセルバルヒの式",
+   "count": 1
+  },
+  {
+   "name": "ボーア効果",
+   "count": 1
+  },
+  {
+   "name": "ラインウィーバー＝バーク",
+   "count": 1
+  },
+  {
+   "name": "リン酸化ポテンシャル",
+   "count": 1
+  },
+  {
+   "name": "二次構造",
+   "count": 1
+  },
+  {
+   "name": "代謝",
+   "count": 1
+  },
+  {
+   "name": "代謝調節",
+   "count": 1
+  },
+  {
+   "name": "低温変性",
+   "count": 1
+  },
+  {
+   "name": "共役反応",
+   "count": 1
+  },
+  {
+   "name": "分子モーター",
+   "count": 1
+  },
+  {
+   "name": "前定常状態",
+   "count": 1
+  },
+  {
+   "name": "化学量論",
+   "count": 1
+  },
+  {
+   "name": "協同性",
+   "count": 1
+  },
+  {
+   "name": "反応の向き",
+   "count": 1
+  },
+  {
+   "name": "同位体標識",
+   "count": 1
+  },
+  {
+   "name": "呼吸商",
+   "count": 1
+  },
+  {
+   "name": "平衡定数",
+   "count": 1
+  },
+  {
+   "name": "拡散律速",
+   "count": 1
+  },
+  {
+   "name": "水素結合",
+   "count": 1
+  },
+  {
+   "name": "熱力学",
+   "count": 1
+  },
+  {
+   "name": "特異性定数",
+   "count": 1
+  },
+  {
+   "name": "疎水性相互作用",
+   "count": 1
+  },
+  {
+   "name": "発酵",
+   "count": 1
+  },
+  {
+   "name": "競合阻害",
+   "count": 1
+  },
+  {
+   "name": "等電点",
+   "count": 1
+  },
+  {
+   "name": "糖新生",
+   "count": 1
+  },
+  {
+   "name": "結合変化機構",
+   "count": 1
+  },
+  {
+   "name": "脱共役",
+   "count": 1
+  },
+  {
+   "name": "酵素反応機構",
+   "count": 1
+  },
+  {
+   "name": "酵素阻害",
+   "count": 1
+  },
+  {
+   "name": "酸化還元電位",
+   "count": 1
+  },
+  {
+   "name": "酸素電極",
+   "count": 1
+  },
+  {
+   "name": "阻害剤",
+   "count": 1
+  },
+  {
+   "name": "阻害定数",
+   "count": 1
+  },
+  {
+   "name": "電子伝達",
+   "count": 1
+  },
+  {
+   "name": "電荷",
+   "count": 1
+  },
+  {
+   "name": "阻害",
+   "count": 0
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+[
+ {
+  "id": "BC-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 0,
+  "minutes": 6,
+  "theme": "ミカエリス＝メンテン式を使う",
+  "topic": "ミカエリス＝メンテン式を使う",
+  "statement": {
+   "tex": "酵素反応の初速度 $v$ は，基質濃度 $[S]$ に対してミカエリス＝メンテン式\n\\[ v = \\frac{V_{\\max}[S]}{K_m+[S]} \\]\nに従う．ある酵素で $V_{\\max}=60\\,\\mu\\mathrm{M/min}$，$K_m=2.0\\,\\mathrm{mM}$ であった．\n\\begin{enumerate}\n\\item $[S]=2.0\\,\\mathrm{mM}$ のときの $v$ を求めよ．\n\\item $v=48\\,\\mu\\mathrm{M/min}$ となる $[S]$（mM）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $30\\,\\mu\\mathrm{M/min}$ (2) $8.0\\,\\mathrm{mM}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[S]=K_m$ のとき $v=V_{\\max}/2=\\boldsymbol{30\\,\\mu\\mathrm{M/min}}$．これが $K_m$ の意味（半分の速度を与える基質濃度）である．\n\n(2) $v/V_{\\max}=0.8$ より $[S]/(K_m+[S])=0.8$，$[S]=4K_m=\\boldsymbol{8.0\\,\\mathrm{mM}}$．速度を 50\\,\\% から 80\\,\\% に上げるのに基質は4倍要る．飽和に近づくほど効きにくい．"
+   }
+  ],
+  "idea": {
+   "tex": "[S]=Km で半分の速度．v/Vmax=f のとき [S]=f/(1-f)·Km．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) v [μM/min]：30\n(2) [S] [mM]：8"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ミカエリス＝メンテン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ラインウィーバー＝バークプロットと代謝回転数",
+  "topic": "ラインウィーバー＝バークプロットと代謝回転数",
+  "statement": {
+   "tex": "ある酵素の $1/v$ を $1/[S]$ に対してプロットすると直線になり，縦軸切片が $0.020\\,\\mathrm{min/\\mu M}$，横軸切片が $-0.25\\,\\mathrm{mM^{-1}}$ であった．酵素の全濃度は $[E]_0=10\\,\\mathrm{nM}$ である．\n\\begin{enumerate}\n\\item $V_{\\max}$（$\\mu$M/min）を求めよ．\n\\item $K_m$（mM）を求めよ．\n\\item 代謝回転数 $k_{\\mathrm{cat}}$（$\\mathrm{s^{-1}}$）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $50\\,\\mu\\mathrm{M/min}$ (2) $4.0\\,\\mathrm{mM}$ (3) $k_{\\mathrm{cat}}\\approx83\\,\\mathrm{s^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "両逆数をとると $\\dfrac1v=\\dfrac{K_m}{V_{\\max}}\\dfrac1{[S]}+\\dfrac1{V_{\\max}}$．\n\n(1) 縦軸切片 $=1/V_{\\max}$ より $V_{\\max}=\\boldsymbol{50\\,\\mu\\mathrm{M/min}}$．\n\n(2) 横軸切片 $=-1/K_m$ より $K_m=\\boldsymbol{4.0\\,\\mathrm{mM}}$．\n\n(3) $k_{\\mathrm{cat}}=V_{\\max}/[E]_0 = (50\\,\\mu\\mathrm{M/min})/(0.010\\,\\mu\\mathrm{M}) = 5000\\,\\mathrm{min^{-1}}\\approx\\boldsymbol{83\\,\\mathrm{s^{-1}}}$．\n\nラインウィーバー＝バークプロットは低い $[S]$ の点（誤差の大きい点）を強調してしまうので，実際の解析では非線形最小二乗でのあてはめが望ましい．"
+   }
+  ],
+  "idea": {
+   "tex": "両逆数プロットの切片から 1/Vmax と −1/Km が読める．kcat は Vmax を酵素濃度で割る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V_max [μM/min]：50\n(2) K_m [mM]：4\n(3) k_cat [1/s]：≈83.3"
+  },
+  "methods": [],
+  "tags": [
+   "ミカエリス＝メンテン",
+   "ラインウィーバー＝バーク",
+   "kcat"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 2,
+  "minutes": 15,
+  "theme": "阻害様式の判定と阻害定数",
+  "topic": "阻害様式の判定と阻害定数",
+  "statement": {
+   "tex": "ある酵素の速度を，阻害剤 I なしと I $=2.0\\,\\mu\\mathrm{M}$ 存在下で測定し，ミカエリス＝メンテン式であてはめた．\n\\begin{tabular}{lcc}\n & $V_{\\max}$（$\\mu$M/s） & $K_m$（mM） \\\\\nI なし & 12 & 0.50 \\\\\nI $=2.0\\,\\mu$M & 12 & 1.5\n\\end{tabular}\n\\begin{enumerate}\n\\item 阻害の様式を答えよ．\n\\item 阻害定数 $K_i$（$\\mu$M）を求めよ．\n\\item $[S]=0.50\\,\\mathrm{mM}$ のとき，この阻害剤によって速度は何分の一になるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 競合阻害 (2) $K_i=1.0\\,\\mu\\mathrm{M}$ (3) $\\dfrac12$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V_{\\max}$ が変わらず，見かけの $K_m$ だけが大きくなるので\\textbf{競合阻害}（基質と同じ部位を奪い合う）．高い $[S]$ では阻害が打ち消される．\n\n(2) 競合阻害では $K_m^{\\mathrm{app}}=K_m(1+[I]/K_i)$．$1.5/0.50=3=1+2.0/K_i$ より $K_i=\\boldsymbol{1.0\\,\\mu\\mathrm{M}}$．\n\n(3) 阻害なし：$v=12\\times0.5/(0.5+0.5)=6.0$．阻害あり：$v=12\\times0.5/(1.5+0.5)=3.0$．よって $\\boldsymbol{1/2}$．\n\n不競合阻害なら $V_{\\max}$ と $K_m$ が同じ割合で下がり，混合型なら両方が変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "Vmax 不変・Km 増加は競合阻害．Km の倍率が 1+[I]/Ki．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 競合阻害 | 不競合阻害 | 非競合阻害（純粋な混合型） | 不可逆阻害 }\n(2) K_i [μM]：1\n(3) 1/2"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "酵素阻害",
+   "競合阻害",
+   "阻害定数"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "基質特異性と kcat/Km",
+  "topic": "基質特異性と kcat/Km",
+  "statement": {
+   "tex": "1つの酵素に2種類の基質 A，B が同時に存在し，同じ活性部位を競合する．それぞれ単独ではミカエリス＝メンテン式に従い，$k_{\\mathrm{cat}}$ と $K_m$ は次のとおり．\n\\begin{tabular}{lcc}\n & $k_{\\mathrm{cat}}$（$\\mathrm{s^{-1}}$） & $K_m$（$\\mu$M） \\\\\nA & 200 & 400 \\\\\nB & 10 & 5\n\\end{tabular}\n\\begin{enumerate}\n\\item A と B の特異性定数 $k_{\\mathrm{cat}}/K_m$ の比 $(k_{\\mathrm{cat}}/K_m)_A/(k_{\\mathrm{cat}}/K_m)_B$ を求めよ．\n\\item $[A]=[B]$ の混合物で，A と B が反応する速度の比 $v_A/v_B$ を求めよ（濃度の大きさによらないことを示せ）．\n\\item 拡散律速の酵素では $k_{\\mathrm{cat}}/K_m$（$\\mathrm{M^{-1}s^{-1}}$）はおよそどの程度か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac14$ (2) $\\dfrac{v_A}{v_B}=\\dfrac14$ (3) $10^{8}$〜$10^{9}\\,\\mathrm{M^{-1}s^{-1}}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A：$200/400=0.5\\,\\mu\\mathrm{M^{-1}s^{-1}}$，B：$10/5=2\\,\\mu\\mathrm{M^{-1}s^{-1}}$．比は $\\boldsymbol{1/4}$．\n\n(2) 競合する2基質では，遊離酵素 $[E]$ が共通なので\n\\[ v_A = \\frac{k_{\\mathrm{cat},A}}{K_{m,A}}[E][A],\\qquad v_B = \\frac{k_{\\mathrm{cat},B}}{K_{m,B}}[E][B] \\]\nとなり，$\\dfrac{v_A}{v_B}=\\dfrac{(k_{\\mathrm{cat}}/K_m)_A[A]}{(k_{\\mathrm{cat}}/K_m)_B[B]}$．$[A]=[B]$ なら $\\boldsymbol{1/4}$ で，飽和しているかどうかによらない．$k_{\\mathrm{cat}}$ の大きい A の方が「遅く」処理される．\n\n(3) 基質と酵素の出会いの速度で上限が決まり，$k_{\\mathrm{cat}}/K_m\\sim\\boldsymbol{10^{8}\\text{〜}10^{9}}\\,\\mathrm{M^{-1}s^{-1}}$（トリオースリン酸イソメラーゼなど）．"
+   }
+  ],
+  "idea": {
+   "tex": "競合する基質の間の選択性を決めるのは kcat でも Km でもなく kcat/Km．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/4\n(2) v_A/v_B：1/4\n(3) 選択{ $10^{8}$〜$10^{9}$ | $10^{3}$〜$10^{4}$ | $10^{5}$〜$10^{6}$ | $10^{11}$〜$10^{12}$ }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "kcat/Km",
+   "特異性定数",
+   "拡散律速"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 4,
+  "minutes": 30,
+  "theme": "前定常状態のバースト速度論",
+  "topic": "前定常状態のバースト速度論",
+  "statement": {
+   "tex": "キモトリプシンによるエステル基質 S の加水分解は\n\\[ \\mathrm{E+S}\\ \\rightleftharpoons\\ \\mathrm{ES}\\ \\xrightarrow{k_2}\\ \\mathrm{EA}+\\mathrm{P_1}\\ \\xrightarrow{k_3}\\ \\mathrm{E}+\\mathrm{P_2} \\]\n（EA はアシル酵素中間体）で表される．基質が十分に多く，ES の形成は速くて ES の濃度はすぐに $[E]_0$ と見なせるとする（$k_2,k_3$ だけが律速に関わる）．$k_2=100\\,\\mathrm{s^{-1}}$，$k_3=1.0\\,\\mathrm{s^{-1}}$ とする．\n\\begin{enumerate}\n\\item 定常状態での $k_{\\mathrm{cat}}$ を $k_2,k_3$ で表し，値を求めよ．\n\\item $\\mathrm{P_1}$ の生成量は $[P_1](t)=\\pi\\left(1-e^{-k_b t}\\right)+k_{\\mathrm{cat}}[E]_0\\,t$ の形になる．$k_b$ を $k_2,k_3$ で表せ．\n\\item バーストの振幅は $\\pi=[E]_0\\left(\\dfrac{k_2}{k_2+k_3}\\right)^2$ となる．$\\pi/[E]_0$ の値を求めよ．\n\\item この実験から活性のある酵素の濃度を求められる理由を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $k_{\\mathrm{cat}}=\\dfrac{k_2k_3}{k_2+k_3}\\approx0.99\\,\\mathrm{s^{-1}}$ (2) $k_b=k_2+k_3$ (3) $0.98$ (4) 振幅がほぼ活性部位の数に等しい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "ES（濃度 $x$）と EA（濃度 $y$）について，$x+y=[E]_0$，$\\dot y=k_2x-k_3y$．\n\n(1) 定常状態 $\\dot y=0$ で $y=\\dfrac{k_2}{k_2+k_3}[E]_0$，$v=k_3y$ より\n\\[ \\boldsymbol{k_{\\mathrm{cat}}=\\frac{k_2k_3}{k_2+k_3}}=\\frac{100}{101}\\approx\\boldsymbol{0.99\\,\\mathrm{s^{-1}}}. \\]\n遅い段階（脱アシル化 $k_3$）でほぼ決まる．\n\n(2) $\\dot y = k_2[E]_0-(k_2+k_3)y$ なので $y$ は速度定数 $\\boldsymbol{k_b=k_2+k_3}$ で定常値に近づく．$\\mathrm{P_1}$ は $k_2x$ の速さで出るので，積分すると問題文の形になる．\n\n(3) $\\pi/[E]_0=(100/101)^2\\approx\\boldsymbol{0.98}$．\n\n(4) $k_2\\gg k_3$ では，最初の1回転分の $\\mathrm{P_1}$ が一気に出て（バースト），その後は遅い定常速度になる．\\textbf{バーストの振幅がほぼ活性部位の数に等しい}ので，活性部位滴定として使える（タンパク質量からの濃度は失活した酵素も含んでしまう）．"
+   }
+  ],
+  "idea": {
+   "tex": "共有結合中間体を経る反応では，速い前段と遅い後段の差が「バースト」として見え，速度定数を個別に読み出せる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) k_cat [1/s]：≈0.990 (1%)\n(2) k_2+k_3\n(3) ≈0.980 (1%)\n(4) 記述：k₂≫k₃ では最初の1回転分の P₁ が一気に出るので，振幅≈活性部位の濃度（活性部位滴定）"
+  },
+  "methods": [],
+  "tags": [
+   "前定常状態",
+   "バースト",
+   "酵素反応機構",
+   "キモトリプシン"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

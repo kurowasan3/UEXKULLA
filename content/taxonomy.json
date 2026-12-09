@@ -1,0 +1,490 @@
+{
+ "schema": "lemma.taxonomy/1",
+ "note": "分野ID（key）は一度決めたら変えない・再利用しない。分野を消すときは retiredNumbers に番号を移す。並びは order。",
+ "subjects": [
+  {
+   "id": "BC",
+   "name": "生化学"
+  },
+  {
+   "id": "MB",
+   "name": "分子生物学"
+  },
+  {
+   "id": "CB",
+   "name": "細胞生物学"
+  },
+  {
+   "id": "GE",
+   "name": "遺伝学"
+  },
+  {
+   "id": "DB",
+   "name": "発生生物学"
+  },
+  {
+   "id": "NS",
+   "name": "神経科学"
+  },
+  {
+   "id": "PH",
+   "name": "動物生理学"
+  },
+  {
+   "id": "PL",
+   "name": "植物生理学"
+  },
+  {
+   "id": "IM",
+   "name": "免疫学"
+  },
+  {
+   "id": "MI",
+   "name": "微生物学"
+  },
+  {
+   "id": "EV",
+   "name": "進化学"
+  },
+  {
+   "id": "EC",
+   "name": "生態学"
+  },
+  {
+   "id": "BI",
+   "name": "生物統計とバイオインフォマティクス"
+  },
+  {
+   "id": "QB",
+   "name": "数理生物学"
+  },
+  {
+   "id": "X",
+   "name": "融合"
+  }
+ ],
+ "fields": [
+  {
+   "key": "BC-01",
+   "subject": "生化学",
+   "name": "タンパク質の構造と機能",
+   "idPrefix": "BC-01",
+   "order": 1
+  },
+  {
+   "key": "BC-02",
+   "subject": "生化学",
+   "name": "酵素反応速度論",
+   "idPrefix": "BC-02",
+   "order": 2
+  },
+  {
+   "key": "BC-03",
+   "subject": "生化学",
+   "name": "生体エネルギー論",
+   "idPrefix": "BC-03",
+   "order": 3
+  },
+  {
+   "key": "BC-04",
+   "subject": "生化学",
+   "name": "糖・脂質・アミノ酸の代謝",
+   "idPrefix": "BC-04",
+   "order": 4
+  },
+  {
+   "key": "BC-05",
+   "subject": "生化学",
+   "name": "電子伝達と酸化的リン酸化",
+   "idPrefix": "BC-05",
+   "order": 5
+  },
+  {
+   "key": "MB-01",
+   "subject": "分子生物学",
+   "name": "DNAの構造と複製",
+   "idPrefix": "MB-01",
+   "order": 6
+  },
+  {
+   "key": "MB-02",
+   "subject": "分子生物学",
+   "name": "変異とDNA修復",
+   "idPrefix": "MB-02",
+   "order": 7
+  },
+  {
+   "key": "MB-03",
+   "subject": "分子生物学",
+   "name": "転写とその制御",
+   "idPrefix": "MB-03",
+   "order": 8
+  },
+  {
+   "key": "MB-04",
+   "subject": "分子生物学",
+   "name": "RNAプロセシングと翻訳",
+   "idPrefix": "MB-04",
+   "order": 9
+  },
+  {
+   "key": "MB-05",
+   "subject": "分子生物学",
+   "name": "エピジェネティクスとクロマチン",
+   "idPrefix": "MB-05",
+   "order": 10
+  },
+  {
+   "key": "MB-06",
+   "subject": "分子生物学",
+   "name": "分子生物学の実験手法",
+   "idPrefix": "MB-06",
+   "order": 11
+  },
+  {
+   "key": "CB-01",
+   "subject": "細胞生物学",
+   "name": "生体膜と膜輸送",
+   "idPrefix": "CB-01",
+   "order": 12
+  },
+  {
+   "key": "CB-02",
+   "subject": "細胞生物学",
+   "name": "細胞内膜系とタンパク質の輸送",
+   "idPrefix": "CB-02",
+   "order": 13
+  },
+  {
+   "key": "CB-03",
+   "subject": "細胞生物学",
+   "name": "細胞骨格と細胞運動",
+   "idPrefix": "CB-03",
+   "order": 14
+  },
+  {
+   "key": "CB-04",
+   "subject": "細胞生物学",
+   "name": "細胞周期と細胞分裂",
+   "idPrefix": "CB-04",
+   "order": 15
+  },
+  {
+   "key": "CB-05",
+   "subject": "細胞生物学",
+   "name": "細胞シグナル伝達",
+   "idPrefix": "CB-05",
+   "order": 16
+  },
+  {
+   "key": "CB-06",
+   "subject": "細胞生物学",
+   "name": "細胞死とがん",
+   "idPrefix": "CB-06",
+   "order": 17
+  },
+  {
+   "key": "GE-01",
+   "subject": "遺伝学",
+   "name": "メンデル遺伝とその拡張",
+   "idPrefix": "GE-01",
+   "order": 18
+  },
+  {
+   "key": "GE-02",
+   "subject": "遺伝学",
+   "name": "連鎖と組換え",
+   "idPrefix": "GE-02",
+   "order": 19
+  },
+  {
+   "key": "GE-03",
+   "subject": "遺伝学",
+   "name": "相補性検定と遺伝子の相互作用",
+   "idPrefix": "GE-03",
+   "order": 20
+  },
+  {
+   "key": "GE-04",
+   "subject": "遺伝学",
+   "name": "量的遺伝と遺伝率",
+   "idPrefix": "GE-04",
+   "order": 21
+  },
+  {
+   "key": "GE-05",
+   "subject": "遺伝学",
+   "name": "ヒト遺伝学と連鎖解析",
+   "idPrefix": "GE-05",
+   "order": 22
+  },
+  {
+   "key": "GE-06",
+   "subject": "遺伝学",
+   "name": "細菌とファージの遺伝学",
+   "idPrefix": "GE-06",
+   "order": 23
+  },
+  {
+   "key": "DB-01",
+   "subject": "発生生物学",
+   "name": "受精と初期発生",
+   "idPrefix": "DB-01",
+   "order": 24
+  },
+  {
+   "key": "DB-02",
+   "subject": "発生生物学",
+   "name": "体軸形成とパターン形成",
+   "idPrefix": "DB-02",
+   "order": 25
+  },
+  {
+   "key": "DB-03",
+   "subject": "発生生物学",
+   "name": "誘導と形態形成",
+   "idPrefix": "DB-03",
+   "order": 26
+  },
+  {
+   "key": "DB-04",
+   "subject": "発生生物学",
+   "name": "幹細胞と器官形成",
+   "idPrefix": "DB-04",
+   "order": 27
+  },
+  {
+   "key": "DB-05",
+   "subject": "発生生物学",
+   "name": "植物の発生",
+   "idPrefix": "DB-05",
+   "order": 28
+  },
+  {
+   "key": "NS-01",
+   "subject": "神経科学",
+   "name": "膜電位と活動電位",
+   "idPrefix": "NS-01",
+   "order": 29
+  },
+  {
+   "key": "NS-02",
+   "subject": "神経科学",
+   "name": "シナプス伝達",
+   "idPrefix": "NS-02",
+   "order": 30
+  },
+  {
+   "key": "NS-03",
+   "subject": "神経科学",
+   "name": "感覚系と神経回路",
+   "idPrefix": "NS-03",
+   "order": 31
+  },
+  {
+   "key": "NS-04",
+   "subject": "神経科学",
+   "name": "学習・記憶と可塑性",
+   "idPrefix": "NS-04",
+   "order": 32
+  },
+  {
+   "key": "PH-01",
+   "subject": "動物生理学",
+   "name": "筋収縮",
+   "idPrefix": "PH-01",
+   "order": 33
+  },
+  {
+   "key": "PH-02",
+   "subject": "動物生理学",
+   "name": "循環と呼吸",
+   "idPrefix": "PH-02",
+   "order": 34
+  },
+  {
+   "key": "PH-03",
+   "subject": "動物生理学",
+   "name": "腎臓と体液の調節",
+   "idPrefix": "PH-03",
+   "order": 35
+  },
+  {
+   "key": "PH-04",
+   "subject": "動物生理学",
+   "name": "内分泌と恒常性",
+   "idPrefix": "PH-04",
+   "order": 36
+  },
+  {
+   "key": "PL-01",
+   "subject": "植物生理学",
+   "name": "光合成と炭素固定",
+   "idPrefix": "PL-01",
+   "order": 37
+  },
+  {
+   "key": "PL-02",
+   "subject": "植物生理学",
+   "name": "水と養分の輸送",
+   "idPrefix": "PL-02",
+   "order": 38
+  },
+  {
+   "key": "PL-03",
+   "subject": "植物生理学",
+   "name": "植物ホルモンと環境応答",
+   "idPrefix": "PL-03",
+   "order": 39
+  },
+  {
+   "key": "IM-01",
+   "subject": "免疫学",
+   "name": "自然免疫",
+   "idPrefix": "IM-01",
+   "order": 40
+  },
+  {
+   "key": "IM-02",
+   "subject": "免疫学",
+   "name": "抗体とB細胞",
+   "idPrefix": "IM-02",
+   "order": 41
+  },
+  {
+   "key": "IM-03",
+   "subject": "免疫学",
+   "name": "T細胞とMHC",
+   "idPrefix": "IM-03",
+   "order": 42
+  },
+  {
+   "key": "IM-04",
+   "subject": "免疫学",
+   "name": "免疫寛容と免疫疾患",
+   "idPrefix": "IM-04",
+   "order": 43
+  },
+  {
+   "key": "MI-01",
+   "subject": "微生物学",
+   "name": "微生物の増殖と代謝",
+   "idPrefix": "MI-01",
+   "order": 44
+  },
+  {
+   "key": "MI-02",
+   "subject": "微生物学",
+   "name": "ウイルス",
+   "idPrefix": "MI-02",
+   "order": 45
+  },
+  {
+   "key": "EV-01",
+   "subject": "進化学",
+   "name": "自然選択と集団遺伝学",
+   "idPrefix": "EV-01",
+   "order": 46
+  },
+  {
+   "key": "EV-02",
+   "subject": "進化学",
+   "name": "遺伝的浮動と中立説",
+   "idPrefix": "EV-02",
+   "order": 47
+  },
+  {
+   "key": "EV-03",
+   "subject": "進化学",
+   "name": "分子進化と系統推定",
+   "idPrefix": "EV-03",
+   "order": 48
+  },
+  {
+   "key": "EV-04",
+   "subject": "進化学",
+   "name": "種分化と適応",
+   "idPrefix": "EV-04",
+   "order": 49
+  },
+  {
+   "key": "EC-01",
+   "subject": "生態学",
+   "name": "個体群動態",
+   "idPrefix": "EC-01",
+   "order": 50
+  },
+  {
+   "key": "EC-02",
+   "subject": "生態学",
+   "name": "種間相互作用",
+   "idPrefix": "EC-02",
+   "order": 51
+  },
+  {
+   "key": "EC-03",
+   "subject": "生態学",
+   "name": "群集と生態系",
+   "idPrefix": "EC-03",
+   "order": 52
+  },
+  {
+   "key": "EC-04",
+   "subject": "生態学",
+   "name": "行動生態学と環世界",
+   "idPrefix": "EC-04",
+   "order": 53
+  },
+  {
+   "key": "BI-01",
+   "subject": "生物統計とバイオインフォマティクス",
+   "name": "実験計画と統計検定",
+   "idPrefix": "BI-01",
+   "order": 54
+  },
+  {
+   "key": "BI-02",
+   "subject": "生物統計とバイオインフォマティクス",
+   "name": "配列解析とアラインメント",
+   "idPrefix": "BI-02",
+   "order": 55
+  },
+  {
+   "key": "BI-03",
+   "subject": "生物統計とバイオインフォマティクス",
+   "name": "ゲノミクスとオミクス解析",
+   "idPrefix": "BI-03",
+   "order": 56
+  },
+  {
+   "key": "QB-01",
+   "subject": "数理生物学",
+   "name": "遺伝子発現の数理",
+   "idPrefix": "QB-01",
+   "order": 57
+  },
+  {
+   "key": "QB-02",
+   "subject": "数理生物学",
+   "name": "生化学ネットワークと振動",
+   "idPrefix": "QB-02",
+   "order": 58
+  },
+  {
+   "key": "QB-03",
+   "subject": "数理生物学",
+   "name": "感染症と疫学のモデル",
+   "idPrefix": "QB-03",
+   "order": 59
+  },
+  {
+   "key": "X-01",
+   "subject": "融合",
+   "name": "分野横断",
+   "idPrefix": "X-01",
+   "order": 60
+  }
+ ],
+ "retiredNumbers": [],
+ "builtinUnits": {}
+}

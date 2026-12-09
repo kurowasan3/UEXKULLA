@@ -1,0 +1,246 @@
+[
+ {
+  "id": "BC-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "ヘンダーソン＝ハッセルバルヒの式と側鎖の電荷",
+  "topic": "ヘンダーソン＝ハッセルバルヒの式と側鎖の電荷",
+  "statement": {
+   "tex": "弱酸 HA の電離では，ヘンダーソン＝ハッセルバルヒの式\n\\[ \\mathrm{pH} = \\mathrm{p}K_a + \\log_{10}\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]} \\]\nが成り立つ．ヒスチジンの側鎖（イミダゾール基）の $\\mathrm{p}K_a$ を $6.0$ とする．\n\\begin{enumerate}\n\\item $\\mathrm{pH}=7.0$ で，側鎖のうちプロトン化している（正電荷をもつ）ものの割合を分数で求めよ．\n\\item 側鎖のちょうど半分がプロトン化している pH を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1}{11}$ (2) $6.0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\log_{10}([\\mathrm{A^-}]/[\\mathrm{HA}]) = 7.0-6.0 = 1$ より $[\\mathrm{A^-}]:[\\mathrm{HA}]=10:1$．プロトン化している割合は $\\boldsymbol{1/11}$（約 9\\,\\%）．\n\n(2) $[\\mathrm{A^-}]=[\\mathrm{HA}]$ のとき $\\log 1=0$ なので $\\mathrm{pH}=\\mathrm{p}K_a=\\boldsymbol{6.0}$．\n\nヒスチジンは生理的 pH の近くに $\\mathrm{p}K_a$ をもつので，酵素の活性部位でプロトンの受け渡し（一般酸塩基触媒）に使われる．次は，ペプチド全体の等電点を考える．"
+   }
+  ],
+  "idea": {
+   "tex": "pH と pKa の差が 1 なら比は 10 倍．pKa 付近の側鎖は pH の変化に敏感に応答する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/11\n(2) 6"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ヘンダーソン＝ハッセルバルヒの式",
+   "アミノ酸",
+   "pKa"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "αヘリックスの幾何",
+  "topic": "αヘリックスの幾何",
+  "statement": {
+   "tex": "αヘリックスは1回転あたり $3.6$ 残基，1残基あたりの軸方向の上昇が $0.15\\,\\mathrm{nm}$ である．\n\\begin{enumerate}\n\\item 30 残基からなるαヘリックスの長さ（nm）を求めよ．\n\\item このヘリックスは何回転しているか．\n\\item αヘリックスを安定化する水素結合は，どの原子の間にできるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.5\\,\\mathrm{nm}$ (2) $\\dfrac{25}{3}$ 回転（約 8.3） (3) 残基 $i$ の C=O と残基 $i+4$ の N–H"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $30\\times0.15=\\boldsymbol{4.5\\,\\mathrm{nm}}$．\n\n(2) $30/3.6=\\boldsymbol{25/3}\\approx8.3$ 回転．1回転のピッチは $3.6\\times0.15=0.54\\,\\mathrm{nm}$．\n\n(3) 主鎖どうしの水素結合で，\\textbf{残基 $i$ のカルボニル酸素と残基 $i+4$ のアミド水素} の間にできる．側鎖はヘリックスの外側に突き出る．βシートでは隣り合う鎖の主鎖どうしが水素結合する．"
+   }
+  ],
+  "idea": {
+   "tex": "二次構造は主鎖の水素結合のパターンで決まり，側鎖の種類は直接は関わらない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 長さ [nm]：4.5\n(2) 25/3\n(3) 選択{ 残基 i の C=O と残基 i+4 の N–H | 残基 i の C=O と残基 i+2 の N–H | 隣り合う側鎖の OH どうし | 残基 i の N–H と残基 i+1 の C=O }"
+  },
+  "methods": [],
+  "tags": [
+   "αヘリックス",
+   "二次構造",
+   "水素結合"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "トリペプチドの等電点",
+  "topic": "トリペプチドの等電点",
+  "statement": {
+   "tex": "トリペプチド Asp-Gly-Lys を考える．各解離基の $\\mathrm{p}K_a$ を，C 末端カルボキシ基 $3.1$，Asp 側鎖 $3.9$，N 末端アミノ基 $8.0$，Lys 側鎖 $10.5$ とする．\n\\begin{enumerate}\n\\item 強酸性（pH 1）でのこのペプチドの正味の電荷を整数で答えよ．\n\\item 等電点 pI を求めよ．\n\\item pH 7.0 での平均の正味電荷を，各基の電離度から計算し，小数第2位まで求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $+2$ (2) $\\mathrm{pI}=5.95$ (3) $-0.09$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) すべての基がプロトン化しているので，N 末端と Lys 側鎖の $+2$，カルボキシ基は中性で，正味 $\\boldsymbol{+2}$．\n\n(2) pH を上げると $3.1$（$+1$ へ），$3.9$（$0$ へ），$8.0$（$-1$ へ），$10.5$（$-2$ へ）の順に電荷が変わる．電荷 $0$ の形の両側の $\\mathrm{p}K_a$ の平均をとって\n\\[ \\mathrm{pI} = \\frac{3.9+8.0}{2} = \\boldsymbol{5.95}. \\]\n\n(3) 塩基性基のプロトン化している割合は $1/(1+10^{\\mathrm{pH}-\\mathrm{p}K_a})$，酸性基の電離している割合は $1/(1+10^{\\mathrm{p}K_a-\\mathrm{pH}})$．\nN 末端 $0.909$，Lys $0.9997$，C 末端 $0.9999$，Asp $0.9992$ より正味電荷は $0.909+0.9997-0.9999-0.9992\\approx\\boldsymbol{-0.09}$．pI より塩基性側なので負になる．"
+   }
+  ],
+  "idea": {
+   "tex": "pI は，電荷 0 の形をはさむ2つの pKa の平均．どの2つかは電荷の変化を順に追って決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) +2\n(2) pI：≈5.95 (1%)\n(3) ≈-0.0903 (10%)"
+  },
+  "methods": [],
+  "tags": [
+   "等電点",
+   "アミノ酸",
+   "電荷"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ヘモグロビンの協同性と酸素運搬",
+  "topic": "ヘモグロビンの協同性と酸素運搬",
+  "statement": {
+   "tex": "酸素飽和度 $Y$ が分圧 $p$ に対してヒルの式 $Y=\\dfrac{p^n}{p_{50}^{\\,n}+p^n}$ で表されるとする．\nヘモグロビンは $p_{50}=26\\,\\mathrm{Torr}$，$n=2.8$，ミオグロビンは $p_{50}=2.8\\,\\mathrm{Torr}$，$n=1$ とする．肺胞の酸素分圧を $100\\,\\mathrm{Torr}$，活動中の筋肉の毛細血管を $20\\,\\mathrm{Torr}$ とする．\n\\begin{enumerate}\n\\item ヘモグロビンが肺から筋肉へ運ぶ間に放出する酸素の割合 $Y(100)-Y(20)$ を求めよ（有効数字2桁）．\n\\item ミオグロビンが同じ条件で酸素運搬体だったとした場合の $Y(100)-Y(20)$ を求めよ（有効数字2桁）．\n\\item 組織で $\\mathrm{CO_2}$ が増え pH が下がると，ヘモグロビンの $p_{50}$ はどう変化するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.65$ (2) $0.096$ (3) 大きくなる（ボーア効果）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $Y(100)=\\dfrac{100^{2.8}}{26^{2.8}+100^{2.8}}=0.978$，$Y(20)=\\dfrac{20^{2.8}}{26^{2.8}+20^{2.8}}=0.324$．差は $\\boldsymbol{0.65}$．\n\n(2) $Y(100)=100/102.8=0.973$，$Y(20)=20/22.8=0.877$．差は $\\boldsymbol{0.096}$ にすぎない．$p_{50}$ が小さすぎて，組織でも酸素を手放さない．\n\n(3) H$^+$ と $\\mathrm{CO_2}$ はT状態（低親和性）を安定化するので，曲線が右へずれて $p_{50}$ は\\textbf{大きくなる}（ボーア効果）．同じ分圧でより多くの酸素を放す．2,3-BPG も同じ向きに働く．\n\n協同性（$n>1$）によって曲線がS字になり，肺と組織の間の狭い分圧の範囲で飽和度が大きく変わる．これが運搬体として有利な点である．"
+   }
+  ],
+  "idea": {
+   "tex": "S字の結合曲線は，2つの分圧の間での「取り込み量の差」を最大にする．運搬に必要なのは高い親和性ではなく急な変化．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.653 (3%)\n(2) ≈0.0956 (3%)\n(3) 選択{ 大きくなる | 小さくなる | 変わらない | 1 に近づく }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ヘモグロビン",
+   "協同性",
+   "ヒルの式",
+   "ボーア効果"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 4,
+  "minutes": 30,
+  "theme": "タンパク質の安定性曲線と低温変性",
+  "topic": "タンパク質の安定性曲線と低温変性",
+  "statement": {
+   "tex": "2状態で変性するタンパク質の変性の自由エネルギー（変性状態 − 天然状態）は，変性の中点温度 $T_m$ での変性エンタルピー $\\Delta H_m$ と，温度によらない熱容量変化 $\\Delta C_p$ を用いて\n\\[ \\Delta G(T) = \\Delta H_m\\left(1-\\frac{T}{T_m}\\right) - \\Delta C_p\\left[(T_m-T) + T\\ln\\frac{T}{T_m}\\right] \\]\nと書ける．$\\Delta H_m = 400\\,\\mathrm{kJ/mol}$，$T_m=330\\,\\mathrm{K}$，$\\Delta C_p=8.0\\,\\mathrm{kJ/(mol\\,K)}$ とする．\n\\begin{enumerate}\n\\item $T=298\\,\\mathrm{K}$ での $\\Delta G$（kJ/mol）を求めよ．\n\\item 安定性が最大になる温度 $T_s$（$\\Delta S(T_s)=0$ となる温度）を求めよ．\n\\item $T_m$ より低い側で $\\Delta G=0$ となる温度（低温変性の温度）を数値的に求めよ．\n\\item $\\Delta C_p>0$ となるおもな分子的な原因を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $26\\,\\mathrm{kJ/mol}$ (2) $T_s = T_m\\exp\\left(-\\dfrac{\\Delta H_m}{T_m\\Delta C_p}\\right)\\approx284\\,\\mathrm{K}$ (3) $\\approx240\\,\\mathrm{K}$ (4) 変性で疎水性側鎖が水にさらされる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 代入して $\\Delta G(298)= 400\\times(32/330) - 8.0\\times[32+298\\ln(298/330)] = 38.8-12.8\\approx\\boldsymbol{26\\,\\mathrm{kJ/mol}}$．\n\n(2) $\\Delta S = -\\partial\\Delta G/\\partial T = \\Delta H_m/T_m + \\Delta C_p\\ln(T/T_m)$．これが $0$ となるのは\n\\[ \\boldsymbol{T_s = T_m\\exp\\!\\left(-\\frac{\\Delta H_m}{T_m\\Delta C_p}\\right)} = 330\\,e^{-0.1515}\\approx \\boldsymbol{284\\,\\mathrm{K}}. \\]\nこのとき $\\Delta G(T_s)\\approx 29\\,\\mathrm{kJ/mol}$ が最大値．\n\n(3) $\\Delta G(T)$ は $T_s$ を頂点とする上に凸の曲線なので，$T_m$ のほかにもう1つ根がある．二分法などで解くと $T\\approx\\boldsymbol{240\\,\\mathrm{K}}$（約 $-33^\\circ\\mathrm{C}$）．実際には溶液が凍るので観測しにくいが，変性剤を加えると見えることがある．\n\n(4) 変性によって埋もれていた\\textbf{疎水性の側鎖が水にさらされ}，そのまわりの水が構造化される（疎水性水和）ことが $\\Delta C_p>0$ の主因である．"
+   }
+  ],
+  "idea": {
+   "tex": "ΔCp があると ΔG(T) は放物線に近い形になり，高温だけでなく低温でも変性する．安定性の余裕は数十 kJ/mol と小さい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔG [kJ/mol]：≈25.95 (3%)\n(2) T_s [K]：≈283.6 (1%)\n(3) ≈239.6 (2%)\n(4) 記述：変性で疎水性側鎖が露出し，周囲の水の構造化（疎水性水和）が熱容量を増やす"
+  },
+  "methods": [],
+  "tags": [
+   "タンパク質の安定性",
+   "熱力学",
+   "低温変性",
+   "疎水性相互作用"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]
