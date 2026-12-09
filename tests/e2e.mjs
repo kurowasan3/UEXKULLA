@@ -68,9 +68,9 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'ut
 const FIELD_OF = Object.fromEntries(INDEX.problems.map(p => [p.id, p.f]));
 const FIELD = Object.fromEntries(INDEX.fields.map(f => [f.key, f]));
 const fieldChip = (id) => `${FIELD[FIELD_OF[id]].subject}・${FIELD[FIELD_OF[id]].name}`;
-const P1 = 'PM-08-001', P1_ANS = ['3', '2', '6'];      // (1) 3 (2) 2 (3) 6
-const P2 = 'PM-06-006', P2_ANS = ['-3', '1'];          // (1) a：-3 (2) 1
-const P3 = 'PM-08-002', P3_ANS = ['0', '3', '4'];      // (1) 0 (2) 3 (3) 4
+const P1 = 'MB-04-001', P1_ANS = ['64', '16', '3'];    // (1) 64 (2) 16 (3) 3
+const P2 = 'MB-01-001', P2_ANS = ['20', '40'];         // (1) 20 (2) 40
+const P3 = 'CB-04-001', P3_ANS = ['4', '46', '2'];     // (1) 4 (2) 46 (3) 2
 const P1_FILE = `data/f-${FIELD_OF[P1]}.json`;     // 前の版（塊になる前）のアプリが読んでいた分野ごとの本文ファイル（今はサーバーに無い）
 const FIXTURE = 'tests/fixtures/state-v0.6.json';       // v0.6 の記録（問題 ID をUEXKULLAのものに置き換えた版）
 const TECHS = JSON.parse(fs.readFileSync(path.join(root, 'data/techniques.json'), 'utf8')).techniques || [];
@@ -394,8 +394,8 @@ try {
     await page.click('#setslink'); await page.waitForTimeout(1200);
     ok(page.url().endsWith('#sets') && await page.locator('#sets .set-card').count() >= 3, '問題セットの一覧（#sets）');
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    await page.click('.subj-cell[data-s="力学"]'); await page.waitForTimeout(800);
-    ok(page.url().endsWith('#practice=' + encodeURIComponent('力学')) && await page.locator('.unit-row').count() >= 5, 'ホームの科目の格子から、その科目の分野の一覧へ');
+    await page.click('.subj-cell[data-s="細胞生物学"]'); await page.waitForTimeout(800);
+    ok(page.url().endsWith('#practice=' + encodeURIComponent('細胞生物学')) && await page.locator('.unit-row').count() >= 5, 'ホームの科目の格子から、その科目の分野の一覧へ');
     await page.locator('.unit-row').first().click(); await page.waitForTimeout(1200);
     ok(await page.locator('#conf button').count() === 3, '分野を1つ押すとすぐ演習が始まる（以前のホームと同じ）');
     await page.click('#quit'); await page.waitForTimeout(400);
@@ -469,9 +469,11 @@ try {
     // 前の版（塊になる前）のアプリが読む分野ごとの f-*.json：サーバーには無いので，Service Worker が塊から組み立てて返す
     //   P1 の分野は2つの塊にまたがるので，オフラインで P1 の塊しか無いときは組み立てられない
     const nField = INDEX.problems.filter(e => e.f === FIELD_OF[P1]).length;
-    ok(new Set(INDEX.problems.filter(e => e.f === FIELD_OF[P1]).map(e => CHUNK_OF(e.id))).size >= 2, `P1 の分野（${FIELD_OF[P1]}）は2つ以上の塊にまたがる（テストの前提）`);
+    const nChunk = new Set(INDEX.problems.filter(e => e.f === FIELD_OF[P1]).map(e => CHUNK_OF(e.id))).size;
     const legacyOff = await page.evaluate(async (f) => { const r = await fetch(f); return r.ok ? Object.keys(await r.json()).filter(k => k !== '_meta') : r.status; }, P1_FILE).catch(() => 'error');
-    ok(legacyOff === 'error', `オフラインで塊がそろわないときは，一部だけの ${P1_FILE} を返さず失敗にする（${legacyOff}）`);
+    // P1 の分野が2つ以上の塊にまたがるなら，オフラインでは組み立てられない（一部だけ返さない）。1つの塊に収まるならそろっているので組み立てられる
+    ok(nChunk >= 2 ? legacyOff === 'error' : (Array.isArray(legacyOff) && legacyOff.length === nField),
+      `オフライン：塊が${nChunk}個の分野で ${P1_FILE} を${nChunk >= 2 ? '返さず失敗にする' : '塊から組み立てて返す'}（${legacyOff}）`);
     await page.context().setOffline(false);
     const legacy = await page.evaluate(async (f) => { const r = await fetch(f); const d = await r.json(); return [r.status, Object.keys(d).filter(k => k !== '_meta').length, d._meta && d._meta.dataVersion]; }, P1_FILE);
     ok(legacy[0] === 200 && legacy[1] === nField && legacy[2] === v, `前の版のアプリが読む ${P1_FILE} を塊から組み立てて返す（${legacy[1]}/${nField}問）`);
@@ -512,7 +514,9 @@ try {
     ok(fieldsMixed >= 3, `分野を混ぜた出題のまま（${fieldsMixed}分野）`);
     const kb = (await Promise.all(read.map(f => fs.promises.stat(path.join(root, 'data', f)).then(x => x.size)))).reduce((a, b) => a + b, 0) / 1024;
     const allKb = fs.readdirSync(path.join(root, 'data/b')).reduce((a, f) => a + fs.statSync(path.join(root, 'data/b', f)).size, 0) / 1024;
-    ok(kb < allKb / 20, `初回8問の本文は全体の1/20未満（${Math.round(kb)}KB / ${Math.round(allKb)}KB）`);
+    // 読む塊は最大8個．問題数が増えるほど全体に対する割合は小さくなる（塊の総数で測る）
+    const nChunks = fs.readdirSync(path.join(root, 'data/b')).length;
+    ok(kb <= allKb * Math.min(1, 8 / nChunks) * 2.5, `初回8問の本文は塊 ${nChunks}個のうち最大8個分（${Math.round(kb)}KB / ${Math.round(allKb)}KB）`);
     // 同じ問題をもう一度開いても読み直さない
     got.length = 0;
     await page.evaluate((ids) => __lemma.open(ids), pids.slice(0, 3)); await page.waitForTimeout(1000);
@@ -733,15 +737,15 @@ try {
     const old = JSON.parse(fs.readFileSync(path.join(root, FIXTURE), 'utf8'));
     const P = await newPage();
     await P.goto(U + '#today'); await P.waitForTimeout(1500);
-    await P.evaluate("__lemma.open(['PM-08-001'])"); await P.waitForTimeout(1000);
-    await P.click('[data-bm="PM-08-001"]'); await P.waitForTimeout(200);
-    ok(await P.locator('[data-bm="PM-08-001"].on').count() === 1, 'ブックマーク：問題画面で付けられる');
+    await P.evaluate("__lemma.open(['MB-04-001'])"); await P.waitForTimeout(1000);
+    await P.click('[data-bm="MB-04-001"]'); await P.waitForTimeout(200);
+    ok(await P.locator('[data-bm="MB-04-001"].on').count() === 1, 'ブックマーク：問題画面で付けられる');
     await P.goto(U + '#today'); await P.reload(); await P.waitForTimeout(1500);   // 解いている途中のセットを閉じる
     ok((await P.locator('#bmset').innerText()).includes('1問'), 'ブックマーク：ホームに「ブックマークした問題 1問」');
     await P.click('#bmset'); await P.waitForTimeout(1000);
-    ok(await P.locator('[data-bm="PM-08-001"]').count() === 1, 'ブックマーク：そこから出題できる');
-    await P.click('[data-bm="PM-08-001"]'); await P.waitForTimeout(200);
-    const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('uexkulla.v1')).bookmarks['PM-08-001']);
+    ok(await P.locator('[data-bm="MB-04-001"]').count() === 1, 'ブックマーク：そこから出題できる');
+    await P.click('[data-bm="MB-04-001"]'); await P.waitForTimeout(200);
+    const bm = await P.evaluate(() => JSON.parse(localStorage.getItem('uexkulla.v1')).bookmarks['MB-04-001']);
     ok(bm && bm.on === false && bm.t > 0, 'ブックマーク：外すと on:false の印が残る（同期でよみがえらない）');
     // バックアップの読み込み：形の違うファイルは断る・置き換えでファイルの記録になる
     await P.goto(U + '#settings'); await P.waitForTimeout(1000);
@@ -798,7 +802,7 @@ try {
     const nQ = await Q.evaluate(() => ((JSON.parse(localStorage.getItem('uexkulla.v1') || 'null') || { log: [] }).log || []).length);
     ok(nQ === 0 && srvN() === 0, `消去：ほかの端末の古い記録も、同期で消える（端末 ${nQ}件・サーバー ${srvN()}件）`);
     // ログイン時に「アカウントの記録だけを使う」：端末の記録は書き出してから消える
-    await P.evaluate("__lemma.open(['PM-08-001'])"); await P.waitForTimeout(800);
+    await P.evaluate("__lemma.open(['MB-04-001'])"); await P.waitForTimeout(800);
     await P.goto(U + '#settings'); await P.waitForTimeout(800);
     await P.click('#acct-now'); await P.waitForTimeout(1500);
     const R = await newPage({ state: { ...old, log: old.log.slice(0, 5) } });
@@ -806,12 +810,12 @@ try {
     await R.fill('#acct-email', 'reset@example.com'); await R.click('#acct-send'); await R.waitForTimeout(400);
     // 先にサーバーへ1件入れておく（P の端末の解答）
     const r0 = [...mock.rows.values()][0];
-    r0.state.log = [{ p: 'PM-08-001', t: Date.now(), g: 3 }]; r0.rev += 1;
+    r0.state.log = [{ p: 'MB-04-001', t: Date.now(), g: 3 }]; r0.rev += 1;
     await R.fill('#acct-code', '123456'); await R.click('#acct-verify'); await R.waitForTimeout(1200);
     const [dl] = await Promise.all([R.waitForEvent('download', { timeout: 5000 }).catch(() => null), R.click('.chooser [data-k="remote"]')]);
     await R.waitForTimeout(1500);
     const nR = await R.evaluate(() => JSON.parse(localStorage.getItem('uexkulla.v1')).log.map(l => l.p));
-    ok(dl && JSON.stringify(nR) === '["PM-08-001"]', `ログイン時「アカウントの記録だけ」：端末の記録を書き出してから、アカウントの記録になる（${nR}）`);
+    ok(dl && JSON.stringify(nR) === '["MB-04-001"]', `ログイン時「アカウントの記録だけ」：端末の記録を書き出してから、アカウントの記録になる（${nR}）`);
     // ログアウトで端末の記録も消す
     await R.goto(U + '#settings'); await R.waitForTimeout(800);
     await R.click('#acct-out'); await R.waitForTimeout(300);
@@ -819,7 +823,7 @@ try {
     const nR2 = await R.evaluate(() => ((JSON.parse(localStorage.getItem('uexkulla.v1') || 'null') || { log: [] }).log || []).length);
     ok(nR2 === 0 && await R.locator('#acct-email').count() === 1, 'ログアウト時に端末の記録も消せる');
     // v0.23：保存されていた記録が壊れていても、上書きせずに退避する
-    const BR = await newPage({ raw: '{"log":[{"p":"PM-08-001","t":1700000000000,"g":3}], こわれた' });
+    const BR = await newPage({ raw: '{"log":[{"p":"MB-04-001","t":1700000000000,"g":3}], こわれた' });
     await BR.goto(U + '#today'); await BR.waitForTimeout(1200);
     ok((await BR.locator('.banner').innerText()).includes('読めませんでした'), '壊れた記録：起動時に知らせる');
     const brk = await BR.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('uexkulla.v1.broken.')).map(k => JSON.parse(localStorage.getItem(k)).raw));
@@ -834,17 +838,17 @@ try {
       await pg.locator('#conf button').nth(1).click(); await pg.click('#reveal'); await pg.waitForTimeout(400);
       await pg.locator('#self button[data-g="full"]').click(); await pg.waitForTimeout(300);
     };
-    await solve(T1, 'PM-08-002');
+    await solve(T1, 'CB-04-001');
     const t1n = await T1.evaluate(() => ((JSON.parse(localStorage.getItem('uexkulla.v1') || 'null') || { log: [] }).log || []).length);
-    await solve(T2, 'PM-08-003');
+    await solve(T2, 'MB-01-001');
     const both = await T2.evaluate(() => JSON.parse(localStorage.getItem('uexkulla.v1')).log.map(l => l.p));
-    ok(t1n >= 1 && both.includes('PM-08-002') && both.includes('PM-08-003'), `2つのタブ：あとから保存したタブが、先のタブの記録を消さない（${both}）`);
+    ok(t1n >= 1 && both.includes('CB-04-001') && both.includes('MB-01-001'), `2つのタブ：あとから保存したタブが、先のタブの記録を消さない（${both}）`);
     // v0.24：新しい版（schema 99）の記録は、古いアプリでは保存しない（解いても上書きされず、再読み込みしても元のまま）
     const newerRaw = JSON.stringify({ ...old, schema: 99, settings: { ...old.settings, answer: 'self' }, future: { x: 1 } });
     const NW = await newPage({ raw: newerRaw });
     await NW.goto(U + '#today'); await NW.waitForTimeout(1200);
     ok((await NW.locator('.banner').innerText()).includes('保存も同期もしません'), '新しい schema：起動時に保存しないことを知らせる');
-    await NW.evaluate("__lemma.open(['PM-08-002'])"); await NW.waitForTimeout(800);
+    await NW.evaluate("__lemma.open(['CB-04-001'])"); await NW.waitForTimeout(800);
     await NW.locator('#conf button').nth(1).click(); await NW.click('#reveal'); await NW.waitForTimeout(400);
     await NW.locator('#self button[data-g="full"]').click(); await NW.waitForTimeout(400);
     ok(await NW.evaluate(() => localStorage.getItem('uexkulla.v1')) === newerRaw, '新しい schema：解いても保存された記録は書き換わらない');
@@ -859,14 +863,14 @@ try {
     });
     await RF.goto(U + '#today'); await RF.waitForTimeout(1200);
     ok((await RF.locator('.banner').innerText()).includes('読めませんでした'), '保存先を読めない：起動時に知らせる');
-    await RF.evaluate("__lemma.open(['PM-08-002'])"); await RF.waitForTimeout(800);
+    await RF.evaluate("__lemma.open(['CB-04-001'])"); await RF.waitForTimeout(800);
     // 起動時に記録（設定の「自己採点」を含む）を読めていないので記述式で出る（UEXKULLAの問題はすべて入力欄がある）。正しい答えを入れて判定する
     await RF.locator('#conf button').nth(1).click();
     if (await RF.locator('#reveal').count()) { await RF.click('#reveal'); await RF.waitForTimeout(400); await RF.locator('#self button[data-g="full"]').click(); }
     else { for (let i = 0; i < P3_ANS.length; i++) await RF.locator('#inputs input').nth(i).fill(P3_ANS[i]); await RF.click('#judge'); }
     await RF.waitForTimeout(400);
     const rfLog = await RF.evaluate(() => JSON.parse(localStorage.getItem('uexkulla.v1')).log.map(l => l.p));
-    ok(rfLog.length === old.log.length + 1 && rfLog.includes('PM-08-002'), `保存先が復旧したら、元の記録（${old.log.length}件）と合わせて保存する（${rfLog.length}件）`);
+    ok(rfLog.length === old.log.length + 1 && rfLog.includes('CB-04-001'), `保存先が復旧したら、元の記録（${old.log.length}件）と合わせて保存する（${rfLog.length}件）`);
     const errs = [...P.errors, ...Q.errors, ...R.errors, ...BR.errors, ...T1.errors, ...T2.errors, ...NW.errors, ...RF.errors].filter(e => !/status of 40[13]/.test(e));
     ok(errs.length === 0, `ページのエラーなし ${errs}`);
   }

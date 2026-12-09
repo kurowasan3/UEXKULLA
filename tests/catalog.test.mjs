@@ -156,7 +156,7 @@ const ids = new Set([...Object.keys(st.pstat), ...Object.keys(st.problems), ...s
 const missing = [...ids].filter(i => !CAT.entryById.has(i));
 ok(missing.length === 0, `v0.6 の記録にある問題ID がすべてある（無い ${missing.slice(0, 5)}）`);
 ok(st.practice.fields.every(k => CAT.fieldByKey[k]), 'v0.6 の記録にある分野ID がすべてある');
-ok(CAT.fieldByKey['ME-07'].name === '質点の運動' && CAT.fieldByKey['QM-41'].name === '波動関数と1次元問題' && CAT.fieldByKey['CM-78'].name === '応力とひずみ', '分野ID の意味が UEXKULLA v0.4 と同じ');
+ok(CAT.fieldByKey['BC-01'].name === 'タンパク質の構造と機能' && CAT.fieldByKey['MB-06'].name === '分子生物学の実験手法' && CAT.fieldByKey['GE-04'].name === '量的遺伝と遺伝率', '分野ID の意味が変わっていない');
 
 // 本文の分割読み込み（v0.32）：塊ごと・二重に読まない・同時に頼んでも1回・失敗したら次に読み直す
 {
@@ -165,8 +165,8 @@ ok(CAT.fieldByKey['ME-07'].name === '質点の運動' && CAT.fieldByKey['QM-41']
   await CAT.loadCatalog();
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
   ok(idx.bodies && idx.bodies.layout === 'chunks' && idx.bodies.size === 20, '一覧に本文の置き方（20番ごとの塊）');
-  ok(CAT.bodyFile(CAT.entryById.get('EM-02-374')).path === 'data/b/EM-02-18.json' && CAT.bodyFile(CAT.entryById.get('EM-02-374')).url === `data/b/EM-02-18.json?h=${idx.bodies.chunks['EM-02-18']}`, '問題IDから塊が決まる（EM-02-374 → EM-02-18，URL に中身のハッシュ）');
-  const ids = ['EM-02-360', 'EM-02-379', 'EM-02-380'].filter(id => CAT.entryById.has(id));
+  ok(CAT.bodyFile(CAT.entryById.get('BC-01-004')).path === 'data/b/BC-01-0.json' && CAT.bodyFile(CAT.entryById.get('BC-01-004')).url === `data/b/BC-01-0.json?h=${idx.bodies.chunks['BC-01-0']}`, '問題IDから塊が決まる（BC-01-004 → BC-01-0，URL に中身のハッシュ）');
+  const ids = ['BC-01-001', 'BC-01-002', 'BC-01-003'].filter(id => CAT.entryById.has(id));
   fetched.length = 0;
   await Promise.all([CAT.ensureBodies(ids), CAT.ensureBodies(ids)]);
   const b = fetched.filter(u => u.includes('/b/'));
@@ -175,7 +175,7 @@ ok(CAT.fieldByKey['ME-07'].name === '質点の運動' && CAT.fieldByKey['QM-41']
   fetched.length = 0;
   await CAT.ensureBodies(ids);
   ok(fetched.length === 0, '読み込み済みなら通信しない');
-  const far = CAT.ENTRIES.find(e => e.kind === 'bank' && e.id.startsWith('QM-01-') && !CAT.getBody(e.id));
+  const far = CAT.ENTRIES.find(e => e.kind === 'bank' && e.id.startsWith('NS-01-') && !CAT.getBody(e.id));
   failNext = CAT.bodyFile(far).path;
   let err = null;
   try { await CAT.ensureBodies([far.id]); } catch (e) { err = e; }
@@ -187,48 +187,48 @@ ok(CAT.fieldByKey['ME-07'].name === '質点の運動' && CAT.fieldByKey['QM-41']
 
 // 検索・問題セット（v0.8）
 ok(CAT.normText('最大・最小') === CAT.normText('最大最小') && CAT.normText('ＡＢ　c') === 'abc', 'normText が表記ゆれを吸収する');
-const r1 = await CAT.searchProblems('ハミルトニアン');
-ok(r1.length > 10, `「ハミルトニアン」で見つかる（${r1.length}問）`);
-const r2 = await CAT.searchProblems('ハミルトン関数');
-{ const ids2 = new Set(r2.map(e => e.id)); const tagged = r1.filter(e => (e.tg || []).includes('ハミルトニアン'));
-  ok(tagged.length > 5 && tagged.every(e => ids2.has(e.id)), `別名「ハミルトン関数」でも、タグ「ハミルトニアン」の問題がすべて見つかる（${tagged.length}問）`); }
-ok((r1[0].tg || []).includes('ハミルトニアン'), 'タグが一致する問題が先頭');
-const r3 = await CAT.searchProblems('調和振動子 エネルギー', { levels: [0, 1, 2] });
+const r1 = await CAT.searchProblems('実験考察');
+ok(r1.length > 10, `「実験考察」で見つかる（${r1.length}問）`);
+const r2 = await CAT.searchProblems('実験の考察');
+{ const ids2 = new Set(r2.map(e => e.id)); const tagged = r1.filter(e => (e.tg || []).includes('実験考察'));
+  ok(tagged.length > 5 && tagged.every(e => ids2.has(e.id)), `別名「実験の考察」でも、タグ「実験考察」の問題がすべて見つかる（${tagged.length}問）`); }
+ok((r1[0].tg || []).includes('実験考察'), 'タグが一致する問題が先頭');
+const r3 = await CAT.searchProblems('計算 細胞', { levels: [0, 1, 2] });
 ok(r3.length > 0 && r3.every(e => e.lv <= 2), `複数語・難易度の絞り込み（${r3.length}問）`);
 ok((await CAT.searchProblems('')).length === 0, '空の検索は0件');
 // 問題番号で探す（表記ゆれ：ハイフン・大文字小文字・全角）
-for (const q of ['EM-02-374', 'em-02-374', 'EM02374', 'ＥＭ－０２－３７４']) {
+for (const q of ['BC-01-004', 'bc-01-004', 'BC01004', 'ＢＣ－０１－００４']) {
   const r = await CAT.searchProblems(q);
-  ok(r.length >= 1 && r[0].id === 'EM-02-374', `問題番号「${q}」で EM-02-374 が先頭（${r.length}問）`);
+  ok(r.length >= 1 && r[0].id === 'BC-01-004', `問題番号「${q}」で BC-01-004 が先頭（${r.length}問）`);
 }
-const rp = await CAT.searchProblems('M-02-374');
-ok(rp.length >= 1 && rp.every(e => e.id.includes('M-02-374')) && rp[0].id.endsWith('M-02-374'), `問題番号の一部「M-02-374」で探せる（${rp.map(e => e.id).join(', ')}）`);
-const rq = await CAT.searchProblems('EM-02-374 微分');
-ok(rq.length === 1 && rq[0].id === 'EM-02-374' || rq.length === 0, '問題番号と語を組み合わせても動く');
-// 問題番号は難易度の絞り込みの外でも出す（EM-02-374 は入試発展）。外れた数は hiddenByLevel
+const rp = await CAT.searchProblems('C-01-004');
+ok(rp.length >= 1 && rp.every(e => e.id.includes('C-01-004')) && rp[0].id.endsWith('C-01-004'), `問題番号の一部「C-01-004」で探せる（${rp.map(e => e.id).join(', ')}）`);
+const rq = await CAT.searchProblems('BC-01-004 酵素');
+ok(rq.length === 1 && rq[0].id === 'BC-01-004' || rq.length === 0, '問題番号と語を組み合わせても動く');
+// 問題番号は難易度の絞り込みの外でも出す（BC-01-004 は院試）。外れた数は hiddenByLevel
 const lvOnly = [0, 1, 2];
-const rx = await CAT.searchProblems('EM-02-374', { levels: lvOnly });
-ok(rx.length === 1 && rx[0].id === 'EM-02-374', '問題番号がそのまま一致すれば、選んでいない難易度の問題でも出す');
-const rh = await CAT.searchProblems('ポテンシャル', { levels: lvOnly });
-const rall = await CAT.searchProblems('ポテンシャル');
+const rx = await CAT.searchProblems('BC-01-004', { levels: lvOnly });
+ok(rx.length === 1 && rx[0].id === 'BC-01-004', '問題番号がそのまま一致すれば、選んでいない難易度の問題でも出す');
+const rh = await CAT.searchProblems('実験考察', { levels: lvOnly });
+const rall = await CAT.searchProblems('実験考察');
 ok(rh.hiddenByLevel === rall.length - rh.length && rh.hiddenByLevel > 0, `難易度で外れた数を返す（${rh.hiddenByLevel}問）`);
-ok(CAT.exactIdHit('ｍｅ－０２－１８８')?.id === 'ME-02-188' && CAT.exactIdHit('ポテンシャル') === null, 'exactIdHit：表記ゆれを吸収して完全一致だけ');
+ok(CAT.exactIdHit('ｂｃ－０１－００３')?.id === 'BC-01-003' && CAT.exactIdHit('実験考察') === null, 'exactIdHit：表記ゆれを吸収して完全一致だけ');
 // 科目名・分野名でも絞れる
-for (const q of ['電磁気学 374', '電磁気 374']) {
+for (const q of ['生化学 004', '生化 004']) {
   const r = await CAT.searchProblems(q);
-  ok(r.length >= 1 && r.every(e => CAT.fieldByKey[e.f].subject === '電磁気学') && r.some(e => e.id === 'EM-02-374'), `「${q}」で電磁気学の374番だけ（${r.map(e => e.id).join(', ')}）`);
+  ok(r.length >= 1 && r.every(e => CAT.fieldByKey[e.f].subject === '生化学') && r.some(e => e.id === 'BC-01-004'), `「${q}」で生化学の004番だけ（${r.map(e => e.id).join(', ')}）`);
 }
-const rb = await CAT.searchProblems('電磁気学 コンデンサ');
-ok(rb.length > 10 && rb.every(e => CAT.fieldByKey[e.f].subject === '電磁気学'), `「電磁気学 コンデンサ」は電磁気学だけ（${rb.length}問）`);
+const rb = await CAT.searchProblems('生化学 計算');
+ok(rb.length > 10 && rb.every(e => CAT.fieldByKey[e.f].subject === '生化学'), `「生化学 計算」は生化学だけ（${rb.length}問）`);
 // 問題番号の前半で探すと番号順
-const rpre = await CAT.searchProblems('EM-02-37');
-ok(rpre.slice(0, 5).map(e => e.id).join() === 'EM-02-370,EM-02-371,EM-02-372,EM-02-373,EM-02-374' || rpre.every((e, i) => !i || rpre[i - 1].id.localeCompare(e.id, 'en', { numeric: true }) < 0), `番号の前半「EM-02-37」は番号順（${rpre.slice(0, 6).map(e => e.id).join(' ')}）`);
+const rpre = await CAT.searchProblems('BC-01-00');
+ok(rpre.every((e, i) => !i || rpre[i - 1].id.localeCompare(e.id, 'en', { numeric: true }) < 0), `番号の前半「BC-01-00」は番号順（${rpre.slice(0, 6).map(e => e.id).join(' ')}）`);
 const cols = await CAT.loadCollections();
 ok(cols.length >= 1 && cols.every(c => c.items.every(it => CAT.entryById.has(it.id))), `問題セット ${cols.length}件、すべての問題がある`);
 const pc = CAT.pickCollection({ problems: { [cols[0].items[0].id]: { last: 1, n: 1 } } }, cols[0], 5);
 ok(pc.length === Math.min(5, cols[0].items.length) && pc[0].pid === cols[0].items[1].id, 'pickCollection は未着手の問題から順に');
 const tagsInIndex = new Set(CAT.ENTRIES.flatMap(e => e.tg || []));
-ok(!tagsInIndex.has('ハミルトン関数') && !tagsInIndex.has('ネーター'), 'アプリ用データのタグは正規名に置き換わっている');
+ok(!tagsInIndex.has('実験の考察') && !tagsInIndex.has('因果関係'), 'アプリ用データのタグは正規名に置き換わっている');
 
 console.log(`catalog.test: ${pass} 件 OK${fail ? `、${fail} 件失敗` : ''}`);
 process.exitCode = fail ? 1 : 0;

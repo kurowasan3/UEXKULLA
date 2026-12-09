@@ -1,0 +1,307 @@
+[
+ {
+  "id": "NS-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 0,
+  "minutes": 6,
+  "theme": "ネルンストの式",
+  "topic": "ネルンストの式",
+  "statement": {
+   "tex": "イオンの平衡電位は，$37^\\circ\\mathrm{C}$ でネルンストの式 $E=\\dfrac{61.5}{z}\\log_{10}\\dfrac{[\\text{外}]}{[\\text{内}]}\\ (\\mathrm{mV})$（$z$ はイオンの価数）で与えられる．\n\\begin{enumerate}\n\\item $[\\mathrm{K^+}]_{外}=5\\,\\mathrm{mM}$，$[\\mathrm{K^+}]_{内}=140\\,\\mathrm{mM}$ のとき $E_K$ を有効数字3桁で求めよ．\n\\item $[\\mathrm{Na^+}]_{外}=145$，$[\\mathrm{Na^+}]_{内}=14.5\\,\\mathrm{mM}$ のとき $E_{Na}$ を求めよ．\n\\item 静止膜電位（約 $-70\\,\\mathrm{mV}$）が $E_K$ に近い理由を選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-89.0\\,\\mathrm{mV}$ (2) $61.5\\,\\mathrm{mV}$ (3) 静止時の膜は K+ を最もよく通すから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $61.5\\log_{10}(5/140)=61.5\\times(-1.447)\\approx\\boldsymbol{-89.0\\,\\mathrm{mV}}$．\n\n(2) 比が 10 なので $\\boldsymbol{+61.5\\,\\mathrm{mV}}$．\n\n(3) 静止時は K$^+$ の漏洩チャネルが多く開いており，\\textbf{膜が K$^+$ を最もよく通す}ので，膜電位は $E_K$ に近づく．わずかな Na$^+$ の透過で $E_K$ より少し正になる．"
+   }
+  ],
+  "idea": {
+   "tex": "膜電位は，最もよく通るイオンの平衡電位に引き寄せられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) E_K [mV]：≈-89.0 (1%)\n(2) E_Na [mV]：61.5\n(3) 選択{ 静止時の膜は K⁺ を最もよく通すから | Na⁺/K⁺ ポンプが K⁺ だけを運ぶから | 細胞内に K⁺ が多いから | Cl⁻ が膜を通れないから }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ネルンストの式",
+   "平衡電位",
+   "静止膜電位",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "ゴールドマン＝ホジキン＝カッツの式",
+  "topic": "ゴールドマン＝ホジキン＝カッツの式",
+  "statement": {
+   "tex": "静止膜電位は GHK の式\n\\[ V=61.5\\log_{10}\\frac{P_K[\\mathrm{K}]_o+P_{Na}[\\mathrm{Na}]_o+P_{Cl}[\\mathrm{Cl}]_i}{P_K[\\mathrm{K}]_i+P_{Na}[\\mathrm{Na}]_i+P_{Cl}[\\mathrm{Cl}]_o}\\ (\\mathrm{mV}) \\]\nで与えられる．$P_K:P_{Na}:P_{Cl}=1:0.04:0.45$，$[\\mathrm{K}]_o=5$，$[\\mathrm{K}]_i=140$，$[\\mathrm{Na}]_o=145$，$[\\mathrm{Na}]_i=12$，$[\\mathrm{Cl}]_o=110$，$[\\mathrm{Cl}]_i=10$（mM）とする．\n\\begin{enumerate}\n\\item 静止膜電位を有効数字3桁で求めよ．\n\\item 活動電位のピークで $P_K:P_{Na}:P_{Cl}=1:20:0.45$ になったとすると，膜電位は正と負のどちらになるか．\n\\item Cl$^-$ の濃度の項が，分子では内側，分母では外側になっている理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-67.3\\,\\mathrm{mV}$ (2) 正 (3) Cl- は負電荷なので，濃度比の向きが陽イオンと逆になるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分子 $5+5.8+4.5=15.3$，分母 $140+0.48+49.5=190$．$61.5\\log_{10}(15.3/190)\\approx\\boldsymbol{-67.3\\,\\mathrm{mV}}$．\n\n(2) 分子 $5+2900+4.5$，分母 $140+240+49.5$ で比は約 6.8，膜電位は約 $+51\\,\\mathrm{mV}$ と\\textbf{正}になり，$E_{Na}$ に近づく．\n\n(3) 陰イオンでは電荷の符号が逆なので，ネルンストの式で $z=-1$ となり，\\textbf{濃度比が逆向き}になる．"
+   }
+  ],
+  "idea": {
+   "tex": "膜電位は各イオンの平衡電位の「透過性で重み付けした平均」のようなもの．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V [mV]：≈-67.3 (1%)\n(2) 選択{ 正 | 負 | 0 }\n(3) 記述：Cl⁻ は負電荷（z=−1）なので，濃度比が陽イオンと逆向きになるから"
+  },
+  "methods": [],
+  "tags": [
+   "GHK式",
+   "静止膜電位",
+   "透過性",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "活動電位の時間経過",
+  "topic": "活動電位の時間経過",
+  "statement": {
+   "tex": "ニューロンの活動電位の過程を，起こる順に並べよ．"
+  },
+  "answer": {
+   "tex": "閾値まで脱分極 → 電位依存性 Na+ チャネルが開く → Na+ の流入でピーク → Na+ チャネルの不活性化と K+ チャネルの開口 → 再分極 → 過分極（後過分極）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "閾値を超えると Na$^+$ チャネルが開き，Na$^+$ の流入がさらに脱分極を起こす\\textbf{正のフィードバック}で急上昇する．ピーク付近で Na$^+$ チャネルが\\textbf{不活性化}し，遅れて開く K$^+$ チャネルで再分極する．K$^+$ チャネルが閉じるのが遅いので一時的に静止電位より負になる．不活性化が戻るまでの間が不応期である．"
+   }
+  ],
+  "idea": {
+   "tex": "速い正のフィードバック（Na⁺）と遅い負のフィードバック（不活性化と K⁺）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 閾値まで脱分極する | 電位依存性 Na⁺ チャネルが開く | Na⁺ の流入で膜電位がピークに達する | Na⁺ チャネルが不活性化し K⁺ チャネルが開く | 膜電位が再分極する | 一時的に静止電位より過分極する }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "活動電位",
+   "イオンチャネル",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "チャネルの遮断と細胞外のイオン",
+  "topic": "チャネルの遮断と細胞外のイオン",
+  "statement": {
+   "tex": "イカの巨大軸索で次の操作をした．それぞれの量はどう変わるか．\n\\begin{enumerate}\n\\item テトロドトキシン（電位依存性 Na$^+$ チャネルを遮断）を加えたときの活動電位の大きさ．\n\\item テトラエチルアンモニウム（電位依存性 K$^+$ チャネルを遮断）を加えたときの活動電位の持続時間．\n\\item 細胞外の K$^+$ 濃度を上げたときの静止膜電位の絶対値．\n\\item 細胞外の Na$^+$ 濃度を下げたときの活動電位のピークの高さ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 減る（消える） (2) 増える（長くなる） (3) 減る（脱分極） (4) 減る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Na$^+$ の流入が起こらず，活動電位は\\textbf{消える}．(2) 再分極が遅れ，持続時間が\\textbf{長くなる}．\n\n(3) $E_K$ が 0 に近づき，静止膜電位の絶対値は\\textbf{減る}（脱分極）．高カリウム血症で心臓の興奮性が変わるのはこのため．\n\n(4) $E_{Na}$ が下がり，ピークは\\textbf{低くなる}．ピークが $E_{Na}$ に従うことは，活動電位が Na$^+$ による証拠となった（ホジキンとカッツ）．"
+   }
+  ],
+  "idea": {
+   "tex": "どのイオンの流れを止めたかで，どの局面が変わるかが決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 減る | 増える | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 減る | 増える | 変わらない }\n(4) 選択{ 減る | 増える | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "活動電位",
+   "イオンチャネル",
+   "薬理学",
+   "因果",
+   "選択",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "伝導速度と髄鞘",
+  "topic": "伝導速度と髄鞘",
+  "statement": {
+   "tex": "軸索の伝導速度 $v$ は，髄鞘のない軸索では直径 $d$ の平方根に，有髄の軸索ではおよそ $d$ に比例する．\n\\begin{enumerate}\n\\item 無髄の軸索で直径を 4 倍にすると，伝導速度は何倍になるか．\n\\item 有髄の軸索で直径を 4 倍にすると何倍か．\n\\item 同じ速さを得るのに，有髄の方が無髄よりはるかに細くて済む理由を，跳躍伝導の仕組みで説明せよ．\n\\item 多発性硬化症で伝導が遅れたり途絶えたりする理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ (2) $4$ (3) 髄鞘で膜の容量が小さく抵抗が大きいので電流が遠くまで届き，ランヴィエ絞輪だけで活動電位が起こる (4) 髄鞘が壊れて電流が漏れ，次の絞輪で閾値に達しにくくなるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\sqrt4=\\boldsymbol{2}$ 倍．イカは速い伝導のために直径 1 mm 近い巨大軸索を使う．\n\n(2) $\\boldsymbol{4}$ 倍．\n\n(3) 髄鞘は膜の\\textbf{容量を小さく，膜抵抗を大きく}するので，電流が漏れずに遠くまで届き，充電も速い．活動電位は Na$^+$ チャネルが集まった\\textbf{ランヴィエ絞輪}だけで起こり，絞輪から絞輪へと跳ぶ（跳躍伝導）．\n\n(4) 髄鞘が壊れると電流が漏れ，容量も大きくなって，次の絞輪で閾値に達しにくくなる．"
+   }
+  ],
+  "idea": {
+   "tex": "速さを得る2つの戦略：太くする（無髄）か，絶縁する（有髄）か．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 4\n(3) 記述：髄鞘で膜の容量が小さく抵抗が大きくなり電流が遠くまで届くので，ランヴィエ絞輪だけで活動電位が起こり跳躍する\n(4) 記述：髄鞘が壊れると電流が漏れ容量も増え，次の絞輪で閾値に達しにくくなるから"
+  },
+  "methods": [],
+  "tags": [
+   "伝導速度",
+   "髄鞘",
+   "跳躍伝導",
+   "ケーブル理論",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ホジキン＝ハクスリーのコンダクタンス",
+  "topic": "ホジキン＝ハクスリーのコンダクタンス",
+  "statement": {
+   "tex": "ホジキン＝ハクスリーのモデルでは，Na$^+$ のコンダクタンスは $g_{Na}=\\bar g_{Na}m^3h$（$m$ は活性化，$h$ は不活性化のゲート変数，0〜1）で，Na$^+$ の電流は $I_{Na}=g_{Na}(V-E_{Na})$ である．$\\bar g_{Na}=120\\,\\mathrm{mS/cm^2}$，$E_{Na}=+55\\,\\mathrm{mV}$ とする．\n\\begin{enumerate}\n\\item $m=0.90$，$h=0.60$ のとき $g_{Na}$ を有効数字3桁で求めよ．\n\\item $V=0\\,\\mathrm{mV}$ のときの $I_{Na}$（$\\mathrm{mA/cm^2}$）を有効数字3桁で求めよ（内向きを負とする）．\n\\item $m$ の指数が 3 であることは，チャネルの構造について何を示唆したか．\n\\item 活動電位の直後に強い刺激を与えても次の活動電位が起こらない（絶対不応期）理由を，$h$ を使って説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $52.5\\,\\mathrm{mS/cm^2}$ (2) $-2.89\\,\\mathrm{mA/cm^2}$ (3) 独立に動く 3 つの活性化ゲートがすべて開くと通る (4) h が小さい（不活性化）ので m が大きくなっても g_Na が小さい"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $120\\times0.729\\times0.60\\approx\\boldsymbol{52.5\\,\\mathrm{mS/cm^2}}$．\n\n(2) $52.5\\times(0-55)\\times10^{-3}\\approx\\boldsymbol{-2.89\\,\\mathrm{mA/cm^2}}$（内向き）．\n\n(3) \\textbf{独立に動く 3 つの同じゲート}がすべて開いたときだけ通る，と解釈できる．後に電位センサー（S4）が4つあるチャネル構造が明らかになった．\n\n(4) 活動電位の後は不活性化ゲートが閉じて \\textbf{$h$ が 0 に近い}ので，$m$ が開いても $g_{Na}$ が大きくならない．$h$ が戻るまで（数 ms）次の活動電位は起こらない．"
+   }
+  ],
+  "idea": {
+   "tex": "開くゲートと閉じるゲートの積がコンダクタンスを決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) g_Na [mS/cm^2]：≈52.5 (1%)\n(2) ≈-2.89 (1%)\n(3) 記述：独立に動く 3 つの活性化ゲート（電位センサー）がすべて開いたときに通る\n(4) 記述：不活性化ゲートが閉じて h が 0 に近いので，m が開いても g_Na が大きくならないから"
+  },
+  "methods": [],
+  "tags": [
+   "ホジキン＝ハクスリーモデル",
+   "イオンチャネル",
+   "不応期",
+   "数理モデル",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

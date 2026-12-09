@@ -96,7 +96,7 @@ try {
     const { ctx, page } = await openPage(browser, { scheme, seeded: !first });
     await page.goto(U + '#today'); await page.waitForTimeout(1000);
     if (!first) {
-      await page.evaluate(() => __lemma.open(['PM-06-006'])); await page.waitForTimeout(900);
+      await page.evaluate(() => __lemma.open(['GE-04-001'])); await page.waitForTimeout(900);
       await page.click('#quit'); await page.waitForTimeout(300);
     }
     await page.reload(); await page.waitForSelector('#todaygo'); await page.waitForTimeout(1500);   // 再読み込み後の最初の画面（あいさつの吹き出しが出る）
@@ -136,7 +136,7 @@ try {
     await page.goto(U + '#settings'); await page.waitForTimeout(900);
     await page.click('#amode [data-m="self"]'); await page.waitForTimeout(300);
     await page.goto(U + '#today'); await page.waitForTimeout(900);
-    await page.evaluate(() => __lemma.open(['PM-06-006'])); await page.waitForTimeout(1200);
+    await page.evaluate(() => __lemma.open(['GE-04-001'])); await page.waitForTimeout(1200);
     await page.locator('#conf button').nth(1).click(); await page.waitForTimeout(150);
     await check('自信', '#conf button');
     await page.click('#reveal'); await page.waitForTimeout(900);

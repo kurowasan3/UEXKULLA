@@ -1,0 +1,302 @@
+[
+ {
+  "id": "GE-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 0,
+  "minutes": 6,
+  "theme": "二遺伝子雑種",
+  "topic": "二遺伝子雑種",
+  "statement": {
+   "tex": "エンドウの種子の形（丸 $A$ が しわ $a$ に優性）と子葉の色（黄 $B$ が 緑 $b$ に優性）は，別々の染色体上にある．$AaBb$ どうしを交配した．\n\\begin{enumerate}\n\\item 子の表現型の比 丸黄：丸緑：しわ黄：しわ緑 を答えよ．\n\\item しわ緑（$aabb$）になる子の割合を分数で答えよ．\n\\item 丸黄の子のうち，$AaBb$ である割合を分数で答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $9:3:3:1$ (2) $\\dfrac1{16}$ (3) $\\dfrac49$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各遺伝子で 優性：劣性 $=3:1$，独立なので $(3:1)\\times(3:1)=\\boldsymbol{9:3:3:1}$．\n\n(2) $\\frac14\\times\\frac14=\\boldsymbol{1/16}$．\n\n(3) 丸黄は全体の $9/16$．そのうち $AaBb$ は $\\frac12\\times\\frac12=\\frac4{16}$．$\\dfrac{4/16}{9/16}=\\boldsymbol{4/9}$．「丸黄のうち」という条件付き確率に注意．"
+   }
+  ],
+  "idea": {
+   "tex": "独立な遺伝子の確率は掛け算．「〜のうち」は条件付き確率．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 9:3:3:1\n(2) 1/16\n(3) 4/9"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "メンデル遺伝",
+   "独立の法則",
+   "条件付き確率",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "ABO 式血液型",
+  "topic": "ABO 式血液型",
+  "statement": {
+   "tex": "ABO 式血液型は，対立遺伝子 $I^A$，$I^B$，$i$ で決まり，$I^A$ と $I^B$ は $i$ に対して優性，$I^A$ と $I^B$ の間は共優性である．A 型（$I^Ai$）の父と B 型（$I^Bi$）の母の間の子について答えよ．\n\\begin{enumerate}\n\\item 子の血液型の比 A：B：AB：O を答えよ．\n\\item O 型の子が生まれる確率を答えよ．\n\\item $I^A$ と $I^B$ がともに形質に現れる関係を何というか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1:1:1:1$ (2) $\\dfrac14$ (3) 共優性"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 父の配偶子 $I^A$，$i$，母の配偶子 $I^B$，$i$ の組合せで $I^AI^B$（AB），$I^Ai$（A），$I^Bi$（B），$ii$（O）が等確率．$\\boldsymbol{1:1:1:1}$．\n\n(2) $\\boldsymbol{1/4}$．(3) \\textbf{共優性}．AB 型の赤血球には A 抗原と B 抗原の両方がある．"
+   }
+  ],
+  "idea": {
+   "tex": "複対立遺伝子でも，配偶子の組合せを数えれば同じ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1:1:1:1\n(2) 1/4\n(3) 語句{ 共優性 / 共顕性 / codominance }"
+  },
+  "methods": [],
+  "tags": [
+   "ABO式血液型",
+   "複対立遺伝子",
+   "共優性",
+   "一問一答",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "致死遺伝子",
+  "topic": "致死遺伝子",
+  "statement": {
+   "tex": "マウスの黄色の毛色を決める $A^Y$ は，毛色については $a$（非黄色）に対して優性だが，$A^YA^Y$ は胚のうちに死ぬ．黄色どうし（$A^Ya$ × $A^Ya$）を交配した．\n\\begin{enumerate}\n\\item 生まれた子の 黄色：非黄色 の比を答えよ．\n\\item 生まれた子のうち，ヘテロ接合体の割合を答えよ．\n\\item $A^Y$ は，毛色と生存について，それぞれ優性・劣性のどちらとしてふるまうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2:1$ (2) $\\dfrac23$ (3) 毛色では優性，致死については劣性"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $A^YA^Y:A^Ya:aa=1:2:1$ のうち $A^YA^Y$ が死ぬので，黄色：非黄色 $=\\boldsymbol{2:1}$．\n\n(2) 生まれた子はすべて $A^Ya$ か $aa$ で，$\\boldsymbol{2/3}$ がヘテロ．\n\n(3) 毛色では\\textbf{優性}，致死作用は2コピーで現れるので\\textbf{劣性}．優性・劣性は遺伝子ではなく「形質ごと」の性質である．"
+   }
+  ],
+  "idea": {
+   "tex": "3:1 が崩れたら，ある遺伝子型が欠けていないかを疑う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2:1\n(2) 2/3\n(3) 選択{ 毛色では優性，致死については劣性 | どちらも優性 | どちらも劣性 | 毛色では劣性，致死については優性 }"
+  },
+  "methods": [],
+  "tags": [
+   "致死遺伝子",
+   "メンデル比",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "エピスタシスの比",
+  "topic": "エピスタシスの比",
+  "statement": {
+   "tex": "2 つの独立な遺伝子 $A/a$，$B/b$ の二重ヘテロ接合体どうしの交配で，F$_2$ の表現型の比が次のようになった．それぞれに当てはまる遺伝子の働き方を選べ．\n\\begin{enumerate}\n\\item $9:3:4$（例：ラブラドールの毛色．$ee$ はほかの遺伝子型によらず黄色）\n\\item $9:7$（例：2 つの遺伝子がともに優性のときだけ紫の花）\n\\item $15:1$（例：どちらか一方に優性の遺伝子があれば同じ形質）\n\\item $12:3:1$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 劣性エピスタシス (2) 補足遺伝子 (3) 重複遺伝子 (4) 優性エピスタシス"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "9:3:3:1 の 4 つの組（$A\\_B\\_$，$A\\_bb$，$aaB\\_$，$aabb$）のどれが同じ表現型になるかで決まる．\n\n(1) $aa$ が $B$ の効果を覆い隠す：$3+1=4$ がまとまる．\\textbf{劣性エピスタシス}．\n\n(2) $A\\_B\\_$ だけが紫：$3+3+1=7$．経路の2段階をそれぞれ担う\\textbf{補足遺伝子}．\n\n(3) $aabb$ だけが違う：\\textbf{重複遺伝子}．\n\n(4) 優性の $A$ が $B$ の効果を覆い隠す：$9+3=12$．\\textbf{優性エピスタシス}．"
+   }
+  ],
+  "idea": {
+   "tex": "比の和が 16 なら2遺伝子．どのクラスがまとまったかで相互作用の型が分かる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 劣性エピスタシス | 優性エピスタシス | 補足遺伝子 | 重複遺伝子 }\n(2) 選択{ 補足遺伝子 | 重複遺伝子 | 劣性エピスタシス | 優性エピスタシス }\n(3) 選択{ 重複遺伝子 | 補足遺伝子 | 劣性エピスタシス | 優性エピスタシス }\n(4) 選択{ 優性エピスタシス | 劣性エピスタシス | 補足遺伝子 | 重複遺伝子 }"
+  },
+  "methods": [],
+  "tags": [
+   "エピスタシス",
+   "遺伝子の相互作用",
+   "メンデル比",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "カイ二乗検定",
+  "topic": "カイ二乗検定",
+  "statement": {
+   "tex": "メンデルの二遺伝子雑種の F$_2$ は，丸黄 315，丸緑 108，しわ黄 101，しわ緑 32（計 556）であった．\n\\begin{enumerate}\n\\item $9:3:3:1$ を仮定したときの丸黄の期待値を求めよ．\n\\item $\\chi^2=\\sum\\dfrac{(O-E)^2}{E}$ を有効数字2桁で求めよ．\n\\item 自由度を答えよ．\n\\item 自由度 3 の $\\chi^2$ の 5\\,\\% 棄却点は $7.81$ である．結論を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $312.75$ (2) $0.47$ (3) $3$ (4) 9:3:3:1 の仮説は棄却されない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $556\\times9/16=\\boldsymbol{312.75}$（ほかは 104.25，104.25，34.75）．\n\n(2) $0.016+0.135+0.101+0.218\\approx\\boldsymbol{0.47}$．\n\n(3) クラス数 4 − 1 $=\\boldsymbol{3}$．\n\n(4) $0.47<7.81$ なので\\textbf{棄却されない}．ただし「棄却されない」は「証明された」ではない．逆に，メンデルのデータは期待に近すぎるという指摘（フィッシャー）もある．"
+   }
+  ],
+  "idea": {
+   "tex": "χ² 検定は「観察が仮説から偶然でありうる範囲か」を問う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 312.75\n(2) χ^2：≈0.470 (3%)\n(3) 3\n(4) 選択{ 9:3:3:1 の仮説は棄却されない | 9:3:3:1 の仮説は棄却される | 9:3:3:1 が証明された | 自由度が足りず判定できない }"
+  },
+  "methods": [],
+  "tags": [
+   "カイ二乗検定",
+   "メンデル比",
+   "統計",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "家系図での確率",
+  "topic": "家系図での確率",
+  "statement": {
+   "tex": "常染色体劣性の病気について，夫婦はどちらも発症していないが，それぞれに発症したきょうだいがいる．夫婦の両親はいずれも発症していない．\n\\begin{enumerate}\n\\item 夫が保因者である確率を答えよ．\n\\item この夫婦の最初の子が発症する確率を答えよ．\n\\item 夫婦にすでに発症していない子が 3 人いるとき，夫婦がともに保因者である確率を，ベイズの定理で求めよ（分数）．\n\\item そのとき，次の子が発症する確率を求めよ（分数）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac23$ (2) $\\dfrac19$ (3) $\\dfrac{27}{107}$ (4) $\\dfrac{27}{428}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 夫の両親はともに保因者．夫は発症していないので $AA:Aa=1:2$ の中にいる．$\\boldsymbol{2/3}$．\n\n(2) $\\frac23\\times\\frac23\\times\\frac14=\\boldsymbol{1/9}$．\n\n(3) 事前確率：ともに保因者 $4/9$，それ以外 $5/9$．ともに保因者なら3人とも発症しない確率は $(3/4)^3=27/64$，それ以外なら 1．\n\\[ \\frac{\\frac49\\cdot\\frac{27}{64}}{\\frac49\\cdot\\frac{27}{64}+\\frac59}=\\frac{108}{108+320}=\\boldsymbol{\\frac{27}{107}}. \\]\n\n(4) $\\frac{27}{107}\\times\\frac14=\\boldsymbol{27/428}\\approx0.063$．健康な子が生まれたという情報が，リスクを 0.111 から 0.063 に下げる．"
+   }
+  ],
+  "idea": {
+   "tex": "観察された健康な子の情報は，ベイズの定理で保因者の確率を更新する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2/3\n(2) 1/9\n(3) 27/107\n(4) 27/428"
+  },
+  "methods": [],
+  "tags": [
+   "家系分析",
+   "常染色体劣性",
+   "ベイズの定理",
+   "遺伝カウンセリング",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

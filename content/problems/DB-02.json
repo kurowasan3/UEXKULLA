@@ -1,0 +1,307 @@
+[
+ {
+  "id": "DB-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "DB-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "母性効果遺伝子",
+  "topic": "母性効果遺伝子",
+  "statement": {
+   "tex": "ショウジョウバエの $bicoid$ 遺伝子は，母親の体内で卵に mRNA が蓄えられ，胚の前側の構造をつくるのに必要である．$bicoid$ の劣性の機能喪失型対立遺伝子を $b$ とする．\n\\begin{enumerate}\n\\item $b/b$ の母親と野生型の父親の子は，遺伝子型と表現型がどうなるか．\n\\item $b/+$ の母親と $b/+$ の父親の子のうち，$b/b$ の子（雌）が成虫になって産む卵の表現型は．\n\\item このように子の表現型が母親の遺伝子型で決まる遺伝子を何というか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 遺伝子型は b/+ だが，前側を欠く (2) 前側を欠く (3) 母性効果遺伝子"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 子の遺伝子型は $b/+$ でも，卵に正常な $bicoid$ mRNA がないので\\textbf{前側（頭や胸）を欠いて死ぬ}．\n\n(2) $b/+$ の母親の卵には正常な mRNA があるので $b/b$ の子も正常に育つ．しかしその子が産む卵には正常な mRNA がないので，\\textbf{前側を欠く}．表現型が1世代遅れて現れる．\n\n(3) \\textbf{母性効果遺伝子}．"
+   }
+  ],
+  "idea": {
+   "tex": "表現型を決めるのは胚自身ではなく，卵をつくった母親の遺伝子型．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 遺伝子型は b/+ だが，前側の構造を欠く | 遺伝子型は b/+ で，正常に発生する | 遺伝子型は b/b で，前側を欠く | 遺伝子型は b/b で，正常に発生する }\n(2) 選択{ 前側の構造を欠く | 正常に発生する | 後側の構造を欠く | 半数が正常になる }\n(3) 語句{ 母性効果遺伝子 / 母性因子 / maternal effect gene / 母性遺伝子 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "母性効果遺伝子",
+   "bicoid",
+   "体軸",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "DB-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "DB-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "指数関数的な濃度勾配",
+  "topic": "指数関数的な濃度勾配",
+  "statement": {
+   "tex": "Bicoid タンパク質の濃度は，前端からの距離 $x$ に対して $C(x)=C_0e^{-x/\\lambda}$ で減る．$\\lambda=100\\,\\mu\\mathrm{m}$，胚の長さは $500\\,\\mu\\mathrm{m}$ とする．\n\\begin{enumerate}\n\\item 濃度が前端の $1/10$ になる位置 $x$（µm）を有効数字3桁で求めよ．\n\\item 後端での濃度は前端の何分の1か（$e^{5}\\approx148$）．\n\\item $C_0$ が 2 倍になる（$bicoid$ の遺伝子を 4 コピーもつ母親）と，ある濃度のしきい値の位置は後ろへ何 µm ずれるか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $230$ (2) $148$ 分の 1 (3) $69.3$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $x=\\lambda\\ln10\\approx\\boldsymbol{230\\,\\mu\\mathrm{m}}$．(2) $e^{-5}$，約 $\\boldsymbol{1/148}$．\n\n(3) しきい値の位置は $x^*=\\lambda\\ln(C_0/C^*)$ なので，$C_0$ が 2 倍で $\\lambda\\ln2\\approx\\boldsymbol{69.3\\,\\mu\\mathrm{m}}$ 後ろへずれる．実際に頭部の領域が後ろへ広がる．"
+   }
+  ],
+  "idea": {
+   "tex": "指数勾配では，濃度の「比」が位置の「差」に対応する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) x [μm]：≈230 (1%)\n(2) ≈148 (2%)\n(3) ≈69.3 (1%)"
+  },
+  "methods": [],
+  "tags": [
+   "モルフォゲン",
+   "濃度勾配",
+   "位置情報",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "DB-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "DB-02",
+  "level": 1,
+  "minutes": 8,
+  "theme": "体節形成の遺伝子の階層",
+  "topic": "体節形成の遺伝子の階層",
+  "statement": {
+   "tex": "ショウジョウバエの前後軸のパターンは，遺伝子のグループが順にはたらいて決まる．上位から順に並べよ．"
+  },
+  "answer": {
+   "tex": "母性効果遺伝子 → ギャップ遺伝子 → ペアルール遺伝子 → セグメントポラリティ遺伝子 → ホメオティック（Hox）遺伝子"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{母性効果遺伝子}（$bicoid$ など）の勾配 → 大まかな領域を決める\\textbf{ギャップ遺伝子} → 2体節ごとの縞の\\textbf{ペアルール遺伝子} → 各体節の前後を決める\\textbf{セグメントポラリティ遺伝子}．体節の個性（どの付属肢をつくるか）は \\textbf{Hox 遺伝子}が与える．上位の遺伝子の産物が下位の遺伝子の転写を調節する．"
+   }
+  ],
+  "idea": {
+   "tex": "粗い位置情報から細かい周期パターンへ，段階的に精密化される．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 母性効果遺伝子 | ギャップ遺伝子 | ペアルール遺伝子 | セグメントポラリティ遺伝子 | ホメオティック（Hox）遺伝子 }"
+  },
+  "methods": [],
+  "tags": [
+   "体節形成",
+   "ギャップ遺伝子",
+   "ペアルール遺伝子",
+   "Hox",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "DB-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "DB-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ホメオティック突然変異",
+  "topic": "ホメオティック突然変異",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item $Antennapedia$ が頭部でも発現する機能獲得変異体では，何が起こるか．\n\\item $Ultrabithorax$（第3胸節の個性を決める）の機能喪失変異体では，何が起こるか．\n\\item Hox 遺伝子が染色体上に並ぶ順序と，体の前後軸で働く領域の順序が一致することを何というか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 触角が脚に変わる (2) 平均棍が翅に変わり，翅が4枚になる (3) コリニアリティ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 頭部の触角が胸部の付属肢（\\textbf{脚}）に変わる．\n\n(2) 第3胸節が第2胸節の個性になり，平均棍が\\textbf{翅になって 4 枚翅}になる．\n\n(3) \\textbf{コリニアリティ（空間的共線性）}．脊椎動物の Hox 遺伝子群でも保たれ，Hox は動物に広く共通する「体の座標系」をつくる．"
+   }
+  ],
+  "idea": {
+   "tex": "Hox 遺伝子は「何をつくるか」ではなく「ここはどこか」を指定する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 触角が脚に変わる | 脚が触角に変わる | 頭部がなくなる | 眼が増える }\n(2) 選択{ 平均棍が翅に変わり，翅が4枚になる | 翅がなくなる | 脚が翅に変わる | 平均棍が脚に変わる }\n(3) 語句{ コリニアリティ / 共線性 / 空間的共線性 / colinearity }"
+  },
+  "methods": [],
+  "tags": [
+   "Hox遺伝子",
+   "ホメオティック突然変異",
+   "コリニアリティ",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "DB-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "DB-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "位置情報の精度",
+  "topic": "位置情報の精度",
+  "statement": {
+   "tex": "勾配 $C(x)=C_0e^{-x/\\lambda}$（$\\lambda=100\\,\\mu\\mathrm{m}$）の濃度を細胞が読み取るとき，濃度の相対誤差が $\\delta C/C=0.10$ あるとする．\n\\begin{enumerate}\n\\item 位置の誤差 $\\delta x=\\left|\\dfrac{dC}{dx}\\right|^{-1}\\delta C$ を求めよ（µm）．\n\\item 核の間隔が約 $8\\,\\mu\\mathrm{m}$ のとき，この精度で隣の核と区別できるか．\n\\item 実際の Hunchback の境界は (1) より鋭い．精度を上げる仕組みを2つ挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $10$ (2) ほぼ区別できない（同程度） (3) 時間平均，協同的な結合，複数の勾配の組合せ など"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $dC/dx=-C/\\lambda$ なので $\\delta x=\\lambda\\,\\delta C/C=\\boldsymbol{10\\,\\mu\\mathrm{m}}$．指数勾配では位置の誤差が位置によらない．\n\n(2) 核の間隔と\\textbf{同程度}で，ぎりぎり区別できるかどうか．\n\n(3) 読み取りを長い時間平均してノイズを減らす，隣の核どうしで情報を共有する（拡散），協同的な結合で応答を急にする，前後両方の勾配や下流の遺伝子どうしの相互抑制で境界を鋭くする，など．"
+   }
+  ],
+  "idea": {
+   "tex": "位置の誤差＝勾配の長さ×濃度の相対誤差．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) δx [μm]：10\n(2) 選択{ ほぼ区別できない（同程度） | 十分に区別できる | まったく区別できない }\n(3) 記述：時間平均，隣の核との平均（拡散），協同的な結合，複数の勾配や遺伝子間の相互抑制 などから2つ"
+  },
+  "methods": [],
+  "tags": [
+   "位置情報",
+   "ノイズ",
+   "モルフォゲン",
+   "精度",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "DB-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "DB-02",
+  "level": 4,
+  "minutes": 25,
+  "theme": "合成・拡散・分解モデル",
+  "topic": "合成・拡散・分解モデル",
+  "statement": {
+   "tex": "モルフォゲンが前端で一定の速さで合成され，拡散係数 $D$ で広がり，速度定数 $k$ で分解されるとする．1次元の定常状態では $D\\dfrac{d^2C}{dx^2}=kC$ となる．\n\\begin{enumerate}\n\\item 定常解が $C=C_0e^{-x/\\lambda}$ となる $\\lambda$ を $D,k$ で表せ．\n\\item $D=1.0\\,\\mu\\mathrm{m^2/s}$，$k=1.0\\times10^{-4}\\,\\mathrm{s^{-1}}$ のとき $\\lambda$（µm）を求めよ．\n\\item 定常状態に近づくまでの時間の目安 $1/k$ を時間（h）で求めよ（有効数字2桁）．\n\\item 胚の大きさが違っても体のパターンの比率が保たれる（スケーリング）には，$\\lambda$ がどうなる必要があるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\lambda=\\sqrt{D/k}$ (2) $100$ (3) $2.8$ (4) 胚の長さに比例して $\\lambda$ が変わる必要がある"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 代入すると $D/\\lambda^2=k$，$\\boldsymbol{\\lambda=\\sqrt{D/k}}$．\n\n(2) $\\sqrt{1.0/10^{-4}}=\\boldsymbol{100\\,\\mu\\mathrm{m}}$．\n\n(3) $10^4\\,\\mathrm{s}\\approx\\boldsymbol{2.8}$ 時間．発生の速さに比べて遅すぎると，勾配が定常になる前に読み取られることになる．\n\n(4) 位置 $x$ ではなく比 $x/L$ でパターンが決まるには，\\textbf{$\\lambda\\propto L$}（胚の長さ）である必要がある．$D$ や $k$ が胚の大きさに応じて調節される仕組み（拡大・縮小する分解など）が研究されている．"
+   }
+  ],
+  "idea": {
+   "tex": "勾配の長さは「拡散の速さ」と「分解の速さ」の比で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) λ：sqrt(D/k)\n(2) λ [μm]：100\n(3) ≈2.78 (3%)\n(4) 記述：λ が胚の長さに比例する（D や k が大きさに応じて調節される）必要がある"
+  },
+  "methods": [],
+  "tags": [
+   "モルフォゲン",
+   "反応拡散",
+   "スケーリング",
+   "微分方程式",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

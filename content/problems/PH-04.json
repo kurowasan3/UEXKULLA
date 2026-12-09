@@ -1,0 +1,310 @@
+[
+ {
+  "id": "PH-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-04",
+  "level": 0,
+  "minutes": 6,
+  "theme": "甲状腺ホルモンの負のフィードバック",
+  "topic": "甲状腺ホルモンの負のフィードバック",
+  "statement": {
+   "tex": "視床下部の TRH → 下垂体前葉の TSH → 甲状腺のチロキシン（T$_4$）の順に分泌が促され，チロキシンは TRH と TSH の分泌を抑える．\nチロキシンを服用し続けた健康な人で，次の量はどう変わるか．\n\\begin{enumerate}\n\\item 血中の TSH\n\\item 本人の甲状腺がつくるチロキシン\n\\item 甲状腺の大きさ\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 減る (2) 減る (3) 減る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "血中のチロキシンが高いので負のフィードバックで TSH が\\textbf{減り}，甲状腺への刺激が減って本人の甲状腺のチロキシン合成も\\textbf{減り}，甲状腺は\\textbf{縮む}傾向になる．"
+   }
+  ],
+  "idea": {
+   "tex": "外から与えたホルモンは，体自身の分泌を抑える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 減る | 増える | 変わらない }\n(2) 選択{ 減る | 増える | 変わらない }\n(3) 選択{ 減る | 増える | 変わらない }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "負のフィードバック",
+   "甲状腺",
+   "ホルモン",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-04",
+  "level": 1,
+  "minutes": 8,
+  "theme": "血糖値の調節",
+  "topic": "血糖値の調節",
+  "statement": {
+   "tex": "次の働きをもつホルモンを答えよ．\n\\begin{enumerate}\n\\item すい臓の B 細胞から分泌され，血糖値を下げる．\n\\item すい臓の A 細胞から分泌され，肝臓のグリコーゲン分解を促して血糖値を上げる．\n\\item 副腎皮質から分泌され，タンパク質からの糖新生を促して血糖値を上げる．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) インスリン (2) グルカゴン (3) 糖質コルチコイド（コルチゾール）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{インスリン}．血糖値を下げるホルモンはこれだけである．(2) \\textbf{グルカゴン}．(3) \\textbf{糖質コルチコイド}．アドレナリンも血糖値を上げる．上げるホルモンが複数あるのは，低血糖が脳にとって危険なためと考えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "下げるのは1つ，上げるのは多数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ インスリン / insulin }\n(2) 語句{ グルカゴン / glucagon }\n(3) 語句{ 糖質コルチコイド / コルチゾール / グルココルチコイド / cortisol / 糖質コルチコイド（コルチゾール） }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "血糖調節",
+   "インスリン",
+   "グルカゴン",
+   "一問一答",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-04",
+  "level": 2,
+  "minutes": 15,
+  "theme": "検査値から病変の場所を推定する",
+  "topic": "検査値から病変の場所を推定する",
+  "statement": {
+   "tex": "甲状腺の機能低下の患者 3 人の検査値は次のとおりだった（↑ 高い，↓ 低い）．\n\\begin{tabular}{lcc}\n患者 & TSH & 遊離 T$_4$ \\\\\nA & ↑ & ↓ \\\\\nB & ↓ & ↓ \\\\\nC & ↑ & ↑\n\\end{tabular}\n\\begin{enumerate}\n\\item A の病変の場所として最も可能性が高いものを選べ．\n\\item B ではどうか．\n\\item C は甲状腺ホルモンが高いのに機能低下の症状がある．考えられる原因を選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 甲状腺 (2) 下垂体（または視床下部） (3) 甲状腺ホルモン受容体の異常（ホルモン不応症）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ホルモンが低く，それを促す TSH が高い（フィードバックで上がっている）→ \\textbf{甲状腺}自体の病変（原発性，橋本病など）．\n\n(2) ホルモンも TSH も低い → TSH をつくれない\\textbf{下垂体}（または視床下部）の病変（続発性）．\n\n(3) ホルモンは多いのに効かず，フィードバックも効かないので TSH も高い → \\textbf{受容体の異常}（ホルモン不応症）．（TSH を出す腫瘍なら機能亢進になる．）"
+   }
+  ],
+  "idea": {
+   "tex": "「ホルモン」と「それを促すホルモン」の組合せで，どの段が壊れたかがわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 甲状腺 | 下垂体 | 視床下部 | 標的組織の受容体 }\n(2) 選択{ 下垂体（または視床下部） | 甲状腺 | 標的組織の受容体 | 腎臓 }\n(3) 選択{ 甲状腺ホルモン受容体の異常（ホルモン不応症） | 甲状腺の破壊 | 下垂体の機能低下 | ヨウ素の不足 }"
+  },
+  "methods": [],
+  "tags": [
+   "甲状腺",
+   "フィードバック",
+   "臨床検査",
+   "推論",
+   "選択",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "1 型と 2 型の糖尿病",
+  "topic": "1 型と 2 型の糖尿病",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item すい臓の B 細胞が自己免疫で破壊され，インスリンがほとんど分泌されない糖尿病は何型か．\n\\item 2 型糖尿病の初期には，血中インスリン濃度が健常者より高いことがある．その理由を説明せよ．\n\\item 運動が 2 型糖尿病の血糖の管理に役立つ理由を1つ述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 1 型 (2) インスリンが効きにくく（インスリン抵抗性），それを補うために多く分泌されるから (3) 筋の収縮がインスリンと別の経路で GLUT4 を膜に移し，グルコースの取り込みを増やすから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{1 型}．インスリンの補充が必須．\n\n(2) 標的組織の\\textbf{インスリン抵抗性}のため，同じ血糖を保つのに\\textbf{多くのインスリンが必要}になり，B 細胞が多く分泌している．やがて B 細胞が疲弊して分泌が減ると血糖が上がる．\n\n(3) 筋の収縮は AMPK などを介して，\\textbf{インスリンによらずに GLUT4 を細胞膜へ移し}，グルコースの取り込みを増やす．継続的な運動はインスリン感受性も高める．"
+   }
+  ],
+  "idea": {
+   "tex": "「ホルモンがない」病気と「ホルモンが効かない」病気．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ 1型 / 1 型 / 一型 / I型 }\n(2) 記述：インスリン抵抗性のためインスリンが効きにくく，血糖を保つために多く分泌されるから\n(3) 記述：筋の収縮がインスリンとは別の経路で GLUT4 を細胞膜に移し，グルコースの取り込みを増やすから（インスリン感受性も上がる）"
+  },
+  "methods": [],
+  "tags": [
+   "糖尿病",
+   "インスリン抵抗性",
+   "GLUT4",
+   "一問一答",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ホルモンの半減期と定常濃度",
+  "topic": "ホルモンの半減期と定常濃度",
+  "statement": {
+   "tex": "あるホルモンの分布容積は $V=10\\,\\mathrm{L}$，クリアランスは $CL=1.0\\,\\mathrm{L/min}$ で，一次の速度で除去される．\n\\begin{enumerate}\n\\item 半減期（分）を有効数字3桁で求めよ（$t_{1/2}=\\ln2\\cdot V/CL$）．\n\\item 一定の速さ $5.0\\,\\mu\\mathrm{g/min}$ で注入し続けたときの定常濃度（µg/L）を求めよ．\n\\item 注入を始めてから定常濃度の 90\\,\\% に達するまでの時間（分）を有効数字3桁で求めよ．\n\\item 半減期の短いホルモンが，速い調節に向いている理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.93$ (2) $5.0$ (3) $23.0$ (4) 分泌を変えると濃度がすぐに新しい値に追従するから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\ln2\\times10\\approx\\boldsymbol{6.93}$ 分．\n\n(2) 定常では 入る量 ＝ 出る量：$C_{ss}=5.0/1.0=\\boldsymbol{5.0\\,\\mu\\mathrm{g/L}}$．\n\n(3) $C(t)=C_{ss}(1-e^{-t/\\tau})$，$\\tau=V/CL=10$ 分．$e^{-t/10}=0.1$ より $t=10\\ln10\\approx\\boldsymbol{23.0}$ 分．\n\n(4) 応答の速さは除去の時定数で決まる．\\textbf{半減期が短いほど，分泌を変えたときに濃度が速く新しい値に追従}する．インスリン（数分）やアドレナリン（約 1 分）は速い調節，甲状腺ホルモン（約 1 週間）はゆっくりした調節を担う．"
+   }
+  ],
+  "idea": {
+   "tex": "定常濃度＝入力÷除去の速さ．応答の速さ＝除去の時定数．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) t_{1/2} [分]：≈6.93 (1%)\n(2) 5\n(3) ≈23.0 (1%)\n(4) 記述：除去が速いので，分泌を変えると濃度がすぐ新しい値に追従するから"
+  },
+  "methods": [],
+  "tags": [
+   "薬物動態",
+   "ホルモン",
+   "半減期",
+   "微分方程式",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-04",
+  "level": 4,
+  "minutes": 25,
+  "theme": "負のフィードバックのゲイン",
+  "topic": "負のフィードバックのゲイン",
+  "statement": {
+   "tex": "体温の調節を負のフィードバックとみなす．外気の変化が，調節がなければ体温を $\\Delta T_0=10^\\circ\\mathrm{C}$ 下げるとする．フィードバックのゲインを $G$ とすると，調節があるときの体温の変化は $\\Delta T=\\dfrac{\\Delta T_0}{1+G}$ となる．\n\\begin{enumerate}\n\\item $G=33$ のとき，実際の体温の変化を有効数字3桁で求めよ．\n\\item 体温の変化を $0.1^\\circ\\mathrm{C}$ 以下にするのに必要なゲインを求めよ．\n\\item ゲインを大きくするほど誤差は小さくなるが，信号の伝わりに遅れがあると問題が生じる．何が起こるか説明せよ．\n\\item 誤差を 0 にする制御の仕組み（たとえば誤差を時間積分する）が生物にも見られる．その例を1つ挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.294$ ℃ (2) $99$ (3) 修正が行き過ぎて振動する（不安定になる） (4) 細菌の走化性の適応など（積分フィードバック）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10/34\\approx\\boldsymbol{0.294^\\circ\\mathrm{C}}$．\n\n(2) $10/(1+G)\\le0.1$ より $G\\ge\\boldsymbol{99}$．\n\n(3) 遅れがあると，誤差を修正する信号が届くころには状態が変わっていて，\\textbf{修正が行き過ぎ（オーバーシュート）}，ゲインが大きいほど\\textbf{振動}が大きくなり不安定になる．精度と安定性はトレードオフである．\n\n(4) 大腸菌の走化性は，刺激の強さによらず元の回転の頻度に完全に戻る（完全適応）．これはメチル化による\\textbf{積分フィードバック}で実現されている．血中カルシウムの調節にも同様の仕組みが提案されている．"
+   }
+  ],
+  "idea": {
+   "tex": "比例制御には残差が残る．大きなゲインは遅れと組み合わさると振動を生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.294 (3%)\n(2) G：99\n(3) 記述：修正が行き過ぎてオーバーシュートし，振動して不安定になる\n(4) 記述：細菌の走化性の完全適応（メチル化による積分フィードバック），血中カルシウムの調節 など"
+  },
+  "methods": [],
+  "tags": [
+   "負のフィードバック",
+   "制御理論",
+   "恒常性",
+   "完全適応",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

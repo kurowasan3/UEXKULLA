@@ -1738,6 +1738,9 @@ function renderWritten(step, e) {
   // UEXKULLA：「選択{…}」の欄は、どの解答の形式でも選択肢から選ぶ（先頭が正解。文章の選択肢）
   fields.forEach(x => {
     if (x.f.kind === 'select') { x.mode = 'choice'; x.textOpts = true; x.opts = x.f.opts; x.order = shuffle(x.opts.map((_, i) => i)); x.pick = null; }
+    // 複数選択{…}：ボタンを付け外し。順序{…}：タップした順に番号が付く（もう一度押すと外れる）
+    if (x.f.kind === 'multi') { x.mode = 'choice'; x.textOpts = true; x.multi = true; x.opts = x.f.opts; x.order = shuffle(x.opts.map((_, i) => i)); x.picks = new Set(); }
+    if (x.f.kind === 'order') { x.mode = 'choice'; x.textOpts = true; x.seqMode = true; x.opts = x.f.opts; x.order = shuffle(x.opts.map((_, i) => i)); x.seq = []; }
   });
   const typedFields = fields.filter(x => x.f.kind !== 'self' && x.mode !== 'choice');
   const inputNote = mode === 'choice' && spec && !useChoice && typedFields.length ? '<p class="muted pen">この問題には選択肢がないので、答えを入力します。</p>' : '';
@@ -1804,10 +1807,20 @@ function renderWritten(step, e) {
     if (x.mode === 'choice') {
       const done = !!res || a.revealed;
       return `<div class="field pick ${res ? (res.ok ? 'is-ok' : 'is-ng') : ''}" data-k="${k}">
-        ${lab || mark ? `<div class="frow">${lab}${mark}</div>` : ''}
+        ${lab || mark || x.multi || x.seqMode ? `<div class="frow">${lab}${x.multi ? '<span class="muted">当てはまるものをすべて選ぶ</span>' : x.seqMode ? '<span class="muted">正しい順にタップ（もう一度押すと外れる）</span>' : ''}${mark}</div>` : ''}
         <div class="choices opts">${x.order.map(i => {
-          const cls = done ? (i === 0 ? 'right' : i === x.pick ? 'wrong' : '') : (i === x.pick ? 'on' : '');
-          return `<button class="choice ${cls}${x.textOpts ? ' text' : ''}" data-k="${k}" data-i="${i}" ${done ? 'disabled' : ''}>${x.textOpts ? rich(x.opts[i]) : `$\\displaystyle ${esc(x.opts[i])}$`}</button>`;
+          let cls, badge = '';
+          if (x.multi) {
+            const on = x.picks.has(i), ans = x.f.ans.includes(i);
+            cls = done ? (ans ? 'right' : on ? 'wrong' : '') : (on ? 'on' : '');
+            if (done && ans && !on) badge = '<span class="obadge">選び忘れ</span>';
+          } else if (x.seqMode) {
+            const pos = x.seq.indexOf(i);
+            cls = done ? (pos === i ? 'right' : 'wrong') : (pos >= 0 ? 'on' : '');
+            badge = pos >= 0 ? `<span class="obadge">${pos + 1}</span>` : '';
+            if (done && pos !== i) badge += `<span class="obadge ok">正しくは ${i + 1}</span>`;
+          } else cls = done ? (i === 0 ? 'right' : i === x.pick ? 'wrong' : '') : (i === x.pick ? 'on' : '');
+          return `<button class="choice ${cls}${x.textOpts ? ' text' : ''}" data-k="${k}" data-i="${i}" ${done ? 'disabled' : ''}>${badge}${x.textOpts ? rich(x.opts[i]) : `$\\displaystyle ${esc(x.opts[i])}$`}</button>`;
         }).join('')}</div>
       </div>`;
     }
@@ -1854,7 +1867,10 @@ function renderWritten(step, e) {
     $$('#inputs .choice').forEach(btn => btn.addEventListener('click', () => {
       const x = fields[+btn.dataset.k];
       if (a.results || a.revealed) return;
-      x.pick = +btn.dataset.i;
+      const i = +btn.dataset.i;
+      if (x.multi) { if (x.picks.has(i)) x.picks.delete(i); else x.picks.add(i); drawInputs(); play('tap'); actions(); return; }
+      if (x.seqMode) { const p = x.seq.indexOf(i); if (p >= 0) x.seq.splice(p, 1); else x.seq.push(i); drawInputs(); play('tap'); actions(); return; }
+      x.pick = i;
       $$(`#inputs .choice[data-k="${btn.dataset.k}"]`).forEach(o => o.classList.toggle('on', o === btn));
       play('tap');
       actions();
@@ -1903,7 +1919,7 @@ function renderWritten(step, e) {
   }));
 
   function filled() {
-    return autoFields.every(x => x.mode === 'choice' ? x.pick !== null : x.mode === 'cases' ? x.rows.some(r => r.cond.trim() && r.val.trim()) : x.text.trim());
+    return autoFields.every(x => x.mode === 'choice' ? (x.multi ? x.picks.size > 0 : x.seqMode ? x.seq.length === x.opts.length : x.pick !== null) : x.mode === 'cases' ? x.rows.some(r => r.cond.trim() && r.val.trim()) : x.text.trim());
   }
   function actions() {
     const box = $('#actions');
@@ -1932,6 +1948,8 @@ function renderWritten(step, e) {
 
   function checkOne(x) {
     if (x.f.kind === 'self') return { ok: null };
+    if (x.multi) return { ...checkField(x.f, { picks: [...x.picks] }), choice: true };
+    if (x.seqMode) return { ...checkField(x.f, { seq: x.seq }), choice: true };
     if (x.mode === 'choice') return { ok: x.pick === 0, choice: true };
     return checkField(x.f, x.mode === 'cases' ? { mode: 'cases', rows: x.rows } : { mode: 'plain', text: x.text });
   }
@@ -2011,6 +2029,8 @@ function renderWritten(step, e) {
       if (f.kind === 'self') return `<span class="muted">${esc(f.sub)}${f.text ? '：' + esc(f.text) : '（解説を参照）'}</span>`;
       const lab = f.label ? `${labelHTML(f.label)} ＝ ` : '';
       if (f.kind === 'select' || f.kind === 'word') return `<span class="akf">${lab}${rich(f.kind === 'select' ? f.opts[0] : f.alts.join('／'))}</span>`;
+      if (f.kind === 'multi') return `<span class="akf">${lab}${f.ans.map(i => rich(f.opts[i])).join('，')}</span>`;
+      if (f.kind === 'order') return `<span class="akf">${lab}${f.opts.map(o => rich(o)).join(' → ')}</span>`;
       return `<span class="akf">${lab}$\\displaystyle ${esc(fieldTeX(f))}$</span>`;
     }).join('')}</span></div>`).join('')}</div>`;
   }
@@ -2231,16 +2251,16 @@ const DEFAULT_EXPRS = ['y=V x/(K+x)', 'V=1', 'K=1', 'y=V x/(K(1+q)+x)', 'q=1'];
 const PRESETS = [
   { name: 'ミカエリス＝メンテンと競合阻害', exprs: ['y=V x/(K+x)', 'V=1', 'K=1', 'y=V x/(K(1+q)+x)', 'q=1'] },
   { name: 'ヒル式（協同的結合）', exprs: ['y=x^n/(K^n+x^n)', 'n=4', 'K=1', 'y=x/(K+x)'] },
-  { name: 'ヘモグロビンの酸素解離曲線とボーア効果', exprs: ['y=x^2.8/(26^2.8+x^2.8)', 'y=x^2.8/(p^2.8+x^2.8)', 'p=32'] },
-  { name: 'ロジスティック成長', exprs: ['y=K/(1+(K/a-1)e^(-r x))', 'K=10', 'r=1', 'a=0.5', 'y=K'] },
+  { name: 'ヘモグロビンの酸素解離曲線とボーア効果', exprs: ['y=x^3/(1+x^3)', 'y=x^3/(h^3+x^3)', 'h=2'] },
+  { name: 'ロジスティック成長', exprs: ['y=K/(1+(K/a-1)e^(-r x))', 'K=3', 'r=1', 'a=0.2', 'y=K'] },
   { name: 'ロトカ＝ヴォルテラの軌道（保存量の等高線）', exprs: ['x-ln(x)+y-ln(y)=E', 'E=2.6'] },
   { name: '遺伝子トグルスイッチのヌルクライン', exprs: ['y=a/(1+x^n)', 'x=a/(1+y^n)', 'a=3', 'n=2'] },
   { name: 'フィッツヒュー＝南雲モデルのヌルクライン', exprs: ['y=x-x^3/3+I', 'y=(x+a)/b', 'I=0.5', 'a=0.7', 'b=0.8'] },
-  { name: 'カリウムの平衡電位（ネルンスト式）', exprs: ['y=61.5 ln(x/c)/ln(10)', 'c=140', 'y=-90'] },
+  { name: 'ネルンスト式（縦軸は 61.5 mV 単位）', exprs: ['y=log(x)/log(10)', 'x=0.036', 'y=-1.45'] },
   { name: 'ハーディー＝ワインベルグの遺伝子型頻度', exprs: ['y=x^2', 'y=2x(1-x)', 'y=(1-x)^2'] },
   { name: '有利な突然変異の固定確率（木村）', exprs: ['y=(1-e^(-4n s x))/(1-e^(-4n s))', 'n=50', 's=0.01', 'y=x'] },
   { name: 'SIR モデルの最終規模方程式', exprs: ['y=1-e^(-R x)', 'y=x', 'R=2'] },
-  { name: '指数増殖と倍加時間', exprs: ['y=2^(x/d)', 'd=1', 'y=e^(r x)', 'r=0.5'] },
+  { name: '指数増殖と倍加時間', exprs: ['y=2^(x/d)', 'd=2', 'y=e^(r x)', 'r=0.3'] },
   { name: 'モルフォゲン勾配としきい値', exprs: ['y=e^(-x/l)', 'l=1', 'y=c', 'c=0.3'] },
 ];
 

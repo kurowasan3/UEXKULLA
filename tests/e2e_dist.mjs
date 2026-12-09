@@ -55,14 +55,14 @@ try {
   await page.waitForTimeout(1500);
   ok(await page.locator('#random').count() === 1, 'ホームが出る');
   // 入力式の採点（parser.js の compile）。本文は dist の塊（data/b/）から，その問題の分だけ読む
-  // PM-08-001（本文の塊 data/b/PM-08-0.json）：(1) 3 (2) 2 (3) 6
+  // MB-04-001（本文の塊 data/b/MB-04-0.json）：(1) 64 (2) 16 (3) 3
   const got = [];
   page.on('response', r => { const u = new URL(r.url()); if (u.pathname.includes('/data/b/') || u.pathname.includes('/data/f-')) got.push([u.pathname.split('/data/')[1], r.status()]); });
-  await page.evaluate("__lemma.open(['PM-08-001'])"); await page.waitForTimeout(1000);
-  ok(got.length === 1 && got[0][0] === 'b/PM-08-0.json' && got[0][1] === 200, `dist の本文の塊を1つだけ読む（${got.map(x => x.join(':'))}）`);
+  await page.evaluate("__lemma.open(['MB-04-001'])"); await page.waitForTimeout(1000);
+  ok(got.length === 1 && got[0][0] === 'b/MB-04-0.json' && got[0][1] === 200, `dist の本文の塊を1つだけ読む（${got.map(x => x.join(':'))}）`);
   await page.locator('#conf button').nth(1).click();
   const inp = page.locator('#inputs input');
-  for (const [i, v] of ['3', '2', '6'].entries()) await inp.nth(i).fill(v);
+  for (const [i, v] of ['64', '16', '3'].entries()) await inp.nth(i).fill(v);
   await page.click('#judge'); await page.waitForTimeout(600);
   ok(await page.locator('.katex').count() > 0, 'KaTeX で数式が出る');
   ok(await page.locator('#inputs .is-ok').count() === 3 && (await page.locator('.verdict').innerText()).includes('完答'), '採点できる（正しく答えて完答）');
@@ -84,15 +84,15 @@ try {
     await p2.goto(U + '#today'); await p2.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {});
     await p2.reload(); await p2.waitForTimeout(1200);
     hits.length = 0;
-    await p2.evaluate("__lemma.open(['PM-08-001','PM-06-006'])"); await p2.waitForTimeout(1200);
+    await p2.evaluate("__lemma.open(['MB-04-001','GE-04-001'])"); await p2.waitForTimeout(1200);
     const first = hits.filter(h => h.includes('/data/b/')).length;
     await p2.goto(U + '#today'); await p2.reload(); await p2.waitForTimeout(1200);
     hits.length = 0;
-    await p2.evaluate("__lemma.open(['PM-08-001','PM-06-006'])"); await p2.waitForTimeout(1200);
+    await p2.evaluate("__lemma.open(['MB-04-001','GE-04-001'])"); await p2.waitForTimeout(1200);
     ok(first === 2 && hits.filter(h => h.includes('/data/b/')).length === 0, `2回目はサーバーに本文を取りに行かない（1回目 ${first}件 → 2回目 ${hits.filter(h => h.includes('/data/b/')).length}件）`);
     await c2.setOffline(true);
     await p2.reload().catch(() => {}); await p2.waitForTimeout(1500);
-    await p2.evaluate("__lemma.open(['PM-08-001'])"); await p2.waitForTimeout(1200);
+    await p2.evaluate("__lemma.open(['MB-04-001'])"); await p2.waitForTimeout(1200);
     ok(await p2.locator('#inputs input').count() > 0, 'dist：オフラインでも開いた問題が開ける');
     ok(e2.length === 0, `Service Worker でも CSP 違反・エラーなし ${e2.join(' / ')}`);
     await c2.close();

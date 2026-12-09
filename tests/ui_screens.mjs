@@ -60,22 +60,22 @@ async function quit(page) { if (await page.locator('#quit').count()) { await pag
 // 主な画面。go(page, U) でその画面を出す。main：Phase 3 の完了条件の5画面
 export const SCREENS = [
   { id: 'home', name: '今日', main: true, go: async (p, U) => { await p.goto(U + '#today'); await settle(p, 1400); } },
-  { id: 'problem', name: '演習（入力式）', main: true, go: async (p, U) => { await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['PM-08-001'])); await settle(p, 1200); } },
+  { id: 'problem', name: '演習（入力式）', main: true, go: async (p, U) => { await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['MB-04-001'])); await settle(p, 1200); } },
   { id: 'solution', name: '解説', main: true, go: async (p, U) => {
-    await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['PM-06-006'])); await settle(p, 1200);
+    await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['GE-04-001'])); await settle(p, 1200);
     await p.locator('#conf button').nth(1).click(); await reveal(p); await settle(p, 1400);
   } },
   { id: 'search', name: '検索', main: true, go: async (p, U) => { await p.goto(U + '#search=ポテンシャル'); await settle(p, 1400); } },
   { id: 'map', name: '定着度', main: true, go: async (p, U) => { await p.goto(U + '#map'); await settle(p, 1400); } },
   { id: 'summary', name: '結果', go: async (p, U) => {
-    await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['PM-08-002', 'PM-08-003'])); await settle(p, 1000);
+    await p.goto(U + '#today'); await settle(p, 1000); await p.evaluate(() => __lemma.open(['CB-04-001', 'MB-01-001'])); await settle(p, 1000);
     for (let i = 0; i < 2; i++) {
       await p.locator('#conf button').nth(2).click(); await reveal(p); await settle(p, 300);
       if (await p.locator('#self button').count()) { await p.locator('#self button').nth(i ? 1 : 2).click(); await settle(p, 300); }
       await p.click('#next'); await settle(p, 700);
     }
   } },
-  { id: 'search_id', name: '番号検索', go: async (p, U) => { await p.goto(U + '#search=EM-01-005'); await settle(p, 1400); } },
+  { id: 'search_id', name: '番号検索', go: async (p, U) => { await p.goto(U + '#search=BC-01-005'); await settle(p, 1400); } },
   { id: 'techs', name: '解法', go: async (p, U) => { await p.goto(U + '#techs'); await settle(p, 1400); } },
   { id: 'settings', name: '設定', go: async (p, U) => { await p.goto(U + '#settings'); await settle(p, 1200); } },
   { id: 'graph', name: 'グラフ', go: async (p, U) => { await p.goto(U + '#graph'); await settle(p, 1400); } },

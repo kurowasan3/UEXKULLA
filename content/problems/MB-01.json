@@ -1,0 +1,302 @@
+[
+ {
+  "id": "MB-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 0,
+  "minutes": 5,
+  "theme": "シャルガフの規則",
+  "topic": "シャルガフの規則",
+  "statement": {
+   "tex": "2本鎖 DNA では A は T と，G は C と塩基対をつくる．ある生物の2本鎖 DNA の塩基のうち A が $30\\,\\%$ であった．\n\\begin{enumerate}\n\\item G の割合（\\%）を求めよ．\n\\item GC 含量（\\%）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $20$ (2) $40$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $[A]=[T]=30\\,\\%$．残り $40\\,\\%$ を G と C が等分するので $\\boldsymbol{20\\,\\%}$．\n\n(2) $\\boldsymbol{40\\,\\%}$．GC 対は水素結合が3本で塩基の積み重なりも強いので，GC 含量の高い DNA ほど融解温度が高い．"
+   }
+  ],
+  "idea": {
+   "tex": "2本鎖では A=T，G=C．1つ分かれば残りが決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 20\n(2) 40"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "シャルガフの規則",
+   "塩基対",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "複製フォークで起こることの順序",
+  "topic": "複製フォークで起こることの順序",
+  "statement": {
+   "tex": "大腸菌の複製フォークのラギング鎖で，岡崎フラグメントがつくられてつながるまでの出来事を，起こる順に並べよ．"
+  },
+  "answer": {
+   "tex": "ヘリカーゼが2本鎖を開く → プライマーゼが RNA プライマーを合成 → DNA ポリメラーゼ III が伸長 → DNA ポリメラーゼ I がプライマーを DNA に置き換える → DNA リガーゼが切れ目をつなぐ"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "開いた1本鎖に \\textbf{プライマーゼ}が短い RNA プライマーを置き，\\textbf{DNA ポリメラーゼ III} が 5′→3′ に伸ばす．先の断片に追いつくと，5′→3′ エキソヌクレアーゼ活性をもつ \\textbf{DNA ポリメラーゼ I} が RNA を除きながら DNA で埋め，最後に残る切れ目（ニック）を \\textbf{DNA リガーゼ}が ATP（大腸菌では NAD$^+$）を使ってつなぐ．\n\n1本鎖になった部分は SSB が保護し，前方にたまるねじれはジャイレースが解消する．"
+   }
+  ],
+  "idea": {
+   "tex": "ポリメラーゼは「伸ばす」ことしかできない．始め（プライマー）と終わり（置換と連結）は別の酵素の仕事．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ ヘリカーゼが2本鎖を開く | プライマーゼが RNA プライマーを合成する | DNA ポリメラーゼ III が DNA を伸長する | DNA ポリメラーゼ I がプライマーを DNA に置き換える | DNA リガーゼが切れ目をつなぐ }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "DNA複製",
+   "岡崎フラグメント",
+   "ラギング鎖",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "メセルソン＝スタールの実験",
+  "topic": "メセルソン＝スタールの実験",
+  "statement": {
+   "tex": "$^{15}\\mathrm{N}$ 培地で何世代も育てた大腸菌を $^{14}\\mathrm{N}$ 培地に移して増やし，DNA を密度勾配遠心で「重い」「中間」「軽い」の帯に分けた．\n\\begin{enumerate}\n\\item 1 世代後に見える帯を選べ．\n\\item もし複製が保存的（親の2本鎖がそのまま残る）なら，1 世代後に見える帯はどうなるか．\n\\item 半保存的複製のとき，3 世代後に軽い DNA は全体の何割か（分数）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 中間だけ (2) 重いと軽いが 1:1 (3) $\\dfrac34$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 各2本鎖は古い鎖1本と新しい鎖1本なので\\textbf{中間だけ}．これで保存的複製が否定された．\n\n(2) \\textbf{重いと軽いが 1:1}．\n\n(3) $^{15}$N の鎖は最初の2本のまま．3 世代後の 8 分子のうち中間 2，軽い 6 なので $\\boldsymbol{3/4}$．さらに分散的複製は，2 世代後にも帯が1本（中間と軽いの間）になることで否定される．"
+   }
+  ],
+  "idea": {
+   "tex": "仮説ごとに予測を書き出し，どの世代のどの結果が仮説を区別するかを考える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 中間だけ | 重いと軽いが 1:1 | 重いだけ | 中間と軽いが 1:1 }\n(2) 選択{ 重いと軽いが 1:1 | 中間だけ | 重いだけ | 中間と軽いが 1:1 }\n(3) 3/4"
+  },
+  "methods": [],
+  "tags": [
+   "半保存的複製",
+   "メセルソン＝スタール",
+   "選択",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "複製にかかる時間と複製起点の数",
+  "topic": "複製にかかる時間と複製起点の数",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 大腸菌のゲノム（$4.6\\times10^{6}\\,\\mathrm{bp}$）は1つの複製起点から両方向に複製される．フォークの速さを $1000\\,\\mathrm{nt/s}$ として，全体の複製にかかる時間（分）を求めよ．\n\\item 栄養が豊富だと大腸菌は約 20 分で分裂する．(1) と矛盾しない理由を選べ．\n\\item ヒトの1倍体ゲノム $3.2\\times10^{9}\\,\\mathrm{bp}$ を，フォークの速さ $50\\,\\mathrm{nt/s}$，S 期 8 時間で複製するのに最低限必要な複製起点の数を求めよ（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $38$ 分 (2) 多分岐複製 (3) $1.1\\times10^{3}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4.6\\times10^6/(2\\times1000)=2300\\,\\mathrm{s}\\approx\\boldsymbol{38}$ 分．\n\n(2) 前の複製が終わる前に次の複製を始める\\textbf{多分岐複製}．複製起点の近くの遺伝子ほどコピー数が多くなる．\n\n(3) 1起点が 8 時間で複製できる長さは $2\\times50\\times28800=2.88\\times10^6\\,\\mathrm{bp}$．$3.2\\times10^9/2.88\\times10^6\\approx\\boldsymbol{1.1\\times10^{3}}$．実際は数万の起点があり，一部だけが発火する．"
+   }
+  ],
+  "idea": {
+   "tex": "複製時間＝長さ÷（フォーク数×速さ）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 時間 [分]：≈38.3 (3%)\n(2) 選択{ 前の複製が終わる前に次の複製を開始する（多分岐複製） | 分裂のたびにゲノムの半分だけを複製する | 増殖が速いとフォークの速さが 2 倍になる | 分裂後に娘細胞が続きを複製する }\n(3) ≈1111 (5%)"
+  },
+  "methods": [],
+  "tags": [
+   "DNA複製",
+   "複製起点",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 3,
+  "minutes": 15,
+  "theme": "DNA ポリメラーゼが 5′→3′ にしか伸ばせない理由",
+  "topic": "DNA ポリメラーゼが 5′→3′ にしか伸ばせない理由",
+  "statement": {
+   "tex": "すべての既知の DNA ポリメラーゼは，伸長する鎖の 3′-OH に，dNTP の $\\alpha$ リン酸を付ける（5′→3′ 方向の合成）．また多くは 3′→5′ エキソヌクレアーゼ（校正）活性をもつ．\n\\begin{enumerate}\n\\item 仮に 3′→5′ 方向に合成する酵素があったとすると，伸びる鎖の末端にはどの化学基があることになるか．\n\\item その仮想的な酵素で校正（誤って入れた末端のヌクレオチドの除去）を行うと，何が困るか．校正の意味と合わせて説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 5′ 三リン酸 (2) 校正で末端を除くと高エネルギーの三リン酸も失われ，伸長を再開できない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 伸びる鎖の\\textbf{5′ 末端の三リン酸}が反応のエネルギー源になる（入ってくる dNTP の 3′-OH が攻撃する）．\n\n(2) 誤ったヌクレオチドを切り取ると，鎖の末端はエネルギーをもたない 5′ 一リン酸（または OH）になり，次の伸長に必要な高エネルギー結合が失われる．再びリン酸化する仕組みが要る．5′→3′ 合成ではエネルギーは入ってくる dNTP 側にあるので，校正で末端を切っても伸長をそのまま再開できる．\n正確な複製（誤り率 $10^{-9}$ 程度）に校正は欠かせないので，方向は校正と両立する 5′→3′ に固定されたと考えられる．その代価が，ラギング鎖の不連続合成である．"
+   }
+  ],
+  "idea": {
+   "tex": "反応のエネルギーがどちらの分子にあるかを考えると，合成の向きと校正の関係が見える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 5′ 末端の三リン酸 | 3′ 末端の OH | 5′ 末端の OH | 3′ 末端の三リン酸 }\n(2) 記述：校正で誤った末端を除くと，伸長のエネルギー源である 5′ 三リン酸も失われ，伸長を再開できない．5′→3′ ならエネルギーは入ってくる dNTP 側にある"
+  },
+  "methods": [],
+  "tags": [
+   "DNAポリメラーゼ",
+   "校正",
+   "DNA複製",
+   "進化",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 4,
+  "minutes": 30,
+  "theme": "リンキング数と超らせん",
+  "topic": "リンキング数と超らせん",
+  "statement": {
+   "tex": "閉環状 DNA のリンキング数 $Lk$ はねじれ数 $Tw$ とよじれ数 $Wr$ の和で，鎖を切らない限り変わらない．$5250\\,\\mathrm{bp}$ のプラスミドで，緩んだ B 型 DNA は $10.5\\,\\mathrm{bp}$ で1回転する．\n\\begin{enumerate}\n\\item 緩んだ状態の $Lk_0$ を求めよ．\n\\item 超らせん密度 $\\sigma=(Lk-Lk_0)/Lk_0=-0.06$ のときの $\\Delta Lk$ を求めよ．\n\\item 緩んだプラスミドから (2) の状態をつくるのに，DNA ジャイレースの反応は最低何回必要か．\n\\item (2) の負の超らせんを，1分子あたり二重らせんを $26^\\circ$ ほどく挿入剤で打ち消す（$Wr=0$）には，何分子が挿入されればよいか（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $500$ (2) $-30$ (3) $15$ (4) $415$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $5250/10.5=\\boldsymbol{500}$．(2) $-0.06\\times500=\\boldsymbol{-30}$．\n\n(3) II 型トポイソメラーゼは2本鎖を切って別の2本鎖を通すので，1回で $Lk$ が $2$ 変わる．$\\boldsymbol{15}$ 回．\n\n(4) $Lk$ は一定．挿入剤が $Tw$ を減らすと $Wr$ が増える．$Wr=-30$ を 0 にするには $Tw$ を 30 回転分減らす：$30\\times360/26\\approx\\boldsymbol{415}$ 分子．さらに加えると正の超らせんになり，電気泳動の移動度がいったん遅くなってから再び速くなる．"
+   }
+  ],
+  "idea": {
+   "tex": "Lk は位相的不変量．Tw と Wr は互いに移り変わるだけ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 500\n(2) -30\n(3) 15\n(4) ≈415 (2%)"
+  },
+  "value": 1,
+  "methods": [],
+  "tags": [
+   "超らせん",
+   "トポイソメラーゼ",
+   "リンキング数",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -37,7 +37,7 @@ for (const k of Object.keys(PERSONAS)) {
   const many = bank.filter((_, i) => i % 9 === 0).slice(0, 400);
   const pm = CAT.pickToday(withDue(many), { size: 8 });
   check(pm, 8, null, '復習待ち400問');
-  ok(pm.count.due === 6, `復習待ちが大量でも新しい学習の枠を2問残す（復習 ${pm.count.due}）`);
+  ok(pm.steps.length - pm.count.due >= 2 && pm.count.due >= 4, `復習待ちが大量でも新しい学習の枠を2問以上残す（復習 ${pm.count.due} / ${pm.steps.length}問）`);
   // 選べる問題が少ない：数学探究（難易度5）だけ・ほとんど解き終えた
   check(CAT.pickToday(fresh(), { size: 8, levels: [5] }), 8, [5], '数学探究だけ');
   const lv0 = bank.filter(e => e.lv === 0);

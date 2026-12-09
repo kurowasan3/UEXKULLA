@@ -1,0 +1,310 @@
+[
+ {
+  "id": "CB-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-03",
+  "level": 0,
+  "minutes": 6,
+  "theme": "3 種類の細胞骨格",
+  "topic": "3 種類の細胞骨格",
+  "statement": {
+   "tex": "細胞骨格の繊維とその性質の組み合わせについて答えよ．\n\\begin{enumerate}\n\\item 直径約 25 nm の中空の管で，チューブリンからなるものは何か．\n\\item 直径約 7 nm で，ミオシンとともに筋収縮やアメーバ運動にはたらくものは何か．\n\\item 直径約 10 nm で，ケラチンなど細胞の種類によって成分が異なり，機械的な強さを与えるものは何か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 微小管 (2) アクチンフィラメント (3) 中間径フィラメント"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{微小管}（紡錘体・繊毛・鞭毛，キネシンとダイニンのレール）．(2) \\textbf{アクチンフィラメント}（マイクロフィラメント）．(3) \\textbf{中間径フィラメント}．モーターのレールにはならず，極性もない．"
+   }
+  ],
+  "idea": {
+   "tex": "太さ・成分・相手のモーターをセットで覚える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ 微小管 / microtubule }\n(2) 語句{ アクチンフィラメント / マイクロフィラメント / アクチン繊維 / actin filament }\n(3) 語句{ 中間径フィラメント / intermediate filament / 中間径繊維 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "細胞骨格",
+   "微小管",
+   "アクチン",
+   "一問一答",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "キネシンによる軸索輸送",
+  "topic": "キネシンによる軸索輸送",
+  "statement": {
+   "tex": "キネシンは ATP 1 分子の加水分解ごとに微小管の上を $8\\,\\mathrm{nm}$ 進み，その速さは $0.80\\,\\mu\\mathrm{m/s}$ である．\n\\begin{enumerate}\n\\item キネシン 1 分子が 1 秒間に加水分解する ATP の数を求めよ．\n\\item 長さ $1.0\\,\\mathrm{m}$ の軸索（脊髄から足先へ）を端から端まで運ぶのにかかる日数を有効数字3桁で求めよ．\n\\item キネシンが運ぶ向きは，微小管のどちらの端の方向か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $100$ (2) $14.5$ 日 (3) プラス端"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $800/8=\\boldsymbol{100}$ 個/s．\n\n(2) $10^6\\,\\mu\\mathrm{m}/0.80=1.25\\times10^{6}\\,\\mathrm{s}\\approx\\boldsymbol{14.5}$ 日．拡散では到底届かない距離をモーターで運ぶ．\n\n(3) 多くのキネシンは\\textbf{プラス端}（軸索では末端側）へ運ぶ．逆向き（細胞体へ）の輸送は細胞質ダイニンが担う．"
+   }
+  ],
+  "idea": {
+   "tex": "1 歩の長さ×歩数＝速さ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 100\n(2) ≈14.5 (5%)\n(3) 選択{ プラス端 | マイナス端 | 両方向に同じ確率 | 中心体 }"
+  },
+  "methods": [],
+  "tags": [
+   "キネシン",
+   "軸索輸送",
+   "分子モーター",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "微小管に作用する薬剤",
+  "topic": "微小管に作用する薬剤",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item タキソール（微小管を安定化し，脱重合を妨げる）を分裂中の細胞に加えると，分裂期に止まる細胞の割合はどう変わるか．\n\\item コルヒチン（チューブリンに結合して重合を妨げる）を加えると，細胞内の重合した微小管の量はどう変わるか．\n\\item どちらの薬剤でも分裂が止まる．このことから，紡錘体の機能に必要な微小管の性質は何だと考えられるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える (2) 減る (3) 重合と脱重合を繰り返す（動的不安定性）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 紡錘体が正しく働かず，紡錘体チェックポイントで止まる細胞が\\textbf{増える}．(2) \\textbf{減る}．\n\n(3) 安定化しても壊しても止まるのだから，微小管は\\textbf{伸び縮みすること（動的不安定性）}そのものが必要．微小管が伸び縮みしながら染色体の動原体を「探し」，捕まえて引く．タキソールが抗がん剤になるのはこのため．"
+   }
+  ],
+  "idea": {
+   "tex": "逆向きに働く2つの薬が同じ結果を生むなら，必要なのは「状態」ではなく「変化」．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 増える | 減る | 変わらない }\n(2) 選択{ 減る | 増える | 変わらない }\n(3) 記述：重合と脱重合を繰り返す動的不安定性（伸び縮みできること）が必要"
+  },
+  "methods": [],
+  "tags": [
+   "微小管",
+   "動的不安定性",
+   "抗がん剤",
+   "因果",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "アクチンの臨界濃度とトレッドミル",
+  "topic": "アクチンの臨界濃度とトレッドミル",
+  "statement": {
+   "tex": "ATP 型アクチンの重合で，各端の伸長は $k_{\\mathrm{on}}C-k_{\\mathrm{off}}$（$C$ は単量体濃度）で表される．速度定数は，プラス端 $k_{\\mathrm{on}}=11.6\\,\\mu\\mathrm{M^{-1}s^{-1}}$，$k_{\\mathrm{off}}=1.4\\,\\mathrm{s^{-1}}$，マイナス端 $k_{\\mathrm{on}}=1.3\\,\\mu\\mathrm{M^{-1}s^{-1}}$，$k_{\\mathrm{off}}=0.80\\,\\mathrm{s^{-1}}$ とする．\n\\begin{enumerate}\n\\item プラス端の臨界濃度 $C_c=k_{\\mathrm{off}}/k_{\\mathrm{on}}$（µM）を有効数字2桁で求めよ．\n\\item マイナス端の臨界濃度を有効数字2桁で求めよ．\n\\item 単量体濃度が 2 つの臨界濃度の間にあるとき，フィラメントはどうふるまうか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.12\\,\\mu\\mathrm{M}$ (2) $0.62\\,\\mu\\mathrm{M}$ (3) プラス端で伸び，マイナス端で縮む（トレッドミル）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1.4/11.6\\approx\\boldsymbol{0.12\\,\\mu\\mathrm{M}}$．(2) $0.80/1.3\\approx\\boldsymbol{0.62\\,\\mu\\mathrm{M}}$．\n\n(3) プラス端では $C>C_c$ で\\textbf{伸び}，マイナス端では $C<C_c$ で\\textbf{縮む}．長さを保ったまま単量体が前から後ろへ流れる\\textbf{トレッドミル}になる．臨界濃度が両端で違うのは，重合後に ATP が加水分解されるから（平衡ではなく，エネルギーを使う）．"
+   }
+  ],
+  "idea": {
+   "tex": "両端の臨界濃度の差は，ATP 加水分解によって生まれる非平衡の性質．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.121 (3%)\n(2) ≈0.615 (3%)\n(3) 選択{ プラス端で伸び，マイナス端で縮む（トレッドミル） | 両端で伸びる | 両端で縮む | 長さも単量体の出入りも変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "アクチン",
+   "臨界濃度",
+   "トレッドミル",
+   "重合速度論",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-03",
+  "level": 3,
+  "minutes": 20,
+  "theme": "FRAP の解析",
+  "topic": "FRAP の解析",
+  "statement": {
+   "tex": "蛍光タンパク質を付けた膜タンパク質の一部の領域を強い光で退色させ，蛍光の回復を測った（FRAP）．退色前を 1 として，退色直後 $0.10$，十分時間がたった後 $0.80$ になった．回復が半分まで進む時間は $t_{1/2}=0.50\\,\\mathrm{s}$ だった．退色領域の半径を $w=1.0\\,\\mu\\mathrm{m}$ とする．\n\\begin{enumerate}\n\\item 動けるタンパク質の割合（可動成分）$(F_\\infty-F_0)/(1-F_0)$ を有効数字2桁で求めよ．\n\\item 拡散係数を $D\\approx w^2/(4t_{1/2})$ で見積もれ（$\\mu\\mathrm{m^2/s}$）．\n\\item 細胞骨格と結合できない変異体では，可動成分と $t_{1/2}$ はそれぞれどう変わると予想されるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.78$ (2) $0.50\\,\\mu\\mathrm{m^2/s}$ (3) 可動成分は増え，$t_{1/2}$ は短くなる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(0.80-0.10)/(1-0.10)\\approx\\boldsymbol{0.78}$．残りの約 2 割は動かない（固定された）成分．\n\n(2) $1.0^2/(4\\times0.50)=\\boldsymbol{0.50\\,\\mu\\mathrm{m^2/s}}$．\n\n(3) 固定されていた分が動けるようになるので\\textbf{可動成分は増え}，自由に拡散するので $t_{1/2}$ は\\textbf{短くなる}と予想される．膜タンパク質の拡散が人工膜より遅いのは，細胞骨格の「柵」や結合のためである．"
+   }
+  ],
+  "idea": {
+   "tex": "回復の「量」は動ける割合，回復の「速さ」は拡散係数を表す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.778 (3%)\n(2) D [μm^2/s]：0.5\n(3) 可動成分：選択{ 増える | 減る | 変わらない } ; t_{1/2}：選択{ 減る | 増える | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "FRAP",
+   "拡散",
+   "膜タンパク質",
+   "実験考察",
+   "選択",
+   "計算",
+   "因果"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-03",
+  "level": 4,
+  "minutes": 25,
+  "theme": "重合による力（ブラウン・ラチェット）",
+  "topic": "重合による力（ブラウン・ラチェット）",
+  "statement": {
+   "tex": "アクチンフィラメントの先端が膜を押しながら伸びる．先端に単量体1個（長さ $\\delta=2.7\\,\\mathrm{nm}$）が入るすき間ができるには，膜が熱ゆらぎで $\\delta$ だけ離れる必要があり，力 $F$ に逆らうときの重合速度定数は $k_{\\mathrm{on}}e^{-F\\delta/k_BT}$ になる．脱重合 $k_{\\mathrm{off}}$ は力によらないとする．$k_BT=4.1\\,\\mathrm{pN\\,nm}$．\n\\begin{enumerate}\n\\item 伸長が止まる力（失速力）$F_s$ を $k_BT,\\delta,C,C_c$ で表せ（$C_c=k_{\\mathrm{off}}/k_{\\mathrm{on}}$）．\n\\item $C/C_c=10$ のとき $F_s$（pN）を有効数字2桁で求めよ．\n\\item $F_s\\delta$ が表す量を，化学ポテンシャルの言葉で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $F_s=\\dfrac{k_BT}{\\delta}\\ln\\dfrac{C}{C_c}$ (2) $3.5\\,\\mathrm{pN}$ (3) 単量体1個が重合するときの自由エネルギーの減少"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $k_{\\mathrm{on}}Ce^{-F\\delta/k_BT}=k_{\\mathrm{off}}$ より $\\boldsymbol{F_s=\\dfrac{k_BT}{\\delta}\\ln\\dfrac{C}{C_c}}$．\n\n(2) $\\dfrac{4.1}{2.7}\\ln10\\approx\\boldsymbol{3.5\\,\\mathrm{pN}}$．1本で数 pN，多数のフィラメントで葉状仮足が膜を押し出す．\n\n(3) $k_BT\\ln(C/C_c)$ は\\textbf{単量体1個が重合するときの自由エネルギーの減少}（化学ポテンシャルの差）．それが仕事 $F_s\\delta$ に変わる上限を与える．モーターがなくても，重合そのものが力を生む．"
+   }
+  ],
+  "idea": {
+   "tex": "化学ポテンシャルの差が，1ステップあたりの最大仕事を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) F_s：k_B T/δ ln(C/C_c)\n(2) F_s [pN]：≈3.50 (3%)\n(3) 記述：単量体1個が重合するときの自由エネルギー（化学ポテンシャル）の減少 k_BT ln(C/C_c) で，仕事の上限"
+  },
+  "value": 1,
+  "methods": [],
+  "tags": [
+   "アクチン",
+   "ブラウン・ラチェット",
+   "細胞運動",
+   "熱力学",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

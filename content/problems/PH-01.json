@@ -1,0 +1,306 @@
+[
+ {
+  "id": "PH-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "興奮収縮連関の順序",
+  "topic": "興奮収縮連関の順序",
+  "statement": {
+   "tex": "骨格筋で，運動ニューロンの興奮から筋が収縮するまでの出来事を，起こる順に並べよ．"
+  },
+  "answer": {
+   "tex": "アセチルコリンの放出 → 終板電位 → 筋の活動電位が T 管へ伝わる → 筋小胞体から Ca2+ が放出 → Ca2+ がトロポニンに結合 → トロポミオシンが動きミオシンがアクチンに結合"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "神経筋接合部で\\textbf{アセチルコリン}が放出され，\\textbf{終板電位}から筋の活動電位が生じる．活動電位は \\textbf{T 管}を通って筋の内部へ伝わり，ジヒドロピリジン受容体がリアノジン受容体を開いて\\textbf{筋小胞体から Ca$^{2+}$} が放出される．Ca$^{2+}$ が\\textbf{トロポニン}に結合するとトロポミオシンがずれ，ミオシン頭部がアクチンに結合して首振り運動が始まる．"
+   }
+  ],
+  "idea": {
+   "tex": "電気 → Ca²⁺ → 機械．Ca²⁺ がスイッチ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 運動ニューロンの終末からアセチルコリンが放出される | 筋細胞の膜に終板電位が生じる | 筋の活動電位が T 管に伝わる | 筋小胞体から Ca²⁺ が放出される | Ca²⁺ がトロポニンに結合する | ミオシン頭部がアクチンと結合して力を出す }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "筋収縮",
+   "興奮収縮連関",
+   "カルシウム",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "滑り説と帯の長さ",
+  "topic": "滑り説と帯の長さ",
+  "statement": {
+   "tex": "骨格筋のサルコメアが収縮して短くなるとき，長さが変わるものをすべて選べ．"
+  },
+  "answer": {
+   "tex": "I 帯，H 帯，サルコメア"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "アクチンフィラメントとミオシンフィラメントはそれぞれの長さを変えず，互いに\\textbf{滑り込む}．ミオシンフィラメントの長さに相当する \\textbf{A 帯は変わらない}．アクチンだけの部分（I 帯）とミオシンだけの部分（H 帯），そしてサルコメア全体が短くなる．ハクスリーらが電子顕微鏡と干渉顕微鏡で示した．"
+   }
+  ],
+  "idea": {
+   "tex": "フィラメントは縮まない．重なりが増えるだけ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "複数選択{ A 帯 | I 帯 | H 帯 | サルコメア全体 }=2,3,4"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "滑り説",
+   "サルコメア",
+   "正誤",
+   "選択"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "クロスブリッジサイクルと ATP",
+  "topic": "クロスブリッジサイクルと ATP",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ミオシン頭部がアクチンから離れるのに必要な分子は何か．\n\\item 死後に筋が硬くなる（死後硬直）のはなぜか．\n\\item ATP の加水分解のエネルギーは，サイクルのどの段階で主に使われるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ATP (2) ATP が尽きてミオシンがアクチンから離れられなくなるから (3) ミオシン頭部の「構え直し」（首を戻す）段階"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{ATP} が結合するとミオシンはアクチンから離れる．\n\n(2) ATP が尽きると，ミオシンがアクチンに結合したまま\\textbf{離れられず}，筋が固まる．\n\n(3) 結合した ATP を ADP と P$_i$ に分解して\\textbf{頭部を構え直し}（エネルギーをためる），アクチンに結合して P$_i$ を放出するときに力を出す（パワーストローク）．"
+   }
+  ],
+  "idea": {
+   "tex": "ATP の役割は「離す」ことと「構え直す」こと．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ ATP / アデノシン三リン酸 }\n(2) 記述：ATP が尽きると，ミオシン頭部がアクチンに結合したまま離れられなくなるから\n(3) 選択{ ミオシン頭部を構え直す（首を戻す）段階 | アクチンに結合する段階 | Ca²⁺ がトロポニンに結合する段階 | 筋小胞体が Ca²⁺ を放出する段階 }"
+  },
+  "methods": [],
+  "tags": [
+   "クロスブリッジ",
+   "ATP",
+   "死後硬直",
+   "一問一答",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "長さ–張力関係",
+  "topic": "長さ–張力関係",
+  "statement": {
+   "tex": "あるサルコメアで，太いフィラメント（ミオシン）の長さは $1.6\\,\\mu\\mathrm{m}$ で，中央の $0.2\\,\\mu\\mathrm{m}$ には頭部がない（裸の領域）．細いフィラメント（アクチン）は Z 線からそれぞれ $1.0\\,\\mu\\mathrm{m}$ 伸びている．張力は，頭部のある部分とアクチンの重なりに比例するとする．\n\\begin{enumerate}\n\\item 張力が最大になる最も長いサルコメア長（µm）を求めよ．\n\\item 張力が 0 になるサルコメア長（µm）を求めよ．\n\\item サルコメア長 $2.9\\,\\mu\\mathrm{m}$ のときの張力は，最大の何倍か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.2$ (2) $3.6$ (3) $0.5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) アクチンの先端が裸の領域の端に届くとき：$2\\times1.0+0.2=\\boldsymbol{2.2\\,\\mu\\mathrm{m}}$．これより短くても（ある範囲までは）張力は最大．\n\n(2) 重なりがなくなるとき：$1.6+2\\times1.0=\\boldsymbol{3.6\\,\\mu\\mathrm{m}}$．\n\n(3) 半サルコメアは $1.45$．ミオシンは M 線から $0.8$ なので，Z 線から $0.65$ の位置から始まる．アクチン（$1.0$）との重なりは $0.35$．最大の重なり（頭部のある部分 $0.7$）の $\\boldsymbol{0.5}$ 倍．ゴードンらの測定は滑り説の定量的な証拠になった．"
+   }
+  ],
+  "idea": {
+   "tex": "張力は重なりの長さに比例する――滑り説の定量的な予測．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 長さ [μm]：2.2\n(2) 長さ [μm]：3.6\n(3) 0.5"
+  },
+  "methods": [],
+  "tags": [
+   "長さ張力関係",
+   "サルコメア",
+   "滑り説",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-01",
+  "level": 3,
+  "minutes": 18,
+  "theme": "ヒルの力–速度関係",
+  "topic": "ヒルの力–速度関係",
+  "statement": {
+   "tex": "筋の短縮速度 $v$ と負荷 $F$ の関係は，ヒルの式 $(F+a)(v+b)=(F_0+a)b$（$F_0$ は最大張力）で表される．$a=0.25F_0$ とする．\n\\begin{enumerate}\n\\item 無負荷（$F=0$）での最大速度 $v_{\\max}$ を $b$ で表せ．\n\\item $F=0.5F_0$ のときの速度は $v_{\\max}$ の何倍か（分数）．\n\\item そのときの出力（$Fv$）は $F_0v_{\\max}$ の何倍か（分数）．\n\\item 自転車のギアを変えるのは，筋のこの性質とどう関係するか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4b$ (2) $\\dfrac16$ (3) $\\dfrac1{12}$ (4) 出力が最大になる速度・負荷で筋を働かせるため"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $F=0$ で $a(v+b)=(F_0+a)b$，$v_{\\max}=bF_0/a=\\boldsymbol{4b}$．\n\n(2) $v=b\\dfrac{F_0-F}{F+a}=b\\dfrac{0.5}{0.75}=\\dfrac23b=\\boldsymbol{\\dfrac16}v_{\\max}$．\n\n(3) $0.5\\times\\frac16=\\boldsymbol{1/12}$．出力は $F\\approx0.3F_0$ 付近で最大（約 $0.1F_0v_{\\max}$）．\n\n(4) 速く縮むほど力は出ず，大きな力のときは遅い．ギアで脚の回転速度を調節し，\\textbf{出力（あるいは効率）が最大になる範囲}で筋を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "力と速さはトレードオフ．出力の最大は中間にある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) v_max：4b\n(2) 1/6\n(3) 1/12\n(4) 記述：筋の出力（効率）が最大になる速度と負荷の範囲で働かせるため"
+  },
+  "methods": [],
+  "tags": [
+   "力速度関係",
+   "ヒルの式",
+   "筋生理",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "デューティ比と運動の連続性",
+  "topic": "デューティ比と運動の連続性",
+  "statement": {
+   "tex": "ミオシン頭部は 1 回のサイクルで，アクチンに結合している時間 $t_{\\mathrm{on}}$ の間にフィラメントを $d=10\\,\\mathrm{nm}$ 動かし，残りの時間は離れている．1 サイクルの時間に対する $t_{\\mathrm{on}}$ の割合をデューティ比 $r$ という．\n\\begin{enumerate}\n\\item 多数の頭部がフィラメントを動かすとき，無負荷の滑り速度はおよそ $d/t_{\\mathrm{on}}$ で決まる．$t_{\\mathrm{on}}=2\\,\\mathrm{ms}$ のとき，滑り速度（µm/s）を求めよ．\n\\item 骨格筋のミオシンは $r\\approx0.05$ である．常に少なくとも1つの頭部が結合しているには，平均して最低何個の頭部が必要か．\n\\item 小胞を運ぶキネシンやミオシン V は，2つの頭部で1分子だけでも長い距離を進む（連続性）．そのために必要なデューティ比の条件を述べよ．\n\\item 骨格筋のミオシンのデューティ比が低いことは，速い収縮にとってなぜ有利か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5$ (2) $20$ (3) 0.5 以上で，2つの頭部の結合が協調している (4) 結合した頭部が少なく，他の頭部の動きを妨げる抵抗にならないから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10\\,\\mathrm{nm}/2\\,\\mathrm{ms}=\\boldsymbol{5\\,\\mu\\mathrm{m/s}}$．\n\n(2) $1/r=\\boldsymbol{20}$ 個．太いフィラメントには数百の頭部があるので十分．\n\n(3) 片方が離れているとき必ずもう一方が結合している必要があり，\\textbf{デューティ比が 0.5 以上}で，2つの頭部が交互に動くよう協調している必要がある．\n\n(4) 頭部の大部分が離れているので，\\textbf{結合したまま引きずられて抵抗になる頭部が少なく}，多数の頭部が速く交代して高速で滑らせられる．"
+   }
+  ],
+  "idea": {
+   "tex": "1分子で歩くモーターと，集団で引くモーターは，デューティ比の設計が逆．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 速度 [μm/s]：5\n(2) 20\n(3) 記述：デューティ比が 0.5 以上で，2つの頭部が交互に結合するよう協調していること\n(4) 記述：結合している頭部が少なく，引きずられて抵抗になる頭部が少ないので，多数の頭部が速く交代できるから"
+  },
+  "value": 1,
+  "methods": [],
+  "tags": [
+   "分子モーター",
+   "デューティ比",
+   "ミオシン",
+   "キネシン",
+   "1分子生物物理",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

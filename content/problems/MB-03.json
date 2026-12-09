@@ -1,0 +1,307 @@
+[
+ {
+  "id": "MB-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-03",
+  "level": 0,
+  "minutes": 6,
+  "theme": "lac オペロンの応答",
+  "topic": "lac オペロンの応答",
+  "statement": {
+   "tex": "大腸菌の lac オペロンは，ラクトースがないとリプレッサーが転写を止め，グルコースがないと CAP–cAMP 複合体が転写を強める．グルコースが十分にありラクトースがない培地から，次の変化が起きたとき，lac オペロンの発現はどう変わるか．\n\\begin{enumerate}\n\\item ラクトースを加える（グルコースはそのまま）．\n\\item さらにグルコースがなくなる．\n\\item その状態でラクトースもなくなる．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える（低いレベル） (2) 増える (3) 減る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) リプレッサーが外れるが CAP は結合しないので，わずかに\\textbf{増える}．\n\n(2) cAMP が増えて CAP が結合し，大きく\\textbf{増える}．\n\n(3) リプレッサーが再び結合し\\textbf{減る}（ほとんど止まる）．2つの入力でラクトースだけがあるときに強く働く，AND に近い論理である．"
+   }
+  ],
+  "idea": {
+   "tex": "負の制御（リプレッサー）と正の制御（CAP）の組合せ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 増える | 減る | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 減る | 増える | 変わらない }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "lacオペロン",
+   "転写制御",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-03",
+  "level": 1,
+  "minutes": 8,
+  "theme": "細菌のプロモーターとシグマ因子",
+  "topic": "細菌のプロモーターとシグマ因子",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 大腸菌の RNA ポリメラーゼのコア酵素に結合して，プロモーターの認識を担うサブユニットを何というか．\n\\item 大腸菌の主要なプロモーターで，転写開始点の約 10 塩基上流にある共通配列を答えよ（非鋳型鎖の 5′→3′）．\n\\item 熱ショックのときに別のシグマ因子（$\\sigma^{32}$）が増えることの意味を選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) シグマ因子 (2) TATAAT (3) 別の遺伝子群のプロモーターがまとめて認識され転写される"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{シグマ（$\\sigma$）因子}．転写が始まるとはずれ，次のコア酵素に使い回される．\n\n(2) $-10$ 領域の \\textbf{TATAAT}（プリブノーボックス）．$-35$ 領域は TTGACA．共通配列に近いほどプロモーターは強い．\n\n(3) シグマ因子ごとに認識する配列が違う．別のシグマ因子が増えると，\\textbf{その配列をもつ遺伝子群（熱ショックタンパク質など）がまとめて}転写される．"
+   }
+  ],
+  "idea": {
+   "tex": "シグマ因子を取り替えることで，多数の遺伝子のスイッチを一度に切り替えられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ シグマ因子 / σ因子 / シグマサブユニット / sigma factor }\n(2) 語句{ TATAAT / プリブノーボックス / TATAATボックス }\n(3) 選択{ 別の配列をもつ遺伝子群がまとめて転写される | 転写がすべて止まる | RNA ポリメラーゼが熱に強くなる | すべての遺伝子の転写が同じ割合で増える }"
+  },
+  "methods": [],
+  "tags": [
+   "転写",
+   "RNAポリメラーゼ",
+   "シグマ因子",
+   "プロモーター",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "部分二倍体による cis と trans",
+  "topic": "部分二倍体による cis と trans",
+  "statement": {
+   "tex": "lac オペロンの変異：$I^-$（リプレッサーができない），$I^s$（誘導物質と結合できないリプレッサー），$O^c$（リプレッサーが結合できないオペレーター），$Z^-$（β-ガラクトシダーゼができない）．部分二倍体で β-ガラクトシダーゼの発現が「誘導的」「構成的」「誘導されない」のどれになるか．\n\\begin{enumerate}\n\\item $I^-Z^+$ / F′ $I^+Z^+$\n\\item $O^cZ^+$ / F′ $O^+Z^-$\n\\item $O^cZ^-$ / F′ $O^+Z^+$\n\\item $I^sZ^+$ / F′ $I^+Z^+$\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 誘導的 (2) 構成的 (3) 誘導的 (4) 誘導されない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $I^+$ のリプレッサーは拡散して両方に効く（trans）．\\textbf{誘導的}．\n\n(2) $O^c$ は同じ DNA 上の遺伝子にだけ効く（cis）．$O^c$ 側の $Z^+$ が常に働き\\textbf{構成的}．\n\n(3) 構成的な側は $Z^-$．$O^+$ 側の $Z^+$ は普通に調節されて\\textbf{誘導的}．\n\n(4) $I^s$ リプレッサーは誘導物質があっても外れず，両方のオペレーターをふさぐ．\\textbf{誘導されない}（$I^s$ は優性）．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散する産物は trans に，DNA 配列そのものは cis にしか働かない．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 誘導的 | 構成的 | 誘導されない }\n(2) 選択{ 構成的 | 誘導的 | 誘導されない }\n(3) 選択{ 誘導的 | 構成的 | 誘導されない }\n(4) 選択{ 誘導されない | 誘導的 | 構成的 }"
+  },
+  "methods": [],
+  "tags": [
+   "lacオペロン",
+   "cisとtrans",
+   "部分二倍体",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-03",
+  "level": 2,
+  "minutes": 18,
+  "theme": "リプレッサーの占有率と誘導倍率",
+  "topic": "リプレッサーの占有率と誘導倍率",
+  "statement": {
+   "tex": "リプレッサー R とオペレーター O の結合 $\\mathrm{R+O\\rightleftharpoons RO}$（解離定数 $K_d$）を考え，転写は O が空いているときだけ起こるとする．遊離のリプレッサー濃度を $[R]=10\\,\\mathrm{nM}$ とする．\n\\begin{enumerate}\n\\item $K_d=0.10\\,\\mathrm{nM}$ のとき，O が空いている確率を分数で求めよ．\n\\item 誘導物質で $K_d$ が $100\\,\\mathrm{nM}$ になった．O が空いている確率を分数で求めよ．\n\\item 発現の上昇倍率を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1}{101}$ (2) $\\dfrac{10}{11}$ (3) $91.8$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "空いている確率は $1/(1+[R]/K_d)$．\n\n(1) $\\boldsymbol{1/101}$．(2) $\\boldsymbol{10/11}$．(3) $\\dfrac{10/11}{1/101}\\approx\\boldsymbol{91.8}$ 倍．\n\n抑制の強さはリプレッサーの数と親和性の積で決まる．実際の lac オペロンでは，2つのオペレーターをつなぐ DNA ループでさらに強く抑えられる．"
+   }
+  ],
+  "idea": {
+   "tex": "占有率 1/(1+[R]/Kd) が発現の倍率に直結する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/101\n(2) 10/11\n(3) ≈91.8 (1%)"
+  },
+  "methods": [],
+  "tags": [
+   "転写制御",
+   "結合平衡",
+   "定量生物学",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-03",
+  "level": 3,
+  "minutes": 18,
+  "theme": "レポーターアッセイでエンハンサーを探す",
+  "topic": "レポーターアッセイでエンハンサーを探す",
+  "statement": {
+   "tex": "ある遺伝子の上流 $2.0\\,\\mathrm{kb}$ をルシフェラーゼ遺伝子につなぎ，培養細胞で活性を測った（全長＝100）．\n\\begin{tabular}{lc}\nコンストラクト & 活性 \\\\\n全長（$-2000$〜$0$） & 100 \\\\\n$-2000$〜$-1500$ を欠失 & 98 \\\\\n$-1500$〜$-1000$ を欠失 & 12 \\\\\n$-1000$〜$-500$ を欠失 & 95 \\\\\n$-1500$〜$-1000$ を逆向きに入れ直す & 97 \\\\\n$-1500$〜$-1000$ を遺伝子の下流に移す & 90\n\\end{tabular}\n\\begin{enumerate}\n\\item エンハンサーのある領域を選べ．\n\\item 下の2行が示すエンハンサーの性質を答えよ．\n\\item この領域が本来の染色体上でも必要かを確かめる実験として最も適切なものを選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-1500$〜$-1000$ (2) 向き・位置によらずに働く (3) 内在の領域を欠失させ，内在遺伝子の発現を測る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 欠失で大きく下がる $-1500$〜$-1000$．\n\n(2) 逆向きでも下流でも働くので，\\textbf{向きと位置によらない}．プロモーターとの違いである．\n\n(3) プラスミドは本来のクロマチンの状態を欠くので，\\textbf{内在の領域を欠失させて内在遺伝子の mRNA を測る}．別のエンハンサーが補う（冗長性）こともあるので，効果がなくても「不要」とは言い切れない．"
+   }
+  ],
+  "idea": {
+   "tex": "「必要」は欠失で，「十分」は移植で示す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ -1500〜-1000 | -2000〜-1500 | -1000〜-500 | -500〜0 }\n(2) 記述：向き（方向）と位置（上流・下流）によらずに働く\n(3) 選択{ 内在の領域を欠失させ，内在遺伝子の発現を測る | 同じプラスミドを別の細胞で測る | 領域を2コピーにしたプラスミドを測る | 精製した DNA でゲルシフトを行う }"
+  },
+  "methods": [],
+  "tags": [
+   "エンハンサー",
+   "レポーターアッセイ",
+   "転写制御",
+   "実験計画",
+   "選択",
+   "論述",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-03",
+  "level": 4,
+  "minutes": 30,
+  "theme": "転写バーストと mRNA のゆらぎ",
+  "topic": "転写バーストと mRNA のゆらぎ",
+  "statement": {
+   "tex": "プロモーターが ON と OFF を行き来する2状態モデルで，OFF→ON の速度定数 $k_{\\mathrm{on}}$，ON→OFF の $k_{\\mathrm{off}}$，ON のときの転写速度 $r$，mRNA の分解速度定数 $\\gamma$ とすると\n\\[ \\langle m\\rangle=\\frac{r}{\\gamma}\\frac{k_{\\mathrm{on}}}{k_{\\mathrm{on}}+k_{\\mathrm{off}}},\\qquad \\frac{\\sigma^2}{\\langle m\\rangle}=1+\\frac{r\\,k_{\\mathrm{off}}}{(k_{\\mathrm{on}}+k_{\\mathrm{off}})(k_{\\mathrm{on}}+k_{\\mathrm{off}}+\\gamma)} \\]\nである．$k_{\\mathrm{on}}=0.10$，$k_{\\mathrm{off}}=0.90$，$r=20$，$\\gamma=0.10$（すべて $\\mathrm{min^{-1}}$）とする．\n\\begin{enumerate}\n\\item 平均 mRNA 数を求めよ．\n\\item ファノ因子を有効数字3桁で求めよ．\n\\item バーストサイズ $r/k_{\\mathrm{off}}$ を有効数字3桁で求めよ．\n\\item 平均を変えずにゆらぎを小さくするには，どのパラメーターをどう変えればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $20$ (2) $17.4$ (3) $22.2$ (4) $k_{\\mathrm{on}},k_{\\mathrm{off}}$ を同じ割合で大きくする"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $200\\times0.1=\\boldsymbol{20}$．(2) $1+18/1.1\\approx\\boldsymbol{17.4}$．ポアソン（1）よりずっと大きい．\n\n(3) $20/0.9\\approx\\boldsymbol{22.2}$．$k_{\\mathrm{off}}\\gg\\gamma$ ではファノ因子 $\\approx1+$ バーストサイズ．\n\n(4) $k_{\\mathrm{on}},k_{\\mathrm{off}}$ を同じ倍率で大きくすると ON の割合（平均）は同じで，\\textbf{小さなバーストが頻繁に}起こり，ファノ因子は 1 に近づく．"
+   }
+  ],
+  "idea": {
+   "tex": "同じ平均でも，まとめてつくるか少しずつつくるかで細胞ごとのばらつきが違う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 20\n(2) ≈17.36 (1%)\n(3) ≈22.2 (1%)\n(4) 記述：k_on と k_off を同じ割合で大きくし，小さなバーストを頻繁に起こす"
+  },
+  "methods": [],
+  "tags": [
+   "転写バースト",
+   "遺伝子発現ノイズ",
+   "確率過程",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

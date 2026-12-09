@@ -1,0 +1,313 @@
+[
+ {
+  "id": "GE-06-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-06",
+  "level": 0,
+  "minutes": 6,
+  "theme": "グリフィスの形質転換",
+  "topic": "グリフィスの形質転換",
+  "statement": {
+   "tex": "肺炎球菌の S 型（病原性）と R 型（非病原性）を使い，マウスに次のものを注射した．\n\\begin{enumerate}\n\\item 加熱して殺した S 型菌だけ\n\\item 生きた R 型菌と，加熱して殺した S 型菌の混合\n\\item (2) のマウスから生きた S 型菌が見つかった．R 型菌に何が起きたか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 生存 (2) 死亡 (3) 死んだ S 型菌の物質（DNA）を取り込んで S 型に変わった（形質転換）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 殺した菌は増えないので\\textbf{生存}．(2) \\textbf{死亡}．\n\n(3) R 型菌が死んだ S 型菌の成分を取り込んで遺伝的に S 型へ変わった（\\textbf{形質転換}）．その成分が DNA であることは，後にエイブリーらが分解酵素を使った実験で示した．"
+   }
+  ],
+  "idea": {
+   "tex": "「死んだ菌から生きた菌へ，遺伝する性質が移った」ことが要点．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 生存 | 死亡 }\n(2) 選択{ 死亡 | 生存 }\n(3) 記述：死んだ S 型菌の DNA を取り込み，遺伝的に S 型に変わった（形質転換）"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "形質転換",
+   "グリフィス",
+   "遺伝物質",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-06-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-06",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ハーシーとチェイスの実験",
+  "topic": "ハーシーとチェイスの実験",
+  "statement": {
+   "tex": "T2 ファージのタンパク質を $^{35}\\mathrm{S}$ で，DNA を $^{32}\\mathrm{P}$ で別々に標識し，大腸菌に感染させた後，撹拌して菌から外れたファージの殻を除き，遠心した．\n\\begin{enumerate}\n\\item $^{32}\\mathrm{P}$ 標識のとき，放射能の多くは沈殿（菌）と上清のどちらにあったか．\n\\item $^{35}\\mathrm{S}$ 標識のときはどうか．\n\\item なぜ S と P で区別できるのか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 沈殿 (2) 上清 (3) タンパク質は S を含み P をほぼ含まず，DNA は P を含み S を含まないから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) DNA が菌の中に入るので\\textbf{沈殿}．(2) 殻は外に残り\\textbf{上清}．\n\n(3) タンパク質はメチオニン・システインに\\textbf{S} をもつが P はほとんどなく，DNA は骨格に \\textbf{P} をもつが S をもたない．元素の違いで2つの物質を別々に追跡できた．感染した菌から子ファージができたので，遺伝物質は DNA と結論された．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの候補物質を，それぞれに固有の元素で区別して追う．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 沈殿 | 上清 }\n(2) 選択{ 上清 | 沈殿 }\n(3) 記述：タンパク質は S を含み P をほぼ含まず，DNA は P を含み S を含まないから"
+  },
+  "methods": [],
+  "tags": [
+   "ハーシー＝チェイス",
+   "遺伝物質",
+   "放射性標識",
+   "実験考察",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-06-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "接合の中断実験",
+  "topic": "接合の中断実験",
+  "statement": {
+   "tex": "Hfr 株と F$^-$ 株を混ぜ，一定時間ごとに撹拌して接合を中断した．F$^-$ 株に入った遺伝子が最初に現れた時刻は，$thr$：8 分，$leu$：15 分，$lac$：27 分，$gal$：40 分だった．\n\\begin{enumerate}\n\\item 遺伝子が入る順に並べよ．\n\\item $lac$ と $gal$ の間の距離を「分」で答えよ．\n\\item 遅く入る遺伝子ほど，組換え体の最大の頻度が低くなる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) thr → leu → lac → gal (2) $13$ 分 (3) 長い時間がかかるほど途中で接合が自然に切れやすいから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Hfr の染色体は決まった点から一方向に移る．\\textbf{$thr\\to leu\\to lac\\to gal$}．\n\n(2) $40-27=\\boldsymbol{13}$ 分．大腸菌の地図はこの「分」の単位で表される（全周約 100 分）．\n\n(3) 接合は不安定で途中で切れやすく，\\textbf{遅い遺伝子ほど入る前に切れる確率が高い}．"
+   }
+  ],
+  "idea": {
+   "tex": "時間がそのまま地図の距離になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 順序{ thr | leu | lac | gal }\n(2) 13\n(3) 記述：時間がかかるほど途中で接合が自然に切れやすく，遅い遺伝子は入りにくいから"
+  },
+  "methods": [],
+  "tags": [
+   "接合",
+   "Hfr",
+   "遺伝地図",
+   "大腸菌",
+   "順序",
+   "論述",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-06-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ファージの力価と感染多重度",
+  "topic": "ファージの力価と感染多重度",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ファージ液を $10^{-7}$ に希釈して $0.10\\,\\mathrm{mL}$ を大腸菌とまくと，150 個のプラークができた．もとの液の力価（pfu/mL）を求めよ．\n\\item 細菌 1 個あたり平均 2 個のファージを加えた（感染多重度 2）．感染がランダム（ポアソン分布）なら，1 個も感染しない細菌の割合を有効数字3桁で求めよ．\n\\item 2 個以上のファージに感染する細菌の割合を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.5\\times10^{10}$ (2) $0.135$ (3) $0.594$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $150/(0.10\\times10^{-7})=\\boldsymbol{1.5\\times10^{10}}\\,\\mathrm{pfu/mL}$．\n\n(2) $P(0)=e^{-2}\\approx\\boldsymbol{0.135}$．\n\n(3) $1-P(0)-P(1)=1-e^{-2}-2e^{-2}=1-3e^{-2}\\approx\\boldsymbol{0.594}$．"
+   }
+  ],
+  "idea": {
+   "tex": "力価＝数÷（体積×希釈率）．ランダムな感染はポアソン分布．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈1.5e10 (1%)\n(2) ≈0.135 (1%)\n(3) ≈0.594 (1%)"
+  },
+  "methods": [],
+  "tags": [
+   "ファージ",
+   "プラーク",
+   "ポアソン分布",
+   "感染多重度",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-06-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-06",
+  "level": 3,
+  "minutes": 18,
+  "theme": "同時形質導入による地図",
+  "topic": "同時形質導入による地図",
+  "statement": {
+   "tex": "P1 ファージによる形質導入では，1 粒子が運べる DNA は大腸菌の地図で約 $L=2$ 分の長さである．2 つの遺伝子の距離 $d$（分）と同時形質導入の頻度 $C$ の関係は，ウーの式 $C=(1-d/L)^3$ で近似される．\n\\begin{enumerate}\n\\item $d=0$ のときと $d\\ge L$ のときの $C$ を答えよ．\n\\item $C=0.40$ のとき $d$（分）を有効数字3桁で求めよ．\n\\item 同時形質導入の頻度が高いほど，2 つの遺伝子は近いか遠いか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ と $0$ (2) $0.526$ (3) 近い"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $d=0$ なら必ず一緒に運ばれ $C=1$，$d\\ge L$ なら1粒子に入らず $C=0$．\n\n(2) $d=L(1-C^{1/3})=2(1-0.737)\\approx\\boldsymbol{0.526}$ 分．\n\n(3) \\textbf{近い}ほど一緒に運ばれやすい．接合の地図（分単位）より細かい距離を測れる．"
+   }
+  ],
+  "idea": {
+   "tex": "一緒に運ばれる確率で近さを測る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) {1, 0}\n(2) d：≈0.526 (2%)\n(3) 選択{ 近い | 遠い | 関係ない }"
+  },
+  "methods": [],
+  "tags": [
+   "形質導入",
+   "遺伝地図",
+   "ファージ",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-06-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-06",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ベンザーの rII 微細構造地図",
+  "topic": "ベンザーの rII 微細構造地図",
+  "statement": {
+   "tex": "T4 ファージの rII 変異体は大腸菌 B では増えるが，λ を溶原化した大腸菌 K(λ) では増えない．2 つの rII 変異体 $r_1$，$r_2$ で大腸菌 B に同時感染させ，できた子ファージを数えた．\n\\begin{itemize}\n\\item K(λ) に $10^{-1}$ 希釈の $0.10\\,\\mathrm{mL}$ をまくと，プラーク 45 個\n\\item B に $10^{-7}$ 希釈の $0.10\\,\\mathrm{mL}$ をまくと，プラーク 150 個\n\\end{itemize}\n\\begin{enumerate}\n\\item K(λ) で数えているものは何か．\n\\item 野生型組換え体の力価と全子ファージの力価を求め，組換え価 $=2\\times$（野生型組換え体の数）／（全子ファージ）を有効数字2桁で求めよ．\n\\item 組換え価を 2 倍する理由を答えよ．\n\\item このような実験で，組換え価 $0.01\\,\\%$ 程度まで検出できることは，遺伝子の構造について何を示したか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 野生型の組換え体 (2) $6.0\\times10^{-7}$ (3) 相互の組換え体（二重変異体）は K(λ) で数えられないから (4) 遺伝子の内部でも組換えが起こり，遺伝子は塩基の並びとして細かく分けられる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) rII 変異体は K(λ) で増えないので，数えているのは\\textbf{野生型（$r^+$）の組換え体}だけ．まれな組換え体を選択的に数えられる．\n\n(2) $r^+$：$45/(0.10\\times10^{-1})=4.5\\times10^{3}\\,\\mathrm{/mL}$．全体：$150/(0.10\\times10^{-7})=1.5\\times10^{10}\\,\\mathrm{/mL}$．$2\\times4.5\\times10^3/1.5\\times10^{10}=\\boldsymbol{6.0\\times10^{-7}}$．2 つの変異はほとんど同じ位置にある（あるいは同じ部位の別の変異）．\n\n(3) 組換えでは $r^+$ と同じ数の二重変異体 $r_1r_2$ ができるが，それは K(λ) で数えられないので\\textbf{2 倍する}．\n\n(4) 遺伝子の\\textbf{内部でも組換え}が起こる．遺伝子は分けられない粒ではなく，DNA の塩基の並び（直線的な構造）であることが示された．"
+   }
+  ],
+  "idea": {
+   "tex": "強力な選択系があれば，非常にまれな組換えまで数えられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 野生型の組換え体 | すべての子ファージ | rII 変異体 | 二重変異体 }\n(2) ≈6.0e-7 (3%)\n(3) 記述：組換えでは同数の二重変異体もできるが，K(λ) では数えられないから\n(4) 記述：遺伝子の内部でも組換えが起こり，遺伝子は塩基の並び（直線的な構造）として細かく分けられる"
+  },
+  "value": 1,
+  "methods": [],
+  "tags": [
+   "ベンザー",
+   "rII",
+   "微細構造地図",
+   "ファージ遺伝学",
+   "実験考察",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

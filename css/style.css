@@ -1018,3 +1018,9 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 /* UEXKULLA：文章の選択肢（選択{…}）は1列・左寄せ */
 .choices.opts:has(.choice.text) { grid-template-columns: 1fr; }
 .choices.opts .choice.text { text-align: left; line-height: 1.6; white-space: normal; }
+
+.choice .obadge { display: inline-block; min-width: 1.6em; margin-right: 8px; padding: 0 6px; border-radius: var(--r-full); background: var(--accent); color: var(--on-accent); font-size: var(--fs-13); font-weight: var(--fw-bold); text-align: center; }
+.choice .obadge.ok { background: var(--good-soft); color: var(--good-ink); }
+
+/* 吹き出しが長い文で伸びすぎて、ホームの操作に重ならないようにする（高さの上限と中のスクロール） */
+#bird .bubble { max-height: 132px; overflow-y: auto; overscroll-behavior: contain; }

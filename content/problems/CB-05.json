@@ -1,0 +1,307 @@
+[
+ {
+  "id": "CB-05-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-05",
+  "level": 0,
+  "minutes": 6,
+  "theme": "受容体の場所",
+  "topic": "受容体の場所",
+  "statement": {
+   "tex": "次のシグナル分子の受容体は，主に細胞膜上と細胞内のどちらにあるか．\n\\begin{enumerate}\n\\item コルチゾール（ステロイドホルモン）\n\\item インスリン（ペプチドホルモン）\n\\item アドレナリン\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 細胞内 (2) 細胞膜上 (3) 細胞膜上"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 脂溶性で膜を通るので\\textbf{細胞内}（受容体は転写因子として働く）．(2)(3) 水溶性で膜を通れないので\\textbf{細胞膜上}．インスリンは受容体チロシンキナーゼ，アドレナリンは G タンパク質共役受容体（GPCR）に結合する．"
+   }
+  ],
+  "idea": {
+   "tex": "膜を通れるかどうか（脂溶性か水溶性か）で受容体の場所が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 細胞内 | 細胞膜上 }\n(2) 選択{ 細胞膜上 | 細胞内 }\n(3) 選択{ 細胞膜上 | 細胞内 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ホルモン",
+   "受容体",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-05-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-05",
+  "level": 1,
+  "minutes": 8,
+  "theme": "cAMP の経路",
+  "topic": "cAMP の経路",
+  "statement": {
+   "tex": "アドレナリンが肝細胞の β アドレナリン受容体に結合してからグリコーゲンの分解が始まるまでを，順に並べよ．"
+  },
+  "answer": {
+   "tex": "受容体の活性化 → Gs の GDP が GTP に交換 → アデニル酸シクラーゼの活性化 → cAMP の増加 → PKA の活性化 → ホスホリラーゼキナーゼ・グリコーゲンホスホリラーゼの活性化"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "GPCR → 三量体 G タンパク質（$\\mathrm{G_s}$）の $\\alpha$ が GTP を結合して離れる → \\textbf{アデニル酸シクラーゼ}が ATP から \\textbf{cAMP} をつくる → cAMP が PKA の調節サブユニットを外して\\textbf{PKA} を活性化 → リン酸化のカスケードでグリコーゲンホスホリラーゼが活性化される．各段で増幅される．"
+   }
+  ],
+  "idea": {
+   "tex": "受容体 → G タンパク質 → 効果器 → 二次メッセンジャー → キナーゼ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 受容体にアドレナリンが結合する | Gs の GDP が GTP に交換される | アデニル酸シクラーゼが活性化される | cAMP が増える | PKA が活性化される | グリコーゲンホスホリラーゼが活性化される }"
+  },
+  "methods": [],
+  "tags": [
+   "GPCR",
+   "cAMP",
+   "PKA",
+   "シグナル伝達",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-05-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-05",
+  "level": 2,
+  "minutes": 12,
+  "theme": "シグナルを長引かせる・止める",
+  "topic": "シグナルを長引かせる・止める",
+  "statement": {
+   "tex": "次の処理は，アドレナリン刺激後の肝細胞の cAMP 量をどう変えるか（刺激がない場合と比べず，同じ刺激での比較とする）．\n\\begin{enumerate}\n\\item cAMP を分解するホスホジエステラーゼの阻害剤（カフェインなど）．\n\\item 加水分解されない GTP の類似体（GTP$\\gamma$S）を細胞内に入れる．\n\\item $\\mathrm{G_s}$ の GTP 加水分解活性を失わせる変異．\n\\item β 受容体の遮断薬．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える (2) 増える (3) 増える (4) 減る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 分解が止まり\\textbf{増える}．(2)(3) G$\\alpha$ が GTP 型のまま\\textbf{オフにならず}，シクラーゼが働き続けて\\textbf{増える}．G タンパク質は GTP の加水分解でみずからスイッチを切る「タイマー」である．\n\n(4) 受容体が活性化されず\\textbf{減る}．\n\nシグナルの強さは「つける反応」と「消す反応」の両方で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "シグナルの強さと長さは「オン」と「オフ」の両方の速さで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 増える | 減る | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 増える | 減る | 変わらない }\n(4) 選択{ 減る | 増える | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "cAMP",
+   "Gタンパク質",
+   "シグナル伝達",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-05-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-05",
+  "level": 2,
+  "minutes": 12,
+  "theme": "カスケードによる増幅",
+  "topic": "カスケードによる増幅",
+  "statement": {
+   "tex": "1 個の活性化された受容体が，オフになるまでに 100 個の $\\mathrm{G_s}$ を活性化する．活性化された $\\mathrm{G_s}$ 1 個はアデニル酸シクラーゼ 1 分子を活性化し，その酵素はオフになるまでに cAMP を 1000 分子つくる．PKA 1 分子の活性化には cAMP が 4 分子必要で，活性な PKA 1 分子はオフになるまでに基質を 50 分子リン酸化する．\n\\begin{enumerate}\n\\item 1 個の受容体の活性化でつくられる cAMP の分子数を求めよ．\n\\item 活性化される PKA の分子数（最大）を求めよ．\n\\item リン酸化される基質の分子数を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\times10^{5}$ (2) $2.5\\times10^{4}$ (3) $1.25\\times10^{6}$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $100\\times1000=\\boldsymbol{10^{5}}$．(2) $10^5/4=\\boldsymbol{2.5\\times10^{4}}$．(3) $2.5\\times10^4\\times50=\\boldsymbol{1.25\\times10^{6}}$．\n酵素の段では掛け算で増幅され，結合の段（cAMP→PKA）では化学量論で割り算になる．"
+   }
+  ],
+  "idea": {
+   "tex": "触媒の段は掛け算で増幅，結合の段は化学量論．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 100000\n(2) 25000\n(3) 1250000"
+  },
+  "methods": [],
+  "tags": [
+   "シグナル増幅",
+   "カスケード",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-05-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-05",
+  "level": 3,
+  "minutes": 18,
+  "theme": "予備受容体と EC50",
+  "topic": "予備受容体と EC50",
+  "statement": {
+   "tex": "あるホルモンの受容体への結合の解離定数は $K_d=10\\,\\mathrm{nM}$ である．一方，細胞の応答（cAMP 産生）は $1.0\\,\\mathrm{nM}$ で最大の半分（$\\mathrm{EC_{50}}=1.0\\,\\mathrm{nM}$）に達した．\n\\begin{enumerate}\n\\item ホルモン $1.0\\,\\mathrm{nM}$ で，受容体のうち結合しているものの割合を分数で求めよ．\n\\item $\\mathrm{EC_{50}}<K_d$ となることから，何が言えるか．\n\\item 受容体の一部を不可逆的に壊す薬剤で前処理すると，$\\mathrm{EC_{50}}$ と最大応答はまずどう変わるか（壊した受容体が少ないとき）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1}{11}$ (2) 受容体の一部が占有されるだけで最大応答の半分に達する（予備受容体がある） (3) EC50 は大きくなり，最大応答は変わらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 占有率 $=\\dfrac{[L]}{K_d+[L]}=\\dfrac{1}{11}$（約 9\\,\\%）．\n\n(2) 約 9\\,\\% の占有で半分の応答が出る．下流で増幅されて飽和するので，\\textbf{受容体が余っている（予備受容体）}．応答の感度は結合の親和性より高い．\n\n(3) 残った受容体で同じ応答を出すにはより高い濃度が要るので\\textbf{EC50 は大きくなる}が，予備があるうちは\\textbf{最大応答は変わらない}．さらに壊すと最大応答も下がる（ファーチゴットの方法）．"
+   }
+  ],
+  "idea": {
+   "tex": "結合曲線と応答曲線は別物．その差が増幅と予備受容体を語る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/11\n(2) 記述：一部の受容体の占有で半分の応答に達する．下流の増幅で応答が飽和し，予備受容体がある\n(3) EC50：選択{ 増える | 減る | 変わらない } ; 最大応答：選択{ 変わらない | 増える | 減る }"
+  },
+  "methods": [],
+  "tags": [
+   "受容体",
+   "予備受容体",
+   "EC50",
+   "薬理学",
+   "選択",
+   "論述",
+   "計算",
+   "因果"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-05-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-05",
+  "level": 4,
+  "minutes": 25,
+  "theme": "超感受性とヒル係数",
+  "topic": "超感受性とヒル係数",
+  "statement": {
+   "tex": "ある入力 $S$ に対する応答 $R$ が，ヒル型 $R=\\dfrac{S^n}{K^n+S^n}$ で表されるとする．\n\\begin{enumerate}\n\\item 応答が 10\\,\\% から 90\\,\\% になるのに必要な入力の比 $S_{90}/S_{10}$ を $n$ で表せ．\n\\item MAP キナーゼの応答で $S_{90}/S_{10}=3.0$ と測定された．見かけのヒル係数を求めよ．\n\\item MAPK は2か所（Thr と Tyr）のリン酸化で活性化され，キナーゼとホスファターゼの酵素が基質で飽和していると，応答がさらに急になる．後者の仕組みを何というか．\n\\item 細胞にとって，このような急な（スイッチ的な）応答が役立つ場面を1つ挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $81^{1/n}$ (2) $4.0$ (3) ゼロ次超感受性 (4) 卵成熟など，全か無かの決定"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $R=0.1$ で $(S/K)^n=1/9$，$R=0.9$ で $9$．比は $\\boldsymbol{81^{1/n}}$．$n=1$ なら 81 倍も必要．\n\n(2) $n=\\ln81/\\ln3=\\boldsymbol{4.0}$．\n\n(3) 正反対に働く2つの酵素がともに飽和（ゼロ次）していると，わずかな活性の差でリン酸化型がほぼ 0 から 1 へ切り替わる．\\textbf{ゼロ次超感受性}（ゴールドベーター＝コシュランド）．多段のリン酸化やカスケードも急さを増す．\n\n(4) カエル卵の成熟，分化の決定，アポトーシスなど，\\textbf{中間の状態が無意味で全か無かの決定}が必要な場面．正のフィードバックと組み合わさると双安定になり，決定が保持される．"
+   }
+  ],
+  "idea": {
+   "tex": "感度は「入力を何倍にすれば応答が切り替わるか」で測る．81^{1/n} がその目安．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 81^(1/n)\n(2) n：4\n(3) 語句{ ゼロ次超感受性 / zero-order ultrasensitivity / ゴールドベーター＝コシュランド機構 }\n(4) 記述：卵成熟・分化・アポトーシスなど，中間状態が無意味で全か無かの決定をする場面"
+  },
+  "methods": [],
+  "tags": [
+   "超感受性",
+   "ヒル係数",
+   "MAPK",
+   "シグナル伝達",
+   "非線形",
+   "一問一答",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

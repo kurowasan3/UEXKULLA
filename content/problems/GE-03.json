@@ -1,0 +1,311 @@
+[
+ {
+  "id": "GE-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-03",
+  "level": 0,
+  "minutes": 6,
+  "theme": "相補性検定の考え方",
+  "topic": "相補性検定の考え方",
+  "statement": {
+   "tex": "同じ劣性の表現型（白い眼）を示す 2 つの突然変異体の系統 $m_1$ と $m_2$ を交配したところ，F$_1$ はすべて野生型（赤い眼）だった．\n\\begin{enumerate}\n\\item $m_1$ と $m_2$ の変異は，同じ遺伝子にあるか別の遺伝子にあるか．\n\\item このような判定法を何というか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 別の遺伝子 (2) 相補性検定"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) F$_1$ は $m_1$ 由来の染色体と $m_2$ 由来の染色体を1本ずつもつ．別の遺伝子の変異なら，それぞれの遺伝子の正常なコピーがもう一方から供給されて野生型になる（相補する）．\\textbf{別の遺伝子}．同じ遺伝子なら正常なコピーがないので白眼のまま．\n\n(2) \\textbf{相補性検定}．劣性の変異どうしでしか使えないことに注意．"
+   }
+  ],
+  "idea": {
+   "tex": "「互いに足りないものを補い合えるか」――補えれば別の遺伝子．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 別の遺伝子 | 同じ遺伝子 | 判定できない }\n(2) 語句{ 相補性検定 / 相補性テスト / complementation test }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "相補性検定",
+   "遺伝子",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-03",
+  "level": 1,
+  "minutes": 12,
+  "theme": "相補性群に分ける",
+  "topic": "相補性群に分ける",
+  "statement": {
+   "tex": "劣性の突然変異体 $m_1$〜$m_5$ を2つずつ交配した．表の $+$ は F$_1$ が野生型，$-$ は突然変異型であったことを示す．\n\\begin{tabular}{c|ccccc}\n & $m_1$ & $m_2$ & $m_3$ & $m_4$ & $m_5$ \\\\ \\hline\n$m_1$ & $-$ & $-$ & $+$ & $-$ & $+$ \\\\\n$m_2$ & & $-$ & $+$ & $-$ & $+$ \\\\\n$m_3$ & & & $-$ & $+$ & $-$ \\\\\n$m_4$ & & & & $-$ & $+$ \\\\\n$m_5$ & & & & & $-$\n\\end{tabular}\n\\begin{enumerate}\n\\item 相補性群（遺伝子）はいくつあるか．\n\\item $m_3$ と同じ遺伝子に変異をもつものをすべて選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2$ (2) $m_5$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "相補しない（$-$）ものどうしが同じ遺伝子．$\\{m_1,m_2,m_4\\}$ と $\\{m_3,m_5\\}$ の\\textbf{2つ}．\n\n(2) $m_3$ と $-$ なのは $\\boldsymbol{m_5}$．"
+   }
+  ],
+  "idea": {
+   "tex": "「相補しない」関係で同値類をつくる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2\n(2) 複数選択{ m₁ | m₂ | m₄ | m₅ }=4"
+  },
+  "methods": [],
+  "tags": [
+   "相補性検定",
+   "相補性群",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "栄養要求性変異体と代謝経路の順序",
+  "topic": "栄養要求性変異体と代謝経路の順序",
+  "statement": {
+   "tex": "アカパンカビのある栄養素の合成経路は，前駆体 → X → Y → Z → 最終産物 の順に進む（X, Y, Z は中間体）．3 つの要求性変異体 A，B，C を，最少培地に X，Y，Z のどれかを加えて育てた（$+$ は生育）．\n\\begin{tabular}{lccc}\n & X & Y & Z \\\\\nA & $-$ & $-$ & $+$ \\\\\nB & $-$ & $+$ & $+$ \\\\\nC & $+$ & $+$ & $+$\n\\end{tabular}\n\\begin{enumerate}\n\\item 経路の上流から順に，変異体が阻害されている段階を並べよ（C，B，A の阻害段階の順序）．\n\\item B の変異体で，培地に何も加えないときに蓄積すると考えられる中間体を答えよ．\n\\item A と B の二重変異体を育てるには，何を加えればよいか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) C → B → A (2) X (3) Z"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "阻害された段より下流の中間体を与えれば育つ．育つ中間体が多いほど上流で阻害されている．\n\n(1) C（前駆体 → X の段）→ B（X → Y）→ A（Y → Z）．\n\n(2) B は X → Y の段が止まっているので，その直前の \\textbf{X} がたまる．\n\n(3) 二重変異体は下流側（A）の阻害を越えるものが必要で \\textbf{Z}．"
+   }
+  ],
+  "idea": {
+   "tex": "「何を与えれば育つか」と「何がたまるか」の両方から経路の順序を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 順序{ C | B | A }\n(2) 語句{ X }\n(3) 語句{ Z }"
+  },
+  "methods": [],
+  "tags": [
+   "代謝経路",
+   "栄養要求性",
+   "一遺伝子一酵素説",
+   "実験考察",
+   "一問一答",
+   "順序",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "優性阻害とハプロ不全",
+  "topic": "優性阻害とハプロ不全",
+  "statement": {
+   "tex": "ヘテロ接合体で表現型が現れる（優性の）機能喪失型変異には，主に2つの仕組みがある．\n\\begin{enumerate}\n\\item 正常な遺伝子産物が半分になるだけで表現型が現れることを何というか．\n\\item 変異型のタンパク質が，正常型のタンパク質の働きまで妨げることを何というか．\n\\item (2) が起こりやすいタンパク質の性質を，理由とともに答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ハプロ不全 (2) 優性阻害（ドミナントネガティブ） (3) 多量体を形成するタンパク質（混ざった複合体が機能を失う）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{ハプロ不全}．量に敏感な遺伝子（転写因子など）で見られる．\n\n(2) \\textbf{優性阻害}．\n\n(3) \\textbf{多量体（二量体・四量体など）をつくるタンパク質}．変異型が1つでも入ると複合体全体が働かなくなるので，四量体なら正常な複合体は $(1/2)^4=1/16$ しか残らない．コラーゲン（骨形成不全症）や p53 の変異がこの型．"
+   }
+  ],
+  "idea": {
+   "tex": "「半分で足りない」のか「壊れた部品が全体を壊す」のかを区別する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ ハプロ不全 / ハプロインサフィシエンシー / haploinsufficiency }\n(2) 語句{ 優性阻害 / ドミナントネガティブ / dominant negative / 優性負 }\n(3) 記述：多量体を形成するタンパク質．変異型が1つでも入ると複合体全体が働かなくなるから"
+  },
+  "methods": [],
+  "tags": [
+   "優性阻害",
+   "ハプロ不全",
+   "遺伝様式",
+   "一問一答",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-03",
+  "level": 3,
+  "minutes": 18,
+  "theme": "合成致死",
+  "topic": "合成致死",
+  "statement": {
+   "tex": "遺伝子 $X$ と $Y$ はそれぞれ単独で欠損しても細胞は生きるが，両方を欠損すると細胞が死ぬ．このような関係を合成致死という．\n\\begin{enumerate}\n\\item 合成致死が起こる典型的な理由を答えよ．\n\\item BRCA1 を欠く（相同組換えができない）がん細胞は，PARP（1本鎖切断の修復に働く）の阻害剤で選択的に殺される．正常細胞が比較的影響を受けにくい理由を説明せよ．\n\\item この考え方の利点を，がん治療の観点から1つ述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 2つが同じ機能を補い合う並行経路にある (2) 正常細胞は相同組換えで損傷を修復できる (3) がん細胞特有の欠損を標的にでき，正常細胞への害が少ない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2つの遺伝子が\\textbf{同じ必須の機能を担う並行（冗長）な経路}にあり，一方が残っていれば足りる．\n\n(2) PARP が阻害されると1本鎖切断が残り，複製で2本鎖切断になる．正常細胞は\\textbf{相同組換え}で直せるが，BRCA1 を欠くがん細胞は直せず死ぬ．\n\n(3) 「がん遺伝子を直接止める」のではなく，\\textbf{がん細胞だけがもつ欠損}を利用するので，正常細胞への害が少ない．失われた機能（がん抑制遺伝子）そのものは薬で戻せないが，その弱点は突ける．"
+   }
+  ],
+  "idea": {
+   "tex": "冗長な2つの経路の一方が壊れた細胞は，もう一方に依存する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：2つの遺伝子が同じ必須機能を担う並行（冗長）な経路にあり，一方が残れば足りるから\n(2) 記述：正常細胞は相同組換えで2本鎖切断を修復できるが，BRCA1 欠損細胞はできない\n(3) 記述：がん細胞特有の欠損を標的にでき，正常細胞への害が少ない"
+  },
+  "value": 1,
+  "methods": [],
+  "tags": [
+   "合成致死",
+   "DNA修復",
+   "がん治療",
+   "遺伝的相互作用",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-03",
+  "level": 4,
+  "minutes": 25,
+  "theme": "エピスタシス解析で経路の順序を決める",
+  "topic": "エピスタシス解析で経路の順序を決める",
+  "statement": {
+   "tex": "線虫の陰門の形成では，アンカー細胞が分泌する LIN-3（EGF 様）が上皮の LET-23（受容体）に結合し，LET-60（Ras）を経て陰門の細胞運命が誘導される．\n\\begin{itemize}\n\\item $let\\text{-}23$ の機能喪失（lf）変異体：陰門ができない（Vul）\n\\item $let\\text{-}60$ の機能獲得（gf）変異体：陰門が過剰にできる（Muv）\n\\end{itemize}\n\\begin{enumerate}\n\\item 二重変異体 $let\\text{-}23(lf);\\ let\\text{-}60(gf)$ の表現型は Vul と Muv のどちらと予想されるか．\n\\item (1) の予想の根拠となる，2つの遺伝子の経路上の順序を答えよ．\n\\item 一般に，機能喪失と機能獲得の二重変異体の表現型から経路の順序を決める規則を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) Muv (2) LET-23 が上流，LET-60 が下流 (3) 二重変異体はより下流の遺伝子の変異体と同じ表現型を示す"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) Ras が常に活性なら，受容体がなくても下流のシグナルは出るので \\textbf{Muv}．\n\n(2) \\textbf{LET-23 が上流，LET-60 が下流}．\n\n(3) 正の調節の直線的な経路では，二重変異体は\\textbf{下流の遺伝子の変異体の表現型}を示す（下流がエピスタティック）．この解析は，生化学的な情報がなくても遺伝学だけで経路の順序を決められる強力な方法である．"
+   }
+  ],
+  "idea": {
+   "tex": "下流の「スイッチの状態」が最終的な結果を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ Muv（陰門が過剰） | Vul（陰門ができない） | 野生型 | 致死 }\n(2) 選択{ LET-23 が上流，LET-60 が下流 | LET-60 が上流，LET-23 が下流 | 並行な別の経路 | 決められない }\n(3) 記述：二重変異体は経路のより下流の遺伝子の変異体と同じ表現型を示す"
+  },
+  "methods": [],
+  "tags": [
+   "エピスタシス解析",
+   "シグナル伝達",
+   "線虫",
+   "Ras",
+   "遺伝学的解析",
+   "選択",
+   "論述",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

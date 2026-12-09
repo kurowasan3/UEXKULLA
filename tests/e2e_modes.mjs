@@ -21,7 +21,7 @@ ok(await page.locator('#amode button').count() === 3, '設定に3つの形式');
 ok((await page.locator('#amode button.on').innerText()) === '記述式', '既定は記述式');
 await page.locator('#amode button[data-m="choice"]').click(); await page.waitForTimeout(300);
 SHOT && await page.screenshot({ path: out + '/1-settings.png' });
-const ID = process.argv[2] || 'PM-08-002';   // (1) は入力欄、(2)(3) は4択（data/f-PM-87.json）
+const ID = process.argv[2] || 'GE-04-001';   // 4つの小問がすべて4択になる問題
 await page.goto(U + '#ids=' + ID); await page.waitForTimeout(1500);
 const nOpts = await page.locator('#inputs .choice').count();
 ok(nOpts >= 8, `選択式：選択肢ボタン ${nOpts}個`);

@@ -1,0 +1,304 @@
+[
+ {
+  "id": "CB-06-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-06",
+  "level": 0,
+  "minutes": 6,
+  "theme": "アポトーシスとネクローシス",
+  "topic": "アポトーシスとネクローシス",
+  "statement": {
+   "tex": "アポトーシス（プログラム細胞死）の特徴として正しいものをすべて選べ．"
+  },
+  "answer": {
+   "tex": "1，3，4"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "アポトーシスでは細胞が\\textbf{縮み}，DNA が規則的（ヌクレオソーム単位）に断片化し，細胞膜の外側にホスファチジルセリンが出て食細胞に「食べて」の合図を送る．膜が破れて中身が漏れないので\\textbf{炎症を起こしにくい}．\n細胞が膨らんで破裂し炎症を起こすのはネクローシスの特徴（選択肢2）．"
+   }
+  ],
+  "idea": {
+   "tex": "秩序だった「静かな」死と，破裂して炎症を起こす死を区別する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "複数選択{ 細胞が縮み，核が断片化する | 細胞が膨らんで破裂し，周囲に炎症を起こす | カスパーゼというプロテアーゼが働く | ホスファチジルセリンが細胞膜の外側に出て，食細胞に取り込まれる }=1,3,4"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "アポトーシス",
+   "ネクローシス",
+   "正誤",
+   "選択"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-06-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-06",
+  "level": 1,
+  "minutes": 8,
+  "theme": "ミトコンドリア経路の順序",
+  "topic": "ミトコンドリア経路の順序",
+  "statement": {
+   "tex": "DNA の損傷などで始まるアポトーシスの内因性経路を，順に並べよ．"
+  },
+  "answer": {
+   "tex": "Bax/Bak が活性化 → シトクロム c の放出 → アポトソームの形成 → カスパーゼ 9 → カスパーゼ 3 → 基質の切断"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Bcl-2 ファミリーのバランスが崩れて \\textbf{Bax/Bak} がミトコンドリア外膜に孔をあける → \\textbf{シトクロム c} が細胞質へ → Apaf-1 と\\textbf{アポトソーム}をつくる → 開始カスパーゼ（\\textbf{カスパーゼ 9}）→ 実行カスパーゼ（\\textbf{カスパーゼ 3}）→ 多数の基質を切って細胞を解体．\n電子伝達の部品であるシトクロム c が，死の合図にも使われている．"
+   }
+  ],
+  "idea": {
+   "tex": "開始カスパーゼ → 実行カスパーゼのカスケード．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ Bax/Bak が活性化される | シトクロム c がミトコンドリアから放出される | Apaf-1 とアポトソームをつくる | カスパーゼ 9 が活性化される | カスパーゼ 3 が活性化される | 細胞内の多数のタンパク質が切断される }"
+  },
+  "methods": [],
+  "tags": [
+   "アポトーシス",
+   "カスパーゼ",
+   "ミトコンドリア",
+   "順序",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-06-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "p53 の経路",
+  "topic": "p53 の経路",
+  "statement": {
+   "tex": "DNA が損傷すると ATM などのキナーゼが p53 をリン酸化し，p53 を分解へ導く MDM2 との結合が弱まる．p53 は p21 などの遺伝子の転写を活性化し，p21 は Cdk の阻害因子である．次の量は，DNA 損傷の後にどう変わるか．\n\\begin{enumerate}\n\\item p53 の量\n\\item p21 の量\n\\item G1/S の Cdk2 の活性\n\\item S 期に入る細胞の割合\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える (2) 増える (3) 減る (4) 減る"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "p53 は分解されにくくなって\\textbf{増え}，p21 の転写が\\textbf{増え}，Cdk2 が阻害されて活性が\\textbf{減り}，Rb がリン酸化されずに E2F が抑えられ，S 期に入る細胞が\\textbf{減る}（G1 停止）．損傷が大きいと p53 は Bax などを誘導してアポトーシスへ導く．\np53 はがんで最も多く変異している遺伝子で，「ゲノムの守護者」とよばれる．"
+   }
+  ],
+  "idea": {
+   "tex": "符号（活性化＝＋，抑制＝−）を掛け合わせると，経路の先の増減が決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 増える | 減る | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 減る | 増える | 変わらない }\n(4) 選択{ 減る | 増える | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "p53",
+   "細胞周期チェックポイント",
+   "がん抑制遺伝子",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-06-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "がん遺伝子とがん抑制遺伝子",
+  "topic": "がん遺伝子とがん抑制遺伝子",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 機能が高まる（獲得型の）変異が 1 つのアレルに起こるだけでがん化に寄与する遺伝子を何というか．\n\\item 両方のアレルの機能が失われて初めてがん化に寄与する遺伝子を何というか．\n\\item 次のうち，(2) の例として適切なものをすべて選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) がん遺伝子 (2) がん抑制遺伝子 (3) RB，p53"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{がん遺伝子}（アクセル）．Ras（GTP 型のまま）など．優性に働く．\n\n(2) \\textbf{がん抑制遺伝子}（ブレーキ）．片方が残っていれば機能するので，劣性に働く．\n\n(3) \\textbf{RB} と \\textbf{p53} はがん抑制遺伝子．Ras と Myc はがん遺伝子．"
+   }
+  ],
+  "idea": {
+   "tex": "アクセルの踏みっぱなし（優性）とブレーキの故障（劣性・2ヒット）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ がん遺伝子 / 癌遺伝子 / オンコジーン / oncogene }\n(2) 語句{ がん抑制遺伝子 / 癌抑制遺伝子 / tumor suppressor gene }\n(3) 複数選択{ RB | Ras | p53 | Myc }=1,3"
+  },
+  "methods": [],
+  "tags": [
+   "がん遺伝子",
+   "がん抑制遺伝子",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-06-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-06",
+  "level": 3,
+  "minutes": 20,
+  "theme": "クヌードソンの2ヒット説",
+  "topic": "クヌードソンの2ヒット説",
+  "statement": {
+   "tex": "網膜芽細胞腫は，網膜の細胞で RB 遺伝子の両方のアレルが失われると起こる．1つの細胞で1つのアレルが失われる（ヒット）事象は，一定の小さな率でランダムに起こるとする．\n\\begin{enumerate}\n\\item 生まれつき1つのアレルを失っている人（遺伝性）では，年齢 $t$ までに発症する割合は，$t$ が小さいとき $t$ の何乗に比例するか．\n\\item 両方のアレルが正常に生まれた人（散発性）ではどうか．\n\\item 遺伝性の患者では両眼に複数の腫瘍ができやすいが，散発性では片眼に1つのことが多い．その理由を説明せよ．\n\\item 一般のがんで，発症率が年齢の 5 乗に比例して増えるとすると，必要なヒットの数はいくつと推定されるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 1 乗 (2) 2 乗 (3) 遺伝性ではすべての細胞がすでに1ヒットをもち，あと1回で済むので多数の細胞で起こりうる (4) $6$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) あと1回のヒットで済むので $\\boldsymbol{t^1}$．(2) 2回必要なので $\\boldsymbol{t^2}$．\n\n(3) 遺伝性ではすべての網膜細胞が最初から1ヒットをもつので，2つ目のヒットは多くの細胞で独立に起こりうる．散発性では同じ細胞に2回起こる必要があり，まれなので1つだけになりやすい．\n\n(4) $k$ ヒット必要なら発症率（単位時間あたり）は $t^{k-1}$ に比例するので $k-1=5$，$\\boldsymbol{6}$ 個．アーミテージ＝ドルの多段階発がんモデル．"
+   }
+  ],
+  "idea": {
+   "tex": "独立なまれな事象が k 回必要なら，起こる確率は時間の k 乗に比例する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1\n(2) 2\n(3) 記述：遺伝性ではすべての細胞がすでに1ヒットをもち，あと1回で発症するので，多数の細胞で独立に腫瘍ができる\n(4) 6"
+  },
+  "methods": [],
+  "tags": [
+   "2ヒット説",
+   "がん",
+   "確率モデル",
+   "網膜芽細胞腫",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-06-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-06",
+  "level": 4,
+  "minutes": 25,
+  "theme": "腫瘍の成長の速度論",
+  "topic": "腫瘍の成長の速度論",
+  "statement": {
+   "tex": "1 個の細胞から始まった腫瘍が，検出できる大きさ $10^{9}$ 個（約 $1\\,\\mathrm{cm^3}$）になった．\n\\begin{enumerate}\n\\item 細胞数が倍になる回数（倍加回数）を求めよ（$2^{10}\\approx10^3$ として整数で）．\n\\item 体積の倍加時間が 100 日なら，検出までの年数を有効数字2桁で求めよ．\n\\item この腫瘍の細胞周期の長さは 2.0 日で，増殖している細胞の割合（増殖分画）は 0.30 である．細胞が失われないとしたときの潜在的倍加時間 $T_{\\mathrm{pot}}=T_c/\\mathrm{GF}$（日）を有効数字3桁で求めよ．\n\\item 細胞損失率 $\\phi=1-T_{\\mathrm{pot}}/T_d$（$T_d$ は実際の倍加時間 100 日）を有効数字2桁で求めよ．この値が示すことを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $30$ (2) $8.2$ 年 (3) $6.67$ 日 (4) $0.93$．つくられた細胞の大半が死んだり失われたりしている"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10^9\\approx2^{30}$ より $\\boldsymbol{30}$ 回．\n\n(2) $30\\times100=3000$ 日 $\\approx\\boldsymbol{8.2}$ 年．検出されたとき，腫瘍は生涯の大部分をすでに過ごしている．\n\n(3) $2.0/0.30\\approx\\boldsymbol{6.67}$ 日．\n\n(4) $1-6.67/100\\approx\\boldsymbol{0.93}$．\\textbf{つくられた細胞の 9 割以上が死ぬか失われて}いる．腫瘍の成長は増殖と細胞死のわずかな差で決まり，増殖を少し抑えるか死を少し増やすだけで縮小に転じうる．"
+   }
+  ],
+  "idea": {
+   "tex": "実際の成長は「増える速さ − 失われる速さ」の小さな差．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 30\n(2) ≈8.2 (2%)\n(3) ≈6.67 (1%)\n(4) φ：≈0.933 (2%) ; 記述：つくられた細胞の大半（9割以上）が死ぬか失われている"
+  },
+  "methods": [],
+  "tags": [
+   "腫瘍成長",
+   "細胞動態",
+   "指数増殖",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

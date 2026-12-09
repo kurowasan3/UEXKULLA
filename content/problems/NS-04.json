@@ -1,0 +1,318 @@
+[
+ {
+  "id": "NS-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-04",
+  "level": 0,
+  "minutes": 6,
+  "theme": "ヘッブ則と長期増強",
+  "topic": "ヘッブ則と長期増強",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 「一緒に発火する細胞は結びつく」という，シナプスの強さの変化の規則を何というか．\n\\item 海馬で，高頻度の刺激の後にシナプスの伝達効率が長時間高まる現象を何というか．\n\\item (2) の現象が記憶の細胞レベルの仕組みの候補とされる理由を選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ヘッブ則 (2) 長期増強（LTP） (3) 活動に依存して長く続き，入力に特異的だから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{ヘッブ則}．(2) \\textbf{長期増強（LTP）}．\n\n(3) 経験（活動）に依存して起こり，\\textbf{長く続き}，刺激された入力にだけ起こる（\\textbf{入力特異性}）．さらに弱い入力も強い入力と同時なら増強される（連合性）．記憶に求められる性質をよく備えている．"
+   }
+  ],
+  "idea": {
+   "tex": "記憶に必要な性質（持続・特異性・連合性）を細胞の現象がもっているか．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ ヘッブ則 / ヘッブの法則 / ヘブ則 / Hebb則 / Hebbian rule }\n(2) 語句{ 長期増強 / LTP / long-term potentiation }\n(3) 選択{ 活動に依存して長く続き，刺激された入力に特異的だから | すべてのシナプスが一様に強まるから | 一瞬で消えるから | 遺伝で決まっているから }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ヘッブ則",
+   "長期増強",
+   "LTP",
+   "記憶",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-04",
+  "level": 1,
+  "minutes": 10,
+  "theme": "NMDA 受容体の同時検出",
+  "topic": "NMDA 受容体の同時検出",
+  "statement": {
+   "tex": "NMDA 型グルタミン酸受容体のチャネルは，静止電位では Mg$^{2+}$ にふさがれている．\n\\begin{enumerate}\n\\item NMDA 受容体のチャネルが開いてイオンを通すために必要な2つの条件を答えよ．\n\\item このチャネルを通って流入し，LTP の引き金となるイオンは何か．\n\\item この性質がヘッブ則を実現するといえる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) グルタミン酸の結合とシナプス後膜の脱分極 (2) Ca2+ (3) シナプス前の活動（伝達物質）とシナプス後の活動（脱分極）が同時のときだけ働くから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{グルタミン酸の結合}（シナプス前の活動）と，Mg$^{2+}$ を追い出す\\textbf{シナプス後膜の脱分極}（シナプス後の活動）．\n\n(2) \\textbf{Ca$^{2+}$}．CaMKII を活性化し，AMPA 受容体のリン酸化や膜への挿入を起こす．\n\n(3) 前と後の活動が\\textbf{同時}のときだけ開く\\textbf{同時検出器}なので，「一緒に発火すると結びつく」を分子として実現している．"
+   }
+  ],
+  "idea": {
+   "tex": "2つの条件の AND をとる分子＝同時検出器．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：グルタミン酸の結合と，Mg²⁺ を追い出すシナプス後膜の脱分極の両方\n(2) 語句{ Ca2+ / Ca²⁺ / カルシウムイオン / カルシウム }\n(3) 記述：シナプス前（伝達物質）と後（脱分極）の活動が同時のときだけ開くので，「一緒に発火すると強まる」を実現する"
+  },
+  "methods": [],
+  "tags": [
+   "NMDA受容体",
+   "LTP",
+   "同時検出",
+   "カルシウム",
+   "一問一答",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "LTP の誘導と発現を分ける",
+  "topic": "LTP の誘導と発現を分ける",
+  "statement": {
+   "tex": "海馬のスライスで次の操作をした．それぞれの量はどう変わるか（操作しない場合と比べる）．\n\\begin{enumerate}\n\\item NMDA 受容体の拮抗薬 AP5 の存在下で高頻度刺激を与えた後の LTP の大きさ．\n\\item LTP を起こした後で AP5 を加えたときの，すでに増強されたシナプス応答の大きさ．\n\\item シナプス後細胞に Ca$^{2+}$ のキレート剤を注入して高頻度刺激したときの LTP の大きさ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 減る（起こらない） (2) 変わらない (3) 減る（起こらない）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) LTP の\\textbf{誘導}には NMDA 受容体が必要なので\\textbf{起こらない}．\n\n(2) 普段の伝達（と LTP の\\textbf{発現}）は主に AMPA 受容体が担うので，\\textbf{変わらない}．\n\n(3) シナプス後の Ca$^{2+}$ の上昇が必要なので\\textbf{起こらない}．「誘導に必要なもの」と「維持・発現に必要なもの」を，操作のタイミングで分けられる．"
+   }
+  ],
+  "idea": {
+   "tex": "操作のタイミングをずらして，誘導と発現を分ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 減る | 増える | 変わらない }\n(2) 選択{ 変わらない | 増える | 減る }\n(3) 選択{ 減る | 増える | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "LTP",
+   "NMDA受容体",
+   "AP5",
+   "因果",
+   "実験考察",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "患者 H.M. と記憶の分類",
+  "topic": "患者 H.M. と記憶の分類",
+  "statement": {
+   "tex": "てんかんの治療のため両側の内側側頭葉（海馬を含む）を切除された H.M. について，正しいものをすべて選べ．"
+  },
+  "answer": {
+   "tex": "1，3，4"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "1：正しい．新しい出来事や事実を覚えられなくなった（前向性健忘）．\n2：誤り．手術前の古い記憶（とくに遠い過去の記憶）は多く保たれていた．\n3：正しい．鏡映描写の課題は日ごとに上達した（手続き記憶）が，練習したことは覚えていなかった．\n4：正しい．数十秒の短期記憶（数字の復唱など）は保たれていた．\n海馬は宣言的記憶の\\textbf{固定}に必要だが，保存場所そのものや手続き記憶には必要でないことが示された．"
+   }
+  ],
+  "idea": {
+   "tex": "「何ができなくなり，何が残ったか」から記憶の種類と脳の場所を分ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "複数選択{ 手術後に新しい出来事を覚えられなくなった | 手術前のすべての記憶を失った | 鏡映描写のような運動技能は練習で上達した | 数十秒程度の短期記憶は保たれていた }=1,3,4"
+  },
+  "methods": [],
+  "tags": [
+   "記憶",
+   "海馬",
+   "H.M.",
+   "宣言的記憶",
+   "正誤",
+   "選択"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "アメフラシの鋭敏化",
+  "topic": "アメフラシの鋭敏化",
+  "statement": {
+   "tex": "アメフラシの尾に強い刺激を与えると，セロトニンを放出する介在ニューロンが感覚ニューロンの終末に働き，えらの引っ込め反射が強まる（鋭敏化）．セロトニン → 受容体 → cAMP → PKA → K$^+$ チャネルのリン酸化（閉じる）という経路が働く．次の量はどう変わるか．\n\\begin{enumerate}\n\\item 感覚ニューロンの終末の活動電位の持続時間\n\\item 終末への Ca$^{2+}$ の流入量\n\\item 運動ニューロンへの伝達物質の放出量\n\\item 尾への刺激を繰り返すと鋭敏化は数日続くようになり，それにはタンパク質の合成が必要だった．短期と長期の鋭敏化の違いを，分子の言葉で説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える (2) 増える (3) 増える (4) 短期は既存のタンパク質の修飾，長期は CREB による遺伝子の転写と新しいシナプスの形成"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) K$^+$ チャネルが閉じて再分極が遅れ，活動電位が\\textbf{長くなる}．(2) Ca$^{2+}$ チャネルの開く時間が延びて\\textbf{増える}．(3) 放出が\\textbf{増える}．\n\n(4) 短期の鋭敏化は\\textbf{既存のタンパク質のリン酸化}（分〜時間）．繰り返すと PKA が核に入り，\\textbf{転写因子 CREB} を活性化して遺伝子の転写と\\textbf{タンパク質の合成}が起こり，新しいシナプスがつくられて長く続く．カンデルらの研究で，短期記憶と長期記憶の分子的な違いが示された．"
+   }
+  ],
+  "idea": {
+   "tex": "短期は修飾，長期は合成と構造の変化．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 増える | 減る | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 増える | 減る | 変わらない }\n(4) 記述：短期は既存のタンパク質のリン酸化，長期は CREB による遺伝子の転写・タンパク質の合成と新しいシナプスの形成"
+  },
+  "methods": [],
+  "tags": [
+   "鋭敏化",
+   "アメフラシ",
+   "cAMP",
+   "CREB",
+   "記憶",
+   "因果",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "NS-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-04",
+  "level": 4,
+  "minutes": 25,
+  "theme": "レスコーラ＝ワグナーのモデル",
+  "topic": "レスコーラ＝ワグナーのモデル",
+  "statement": {
+   "tex": "古典的条件づけで，条件刺激 A が無条件刺激を予測する強さ $V_A$ は，1 回の対提示ごとに $\\Delta V_A=\\alpha\\beta(\\lambda-V_{\\mathrm{total}})$ で変化する（$\\lambda$ はその無条件刺激で到達できる最大値，$V_{\\mathrm{total}}$ はその試行にある条件刺激の $V$ の和）．$\\alpha\\beta=0.20$，$\\lambda=1$ とする．\n\\begin{enumerate}\n\\item A だけで 5 回の対提示をした後の $V_A$ を有効数字3桁で求めよ（初期値 0）．\n\\item A を $V_A=1$ まで十分に学習させた後，A と新しい刺激 B を同時に提示して対提示を続けた．B はどれだけ学習されるか．\n\\item (2) の現象を何というか．このモデルで学習を駆動している量は何か．\n\\item この「予測誤差」に相当する信号を出すことが知られている脳の細胞を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.672$ (2) ほとんど学習されない（0 のまま） (3) 阻止（ブロッキング），予測誤差 λ−V (4) 中脳のドーパミンニューロン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V_n=1-(1-0.2)^n$．$1-0.8^5\\approx\\boldsymbol{0.672}$．\n\n(2) $V_{\\mathrm{total}}=V_A+V_B=1$ なので $\\lambda-V_{\\mathrm{total}}=0$ で，B は\\textbf{学習されない}．\n\n(3) \\textbf{阻止（ブロッキング）}．学習を駆動するのは無条件刺激そのものではなく，\\textbf{予想とのずれ（予測誤差）$\\lambda-V$}である．\n\n(4) \\textbf{中脳のドーパミンニューロン}は，予想外の報酬で発火を増やし，予想どおりの報酬には応答せず，予想した報酬がないと発火を減らす（シュルツら）．強化学習の TD 誤差と対応する．"
+   }
+  ],
+  "idea": {
+   "tex": "学ぶのは「驚き」があるときだけ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) V_A：≈0.672 (1%)\n(2) 選択{ ほとんど学習されない | A と同じだけ学習される | A より速く学習される | A の学習が消える }\n(3) 語句{ 阻止 / ブロッキング / blocking / 隠蔽 } ; 記述：予測誤差（λ − V_total）\n(4) 語句{ ドーパミンニューロン / ドーパミン作動性ニューロン / 中脳ドーパミンニューロン / dopamine neuron }"
+  },
+  "methods": [],
+  "tags": [
+   "古典的条件づけ",
+   "レスコーラ＝ワグナーモデル",
+   "予測誤差",
+   "ドーパミン",
+   "数理モデル",
+   "一問一答",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

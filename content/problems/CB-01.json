@@ -1,0 +1,309 @@
+[
+ {
+  "id": "CB-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-01",
+  "level": 0,
+  "minutes": 6,
+  "theme": "拡散にかかる時間",
+  "topic": "拡散にかかる時間",
+  "statement": {
+   "tex": "分子が拡散で距離 $x$ 進むのにかかる時間は，およそ $t\\approx\\dfrac{x^2}{2D}$（$D$ は拡散係数）である．水中の小さな分子の $D$ を $1.0\\times10^{-9}\\,\\mathrm{m^2/s}$ とする．\n\\begin{enumerate}\n\\item $x=10\\,\\mu\\mathrm{m}$（細胞の大きさ）にかかる時間（s）を求めよ．\n\\item $x=1.0\\,\\mathrm{cm}$ にかかる時間（時間）を有効数字2桁で求めよ．\n\\item 大きな多細胞生物が循環系をもつ理由を，この結果から1文で述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.050\\,\\mathrm{s}$ (2) $14$ 時間 (3) 拡散では距離の2乗に比例して時間がかかり，mm 以上の輸送には遅すぎるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(10^{-5})^2/(2\\times10^{-9})=\\boldsymbol{0.050\\,\\mathrm{s}}$．\n\n(2) $(10^{-2})^2/(2\\times10^{-9})=5.0\\times10^{4}\\,\\mathrm{s}\\approx\\boldsymbol{14}$ 時間．\n\n(3) 時間が\\textbf{距離の2乗}で増えるので，細胞の中では十分速い拡散も，cm の距離では役に立たない．そのため血流（対流）で運び，最後の数十 µm だけを拡散に任せる．毛細血管がどの細胞からも 100 µm 以内にあるのはこのため．"
+   }
+  ],
+  "idea": {
+   "tex": "拡散の時間は距離の2乗．細胞の大きさや組織の構造を決める制約．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) t [s]：0.05\n(2) ≈13.9 (5%)\n(3) 記述：拡散の時間は距離の2乗に比例し，長い距離では遅すぎるので，血流で運ぶ必要がある"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "拡散",
+   "物理的制約",
+   "循環",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-01",
+  "level": 1,
+  "minutes": 6,
+  "theme": "脂質二重層を通りやすい分子",
+  "topic": "脂質二重層を通りやすい分子",
+  "statement": {
+   "tex": "タンパク質を含まない人工の脂質二重層を，単純拡散でよく通る分子をすべて選べ．"
+  },
+  "answer": {
+   "tex": "$\\mathrm{O_2}$，$\\mathrm{CO_2}$，エタノール"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "疎水性で小さい分子ほど通りやすい．\\textbf{$\\mathrm{O_2}$，$\\mathrm{CO_2}$，エタノール}はよく通る．水や尿素（小さい極性分子）はわずかに通る．グルコース（大きい極性分子）と $\\mathrm{Na^+}$（イオン）はほとんど通らず，輸送体やチャネルが必要である．"
+   }
+  ],
+  "idea": {
+   "tex": "通りやすさは「疎水性」と「大きさ」で決まる．イオンは電荷のために極めて通りにくい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "複数選択{ O₂ | グルコース | CO₂ | Na⁺ | エタノール }=1,3,5"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "膜透過",
+   "脂質二重層",
+   "単純拡散",
+   "正誤",
+   "選択"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "ナトリウム–カリウムポンプ",
+  "topic": "ナトリウム–カリウムポンプ",
+  "statement": {
+   "tex": "ナトリウム–カリウム ATPase は ATP 1 分子の加水分解ごとに，$\\mathrm{Na^+}$ を 3 個細胞外へ，$\\mathrm{K^+}$ を 2 個細胞内へ運ぶ．\n\\begin{enumerate}\n\\item 1 回の反応で細胞外へ出る正味の電荷（電気素量の何個分）を求めよ．\n\\item このポンプは膜電位をつくる向きに働くか．その性質を何というか．\n\\item このポンプの阻害剤（ウアバイン）を加えると，細胞内の $\\mathrm{Na^+}$ 濃度はどう変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ (2) 起電性 (3) 増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $3-2=\\boldsymbol{1}$ 個分の正電荷が外へ出る．\n\n(2) 電流を生むので\\textbf{起電性}のポンプである．ただし静止膜電位のほとんどは，ポンプがつくった濃度勾配のもとでの $\\mathrm{K^+}$ の漏れによる．\n\n(3) 漏れて入る $\\mathrm{Na^+}$ をくみ出せなくなり\\textbf{増える}．すると $\\mathrm{Na^+}$ の勾配を使う二次能動輸送（グルコースの取り込み，$\\mathrm{Na^+/Ca^{2+}}$ 交換）も弱まる．"
+   }
+  ],
+  "idea": {
+   "tex": "ポンプの化学量論が電気的な性質を決める．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1\n(2) 語句{ 起電性 / 起電的 / electrogenic }\n(3) 選択{ 増える | 減る | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "Na+/K+-ATPase",
+   "能動輸送",
+   "膜電位",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-01",
+  "level": 2,
+  "minutes": 15,
+  "theme": "赤血球と浸透圧",
+  "topic": "赤血球と浸透圧",
+  "statement": {
+   "tex": "ヒトの赤血球を次の水溶液に入れた．赤血球内の浸透圧はおよそ $300\\,\\mathrm{mOsm}$ である．尿素は赤血球の膜を速く通り，スクロースと $\\mathrm{Na^+}$，$\\mathrm{Cl^-}$ はほとんど通らない．\n\\begin{itemize}\n\\item A：$0.15\\,\\mathrm{M}$ NaCl\n\\item B：$0.30\\,\\mathrm{M}$ スクロース\n\\item C：$0.30\\,\\mathrm{M}$ 尿素\n\\item D：$0.10\\,\\mathrm{M}$ NaCl\n\\end{itemize}\n\\begin{enumerate}\n\\item A の浸透圧（mOsm）を求めよ（NaCl は完全に電離するとする）．\n\\item 溶血（赤血球が膨らんで壊れる）が起こるものをすべて選べ．\n\\item C は浸透圧の値では等張なのに，結果が A と違う理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $300$ (2) C，D (3) 尿素が細胞内に入り，細胞内の溶質が増えて水が入るから（有効な浸透圧は 0）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.15\\times2=0.30\\,\\mathrm{Osm}=\\boldsymbol{300\\,\\mathrm{mOsm}}$．\n\n(2) A と B は等張で変化なし．D は低張（$200\\,\\mathrm{mOsm}$）で膨らみ溶血する．C は\\textbf{溶血する}．\n\n(3) 尿素は膜を通るので内外の濃度が等しくなるまで入ってくる．すると細胞内の浸透圧が上がり，水が入って膨らむ．膜を通る溶質は\\textbf{張度（有効な浸透圧）に寄与しない}．浸透圧（オスモル濃度）と張度は区別する必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "張度を決めるのは膜を通れない溶質だけ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 300\n(2) 複数選択{ A | B | C | D }=3,4\n(3) 記述：尿素は膜を通って細胞内に入り，細胞内の溶質が増えて水も入るので，膨らんで溶血する（膜を通る溶質は張度に寄与しない）"
+  },
+  "methods": [],
+  "tags": [
+   "浸透圧",
+   "張度",
+   "赤血球",
+   "実験考察",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-01",
+  "level": 3,
+  "minutes": 20,
+  "theme": "ナトリウム共役グルコース輸送体の濃縮能",
+  "topic": "ナトリウム共役グルコース輸送体の濃縮能",
+  "statement": {
+   "tex": "小腸上皮の SGLT1 は，$\\mathrm{Na^+}$ 2 個とグルコース 1 分子を一緒に細胞内へ運ぶ．平衡に達したとき，グルコースの細胞内外の濃度比は\n\\[ \\frac{[G]_{\\mathrm{in}}}{[G]_{\\mathrm{out}}} = \\left(\\frac{[\\mathrm{Na}]_{\\mathrm{out}}}{[\\mathrm{Na}]_{\\mathrm{in}}}\\right)^{2}\\exp\\left(-\\frac{2FV}{RT}\\right) \\]\nとなる（$V$ は細胞内の電位）．$[\\mathrm{Na}]_{\\mathrm{out}}=145\\,\\mathrm{mM}$，$[\\mathrm{Na}]_{\\mathrm{in}}=12\\,\\mathrm{mM}$，$V=-70\\,\\mathrm{mV}$，$RT/F=26.7\\,\\mathrm{mV}$ とする．\n\\begin{enumerate}\n\\item 濃度勾配だけによる因子 $([\\mathrm{Na}]_{\\mathrm{out}}/[\\mathrm{Na}]_{\\mathrm{in}})^2$ を有効数字3桁で求めよ．\n\\item 最大の濃縮比を有効数字2桁で求めよ．\n\\item もし共役する $\\mathrm{Na^+}$ が 1 個なら，最大の濃縮比はおよそいくらか（有効数字2桁）．\n\\item 上皮細胞の基底側の GLUT2 は，グルコースを血液側へどの仕組みで運ぶか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $146$ (2) $2.8\\times10^{4}$ (3) $1.7\\times10^{2}$ (4) 促進拡散"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(145/12)^2=\\boldsymbol{146}$．\n\n(2) $\\exp(140/26.7)=e^{5.24}=189$．$146\\times189\\approx\\boldsymbol{2.8\\times10^{4}}$．膜電位の寄与も大きい．\n\n(3) $\\dfrac{145}{12}\\exp(70/26.7)=12.1\\times13.8\\approx\\boldsymbol{1.7\\times10^{2}}$．共役するイオンの数が増えると濃縮能は指数的に増える（腎臓の SGLT1 と SGLT2 の違い）．\n\n(4) 細胞内に濃縮したグルコースを，濃度勾配に従って血液側へ出す\\textbf{促進拡散}．頂端側と基底側で輸送体の種類を分けることで，上皮を横切る一方向の輸送ができる．"
+   }
+  ],
+  "idea": {
+   "tex": "二次能動輸送の濃縮能は，共役イオンの電気化学ポテンシャル×化学量論で決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈146 (1%)\n(2) ≈27600 (3%)\n(3) ≈166 (3%)\n(4) 選択{ 促進拡散 | 一次能動輸送 | Na⁺ との共輸送 | エンドサイトーシス }"
+  },
+  "methods": [],
+  "tags": [
+   "二次能動輸送",
+   "SGLT",
+   "電気化学ポテンシャル",
+   "上皮輸送",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "CB-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "細胞の内外の濃度が等しくなる時間",
+  "topic": "細胞の内外の濃度が等しくなる時間",
+  "statement": {
+   "tex": "半径 $r$ の球形の細胞に，膜を透過係数 $P$（m/s）で通る溶質が外から入る．外の濃度 $c_o$ は一定で，流入の速さは $PA(c_o-c_i)$（$A$ は表面積）で表される．\n\\begin{enumerate}\n\\item 細胞内の濃度 $c_i$ が $c_o$ に近づく時定数 $\\tau$ を $r,P$ で表せ．\n\\item $r=5.0\\,\\mu\\mathrm{m}$，尿素 $P=1.0\\times10^{-8}\\,\\mathrm{m/s}$ のとき $\\tau$（s）を有効数字3桁で求めよ．\n\\item グリセロール（$P=1.0\\times10^{-9}\\,\\mathrm{m/s}$）ではどうか．\n\\item 同じ $P$ の物質でも，大きな細胞ほど平衡に時間がかかる理由を，(1) の式から説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\tau=\\dfrac{r}{3P}$ (2) $167\\,\\mathrm{s}$ (3) $1.67\\times10^{3}\\,\\mathrm{s}$ (4) 体積／表面積が $r$ に比例するから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $V\\dfrac{dc_i}{dt}=PA(c_o-c_i)$ より $\\tau=\\dfrac{V}{PA}=\\dfrac{(4/3)\\pi r^3}{P\\cdot4\\pi r^2}=\\boldsymbol{\\dfrac{r}{3P}}$．\n\n(2) $5.0\\times10^{-6}/(3\\times10^{-8})\\approx\\boldsymbol{167\\,\\mathrm{s}}$．(3) $\\boldsymbol{1.67\\times10^{3}\\,\\mathrm{s}}$（約 28 分）．\n\n(4) 中身（体積）は $r^3$，出入り口（表面積）は $r^2$ で増えるので，その比 $r/3$ だけ時間が延びる．細胞が小さく保たれる・扁平になる・微絨毛で表面積を増やすといった形は，この制約と関係している．"
+   }
+  ],
+  "idea": {
+   "tex": "時定数＝体積÷（透過係数×表面積）．表面積／体積比は生物の形の基本的な制約．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) τ：r/(3P)\n(2) τ [s]：≈166.7 (1%)\n(3) ≈1667 (1%)\n(4) 記述：τ=V/(PA) で体積/表面積が r に比例するので，大きいほど時間がかかる"
+  },
+  "methods": [],
+  "tags": [
+   "膜透過",
+   "透過係数",
+   "表面積体積比",
+   "微分方程式",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -51,6 +51,13 @@ function selfCheck(f) {
     if (checkField(f, { choice: 1 }).ok !== false) throw new Error(`誤答の選択肢が正解になる（${f.src}）`);
     input = { choice: 0 };
   } else if (f.kind === 'word') input = { mode: 'plain', text: f.alts[0] };
+  else if (f.kind === 'multi') {
+    if (new Set(f.opts.map(o => o.trim())).size !== f.opts.length) throw new Error(`選択肢が重複している（${f.src}）`);
+    input = { picks: f.ans };
+  } else if (f.kind === 'order') {
+    if (new Set(f.opts.map(o => o.trim())).size !== f.opts.length) throw new Error(`項目が重複している（${f.src}）`);
+    input = { seq: f.opts.map((_, i) => i) };
+  }
   else input = { mode: 'plain', text: f.src };
   const r = checkField(f, input);
   if (r.ok !== true) throw new Error(`正解を入れても正解にならない（${f.label || ''} ${f.src}）${r.error || ''}`);

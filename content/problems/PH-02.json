@@ -1,0 +1,302 @@
+[
+ {
+  "id": "PH-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 0,
+  "minutes": 6,
+  "theme": "心拍出量",
+  "topic": "心拍出量",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 心拍数 70 回/分，1 回拍出量 70 mL のとき，心拍出量（L/分）を求めよ（有効数字2桁）．\n\\item 運動で心拍数が 150 回/分，1 回拍出量が 100 mL になった．心拍出量は安静時の何倍か（有効数字2桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.9$ (2) $3.1$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $70\\times70=4900\\,\\mathrm{mL/min}\\approx\\boldsymbol{4.9\\,\\mathrm{L/min}}$．全血液量（約 5 L）がほぼ 1 分で一巡する．\n\n(2) $15\\,\\mathrm{L/min}$，$15/4.9\\approx\\boldsymbol{3.1}$ 倍．運動時は筋への血流の割合も大きく増える．"
+   }
+  ],
+  "idea": {
+   "tex": "心拍出量＝心拍数×1回拍出量．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈4.9 (2%)\n(2) ≈3.06 (3%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "心拍出量",
+   "循環",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 1,
+  "minutes": 6,
+  "theme": "血液の循環経路",
+  "topic": "血液の循環経路",
+  "statement": {
+   "tex": "全身から戻った血液が，次に全身へ送り出されるまでの経路を順に並べよ．"
+  },
+  "answer": {
+   "tex": "右心房 → 右心室 → 肺動脈 → 肺の毛細血管 → 肺静脈 → 左心房 → 左心室 → 大動脈"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "体循環から戻った静脈血は\\textbf{右心房}→\\textbf{右心室}→\\textbf{肺動脈}（静脈血が流れる動脈）→ 肺でガス交換 →\\textbf{肺静脈}（動脈血が流れる静脈）→\\textbf{左心房}→\\textbf{左心室}→\\textbf{大動脈}．"
+   }
+  ],
+  "idea": {
+   "tex": "「動脈・静脈」は血液の種類ではなく，心臓から出るか戻るかで決まる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 右心房 | 右心室 | 肺動脈 | 肺の毛細血管 | 肺静脈 | 左心房 | 左心室 | 大動脈 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "血液循環",
+   "心臓",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "血管の半径と抵抗",
+  "topic": "血管の半径と抵抗",
+  "statement": {
+   "tex": "血管を流れる血液の量は，ポアズイユの法則により，圧力差が同じなら半径の 4 乗に比例する（抵抗は半径の 4 乗に反比例）．\n\\begin{enumerate}\n\\item 細動脈の半径が 20\\,\\% 小さくなると，抵抗は何倍になるか（有効数字3桁）．\n\\item 血流を同じに保つには，圧力差を何倍にする必要があるか．\n\\item 全身の血流の配分が主に細動脈で調節される理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.44$ (2) $2.44$ (3) 半径のわずかな変化で抵抗が大きく変わるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1/0.8^4\\approx\\boldsymbol{2.44}$ 倍．(2) $\\boldsymbol{2.44}$ 倍（高血圧の一因）．\n\n(3) 抵抗が半径の 4 乗で変わるので，平滑筋による\\textbf{半径のわずかな変化で血流を大きく調節できる}．細動脈は壁の平滑筋が厚く，全体の抵抗の大部分を担う．"
+   }
+  ],
+  "idea": {
+   "tex": "4 乗の法則：小さな変化が大きな効果．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈2.44 (1%)\n(2) ≈2.44 (1%)\n(3) 記述：抵抗が半径の4乗に反比例するので，平滑筋による半径のわずかな変化で血流を大きく調節できるから"
+  },
+  "methods": [],
+  "tags": [
+   "ポアズイユの法則",
+   "血管抵抗",
+   "血圧",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "フィックの原理",
+  "topic": "フィックの原理",
+  "statement": {
+   "tex": "安静時の酸素消費量は $250\\,\\mathrm{mL/min}$，動脈血の酸素含量は $200\\,\\mathrm{mL/L}$，混合静脈血の酸素含量は $150\\,\\mathrm{mL/L}$ であった．\n\\begin{enumerate}\n\\item 心拍出量（L/分）を求めよ．\n\\item 運動時，酸素消費量が $2000\\,\\mathrm{mL/min}$，静脈血の酸素含量が $50\\,\\mathrm{mL/L}$ になった．心拍出量を有効数字3桁で求めよ．\n\\item (2) で，組織が血液から取り出す酸素の割合（酸素抽出率）は何 \\% か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.0$ (2) $13.3$ (3) $75$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 肺で取り込まれる酸素 ＝ 血流 ×（動脈 − 静脈の含量差）．$250/(200-150)=\\boldsymbol{5.0\\,\\mathrm{L/min}}$．\n\n(2) $2000/150\\approx\\boldsymbol{13.3\\,\\mathrm{L/min}}$．\n\n(3) $150/200=\\boldsymbol{75\\,\\%}$（安静時は 25\\,\\%）．運動時は血流を増やすとともに，一度に取り出す酸素の割合も増やす（ボーア効果・組織の酸素分圧の低下）．"
+   }
+  ],
+  "idea": {
+   "tex": "物質の保存：取り込み量＝流量×濃度差．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 5\n(2) ≈13.3 (1%)\n(3) 75"
+  },
+  "methods": [],
+  "tags": [
+   "フィックの原理",
+   "心拍出量",
+   "酸素運搬",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "肺胞換気と肺胞気の酸素分圧",
+  "topic": "肺胞換気と肺胞気の酸素分圧",
+  "statement": {
+   "tex": "1 回換気量 $500\\,\\mathrm{mL}$，死腔量 $150\\,\\mathrm{mL}$，呼吸数 12 回/分の人がいる．\n\\begin{enumerate}\n\\item 肺胞換気量（L/分）を求めよ．\n\\item 1 回換気量 $250\\,\\mathrm{mL}$，呼吸数 24 回/分の浅く速い呼吸に変えると，肺胞換気量はいくらか．\n\\item 肺胞気式 $P_{A\\mathrm{O_2}}=P_{I\\mathrm{O_2}}-P_{A\\mathrm{CO_2}}/R$ で，大気圧 760 mmHg，水蒸気圧 47 mmHg，酸素 21\\,\\%，$P_{A\\mathrm{CO_2}}=40\\,\\mathrm{mmHg}$，呼吸商 $R=0.8$ のとき，肺胞気の酸素分圧（mmHg）を有効数字3桁で求めよ．\n\\item (2) の呼吸を続けると $P_{A\\mathrm{CO_2}}$ はどう変わるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4.2$ (2) $2.4$ (3) $99.7$ (4) 増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(500-150)\\times12=4200\\,\\mathrm{mL}=\\boldsymbol{4.2\\,\\mathrm{L/min}}$．\n\n(2) $(250-150)\\times24=\\boldsymbol{2.4\\,\\mathrm{L/min}}$．分時換気量は同じ（6 L/分）でも，死腔の割合が増えて肺胞換気が減る．\n\n(3) $P_{I\\mathrm{O_2}}=0.21\\times713=149.7$，$149.7-40/0.8\\approx\\boldsymbol{99.7\\,\\mathrm{mmHg}}$．\n\n(4) 肺胞換気が減ると $\\mathrm{CO_2}$ が十分に出ていかず，$P_{A\\mathrm{CO_2}}$ は\\textbf{増える}（肺胞低換気）．"
+   }
+  ],
+  "idea": {
+   "tex": "ガス交換に使われるのは死腔を除いた換気だけ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4.2\n(2) 2.4\n(3) ≈99.7 (1%)\n(4) 選択{ 増える | 減る | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "肺胞換気",
+   "死腔",
+   "肺胞気式",
+   "呼吸",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ラプラスの法則と表面活性物質",
+  "topic": "ラプラスの法則と表面活性物質",
+  "statement": {
+   "tex": "肺胞を表面張力 $T$ をもつ球とみなすと，内圧と外圧の差はラプラスの法則 $\\Delta P=2T/r$ で与えられる．\n\\begin{enumerate}\n\\item $T=50\\,\\mathrm{mN/m}$，$r=50\\,\\mu\\mathrm{m}$ のとき $\\Delta P$（Pa）を求めよ．\n\\item 同じ $T$ で半径 $100\\,\\mu\\mathrm{m}$ の肺胞とつながっているとき，空気はどちらからどちらへ流れるか．\n\\item 肺サーファクタントは，肺胞が小さくなるほど表面張力を大きく下げる．これが (2) の問題をどう解決するか説明せよ．\n\\item 早産の新生児に呼吸窮迫症候群が起こりやすい理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2000$ (2) 小さい肺胞から大きい肺胞へ (3) 小さい肺胞ほど T が下がり，内圧の差がなくなってつぶれない (4) サーファクタントを分泌する II 型肺胞上皮細胞が未熟だから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $2\\times0.050/(50\\times10^{-6})=\\boldsymbol{2000\\,\\mathrm{Pa}}$（約 15 mmHg）．\n\n(2) 小さい肺胞の内圧（2000 Pa）が大きい肺胞（1000 Pa）より高いので，空気は\\textbf{小さい方から大きい方へ}流れ，小さい肺胞はつぶれる．\n\n(3) 小さくなるほどサーファクタントの密度が上がって $T$ が大きく下がるので，$2T/r$ の差がなくなり，\\textbf{大きさの違う肺胞が共存できる}．呼吸に必要な仕事も減る．\n\n(4) サーファクタントは妊娠の後期に \\textbf{II 型肺胞上皮細胞}で十分につくられるようになるので，早産児では足りない．ステロイドによる成熟の促進や，サーファクタントの補充で治療する．"
+   }
+  ],
+  "idea": {
+   "tex": "表面張力は小さい泡ほど内圧を高くする．サーファクタントはその不安定性を打ち消す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ΔP [Pa]：2000\n(2) 選択{ 小さい肺胞から大きい肺胞へ | 大きい肺胞から小さい肺胞へ | 流れない }\n(3) 記述：小さい肺胞ほど表面張力が大きく下がり，2T/r の差がなくなって，小さい肺胞もつぶれずに共存できる\n(4) 記述：サーファクタントを分泌する II 型肺胞上皮細胞が未熟で，分泌が足りないから"
+  },
+  "methods": [],
+  "tags": [
+   "ラプラスの法則",
+   "表面張力",
+   "肺サーファクタント",
+   "呼吸",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

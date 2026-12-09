@@ -20,6 +20,8 @@
 //   生物用の追加（UEXKULLA）：
 //     (12) 選択{ 正解 | 誤答 | 誤答 | 誤答 }   … 選択肢から選ぶ（先頭が正解。画面では並びを混ぜる）。区切りは前後に空白のある |
 //     (13) 語句{ ATP合成酵素 / ATPシンターゼ }  … 語句を入力（/ で別名。全角半角・大文字小文字・空白・中黒は区別しない）
+//     (14) 複数選択{ A | B | C | D }=1,3        … 当てはまるものをすべて選ぶ（= の後は正解の番号。過不足なく選んで正解）
+//     (15) 順序{ A | B | C | D }                … 正しい順に並べる（書いた順が正解。画面では混ぜて出し，タップした順に並ぶ）
 
 import { parse, compile, freeVars, toTeX, toPlain } from './parser.js';
 
@@ -80,6 +82,19 @@ function parseField(src) {
     const opts = splitTop(sel[1], [' | ']);
     if (opts.length < 2) throw new Error(`選択肢が2つ以上ありません：${body}`);
     return { ...f, kind: 'select', opts };
+  }
+  const mu = body.match(/^複数選択\s*\{([\s\S]*)\}\s*=\s*([\d,\s，、]+)$/);
+  if (mu) {
+    const opts = splitTop(mu[1], [' | ']);
+    const ans = [...new Set(mu[2].split(/[,，、\s]+/).filter(Boolean).map(n => +n - 1))].sort((a, b) => a - b);
+    if (opts.length < 2 || !ans.length || ans.some(i => !(i >= 0 && i < opts.length))) throw new Error(`複数選択の書き方が正しくありません：${body}`);
+    return { ...f, kind: 'multi', opts, ans };
+  }
+  const od = body.match(/^順序\s*\{([\s\S]*)\}$/);
+  if (od) {
+    const opts = splitTop(od[1], [' | ']);
+    if (opts.length < 3) throw new Error(`順序の項目が3つ以上ありません：${body}`);
+    return { ...f, kind: 'order', opts };
   }
   const wd = body.match(/^語句\s*\{([\s\S]*)\}$/);
   if (wd) {
@@ -383,6 +398,17 @@ function checkField0(field, input) {
       if (!t) return { ok: false, error: '答えが空です', syntax: true };
       return { ok: normWord(t) === normWord(field.opts[0]) };
     }
+    if (field.kind === 'multi') {
+      const picks = input.picks ? [...input.picks] : String(input.text || '').split(/[,，、\s]+/).filter(Boolean).map(n => +n - 1);
+      if (!picks.length) return { ok: false, error: '1つも選んでいません', syntax: true };
+      const a = [...new Set(picks)].sort((x, y) => x - y);
+      return { ok: a.length === field.ans.length && a.every((v, i) => v === field.ans[i]) };
+    }
+    if (field.kind === 'order') {
+      const seq = input.seq ? [...input.seq] : String(input.text || '').split(/[,，、\s]+/).filter(Boolean).map(n => +n - 1);
+      if (seq.length !== field.opts.length) return { ok: false, error: 'すべての項目を並べてください', syntax: true };
+      return { ok: seq.every((v, i) => v === i) };
+    }
     if (field.kind === 'word') {
       const t = String(input.text || '').trim();
       if (!t) return { ok: false, error: '答えが空です', syntax: true };
@@ -465,6 +491,8 @@ export function fieldTeX(f) {
     case 'range': return condTeX(f.src);
     case 'select': return `\\text{${texText(f.opts[0])}}`;
     case 'word': return `\\text{${texText(f.alts[0])}}`;
+    case 'multi': return `\\text{${texText(f.ans.map(i => f.opts[i]).join('，'))}}`;
+    case 'order': return `\\text{${texText(f.opts.join(' → '))}}`;
     case 'cases': return `\\begin{cases}${f.cases.map(c => `${t(c.valSrc)} & (${condTeX(c.condSrc)})`).join('\\\\')}\\end{cases}`;
   }
   return '';
@@ -499,6 +527,8 @@ export function fieldToText(f) {
     case 'self': return lab + f.sub + (f.text ? `：${f.text}` : '');
     case 'select': return lab + `選択{ ${f.opts.join(' | ')} }`;
     case 'word': return lab + `語句{ ${f.alts.join(' / ')} }`;
+    case 'multi': return lab + `複数選択{ ${f.opts.join(' | ')} }=${f.ans.map(i => i + 1).join(',')}`;
+    case 'order': return lab + `順序{ ${f.opts.join(' | ')} }`;
     case 'expr': return lab + valText(f.value);
     case 'set': return lab + `{${f.items.map(valText).join(', ')}}`;
     case 'tuple': return lab + `(${f.items.map(i => toPlain(i.ast)).join(', ')})`;

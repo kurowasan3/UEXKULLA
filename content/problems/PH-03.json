@@ -1,0 +1,307 @@
+[
+ {
+  "id": "PH-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-03",
+  "level": 0,
+  "minutes": 6,
+  "theme": "クリアランスと糸球体ろ過量",
+  "topic": "クリアランスと糸球体ろ過量",
+  "statement": {
+   "tex": "あるものの腎クリアランスは $C=\\dfrac{UV}{P}$（$U$：尿中濃度，$V$：尿量，$P$：血漿中濃度）で与えられる．イヌリンは糸球体でろ過されるだけで，再吸収も分泌もされない．\n\\begin{enumerate}\n\\item イヌリンの $U=30\\,\\mathrm{mg/mL}$，$V=1.0\\,\\mathrm{mL/min}$，$P=0.25\\,\\mathrm{mg/mL}$ のとき，クリアランス（mL/分）を求めよ．\n\\item この値は何を表すか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $120$ (2) 糸球体ろ過量（GFR）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $30\\times1.0/0.25=\\boldsymbol{120\\,\\mathrm{mL/min}}$．\n\n(2) ろ過されるだけの物質なので，1 分あたりにろ過された血漿の量，すなわち\\textbf{糸球体ろ過量}．1 日では約 170 L もろ過し，その 99\\,\\% を再吸収している．"
+   }
+  ],
+  "idea": {
+   "tex": "再吸収も分泌もされない物質のクリアランス＝GFR．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 120\n(2) 語句{ 糸球体ろ過量 / GFR / 糸球体濾過量 / 糸球体ろ過速度 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "クリアランス",
+   "糸球体ろ過量",
+   "腎臓",
+   "一問一答",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "腎血漿流量とろ過率",
+  "topic": "腎血漿流量とろ過率",
+  "statement": {
+   "tex": "PAH（パラアミノ馬尿酸）は腎臓を1回通る間にほぼすべてが尿中に除かれる．PAH のクリアランスは $600\\,\\mathrm{mL/min}$，イヌリンのクリアランスは $120\\,\\mathrm{mL/min}$ だった．ヘマトクリットは 0.45 である．\n\\begin{enumerate}\n\\item 腎血漿流量（mL/分）を答えよ．\n\\item ろ過率（GFR／腎血漿流量）を求めよ．\n\\item 腎血流量（mL/分）を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $600$ (2) $0.2$ (3) $1090$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ほぼすべて除かれるので，クリアランス＝腎血漿流量 $\\boldsymbol{600\\,\\mathrm{mL/min}}$．\n\n(2) $120/600=\\boldsymbol{0.2}$．腎臓を流れる血漿の 2 割がろ過される．\n\n(3) 血漿は血液の $1-0.45=0.55$．$600/0.55\\approx\\boldsymbol{1090\\,\\mathrm{mL/min}}$．心拍出量の約 2 割が腎臓に流れる．"
+   }
+  ],
+  "idea": {
+   "tex": "PAH のクリアランス＝腎血漿流量．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 600\n(2) 0.2\n(3) ≈1091 (1%)"
+  },
+  "methods": [],
+  "tags": [
+   "腎血漿流量",
+   "ろ過率",
+   "クリアランス",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "グルコースの輸送極大",
+  "topic": "グルコースの輸送極大",
+  "statement": {
+   "tex": "グルコースはろ過された後，近位尿細管で再吸収されるが，その最大の速さ（輸送極大）は $T_m=375\\,\\mathrm{mg/min}$ である．GFR は $125\\,\\mathrm{mL/min}$ とする．\n\\begin{enumerate}\n\\item 尿にグルコースが出始める血漿グルコース濃度（mg/mL）を求めよ（尿細管ごとのばらつきは無視）．\n\\item 血漿グルコースが $4.0\\,\\mathrm{mg/mL}$ のとき，尿中に出るグルコース（mg/分）を求めよ．\n\\item SGLT2 の阻害剤が糖尿病の治療薬になる理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $3.0$ (2) $125$ (3) 再吸収を減らしてグルコースを尿に捨て，血糖を下げるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ろ過量 $125P$ が $375$ を超えると出始める：$P=\\boldsymbol{3.0\\,\\mathrm{mg/mL}}$（300 mg/dL）．実際はばらつきのため少し低い濃度から出る．\n\n(2) ろ過 $125\\times4.0=500$，再吸収 $375$，尿へ $\\boldsymbol{125\\,\\mathrm{mg/min}}$．\n\n(3) 近位尿細管のグルコース再吸収の大部分を担う SGLT2 を阻害すると，\\textbf{グルコースが尿に捨てられ}血糖が下がる．インスリンによらない仕組みで働く．"
+   }
+  ],
+  "idea": {
+   "tex": "輸送体には上限がある．ろ過量が上限を超えた分は尿に出る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 3\n(2) 125\n(3) 記述：近位尿細管でのグルコースの再吸収を減らし，グルコースを尿に捨てて血糖を下げるから"
+  },
+  "methods": [],
+  "tags": [
+   "輸送極大",
+   "グルコース",
+   "腎臓",
+   "SGLT2",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-03",
+  "level": 2,
+  "minutes": 10,
+  "theme": "脱水と抗利尿ホルモン",
+  "topic": "脱水と抗利尿ホルモン",
+  "statement": {
+   "tex": "大量に汗をかいて水分を失った．次の量はどう変わるか．\n\\begin{enumerate}\n\\item 血漿の浸透圧\n\\item 下垂体後葉からの抗利尿ホルモン（バソプレシン）の分泌\n\\item 集合管の細胞膜のアクアポリン 2 の量\n\\item 尿量\n\\item 尿の浸透圧\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 増える (2) 増える (3) 増える (4) 減る (5) 増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "浸透圧の上昇を視床下部が感じて ADH が\\textbf{増え}，集合管でアクアポリン 2 が膜に挿入されて水の再吸収が増える．尿量は\\textbf{減り}，濃い尿になる．尿崩症では ADH またはその受容体が働かず，薄い尿が大量に出る．"
+   }
+  ],
+  "idea": {
+   "tex": "浸透圧 → ADH → アクアポリン → 水の再吸収．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 増える | 減る | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 増える | 減る | 変わらない }\n(4) 選択{ 減る | 増える | 変わらない }\n(5) 選択{ 増える | 減る | 変わらない }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "抗利尿ホルモン",
+   "アクアポリン",
+   "浸透圧調節",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-03",
+  "level": 3,
+  "minutes": 18,
+  "theme": "対向流増幅系とループ利尿薬",
+  "topic": "対向流増幅系とループ利尿薬",
+  "statement": {
+   "tex": "ヘンレループの上行脚の太い部分は NKCC2（Na$^+$・K$^+$・2Cl$^-$ 共輸送体）で塩を間質にくみ出すが，水は通さない．下行脚は水を通す．\n\\begin{enumerate}\n\\item この仕組みによって，腎臓の髄質の間質の浸透圧は外側から内側（乳頭）に向かってどうなるか．\n\\item NKCC2 を阻害するループ利尿薬（フロセミド）を与えると，髄質の浸透圧の勾配と尿を濃縮する能力はどうなるか．\n\\item ループが長い動物ほど濃い尿をつくれる．その理由を対向流の仕組みで説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 高くなる (2) 勾配が小さくなり，濃縮能が下がる (3) 小さな濃度差の積み重ねが長いほど大きな勾配になるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 乳頭に向かって\\textbf{高くなる}（ヒトで最大約 1200 mOsm）．\n\n(2) 塩のくみ出しが止まり，\\textbf{勾配が小さくなって}集合管で水を引き出せず，\\textbf{濃縮能が下がる}．大量の薄い尿が出る（強力な利尿作用）．\n\n(3) 上行脚と下行脚が逆向きに並んでいるので，各高さで上行脚がつくる\\textbf{小さな浸透圧差（約 200 mOsm）が，流れに沿って積み重なり}，ループが長いほど先端の浸透圧が高くなる．砂漠のトビネズミは非常に長いループをもつ．"
+   }
+  ],
+  "idea": {
+   "tex": "小さな差を対向流で積み重ねて大きな勾配をつくる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 高くなる | 低くなる | 一定 }\n(2) 選択{ 勾配が小さくなり，濃縮能が下がる | 勾配が大きくなり，濃縮能が上がる | 変わらない | 勾配は変わらず濃縮能だけ上がる }\n(3) 記述：上行脚と下行脚が逆向きに並び，各所でつくる小さな浸透圧差が流れに沿って積み重なるので，ループが長いほど大きな勾配になる"
+  },
+  "methods": [],
+  "tags": [
+   "対向流増幅系",
+   "ヘンレループ",
+   "利尿薬",
+   "腎臓",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "PH-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-03",
+  "level": 4,
+  "minutes": 25,
+  "theme": "酸塩基平衡と代償",
+  "topic": "酸塩基平衡と代償",
+  "statement": {
+   "tex": "血液の pH は $\\mathrm{pH}=6.1+\\log_{10}\\dfrac{[\\mathrm{HCO_3^-}]}{0.03\\,P_{\\mathrm{CO_2}}}$（$[\\mathrm{HCO_3^-}]$ は mM，$P_{\\mathrm{CO_2}}$ は mmHg）で与えられる．\n\\begin{enumerate}\n\\item $[\\mathrm{HCO_3^-}]=24$，$P_{\\mathrm{CO_2}}=40$ のときの pH を有効数字3桁で求めよ．\n\\item 糖尿病性ケトアシドーシスで $[\\mathrm{HCO_3^-}]$ が 12 mM に下がった．呼吸による代償で $P_{\\mathrm{CO_2}}$ は $1.5\\times[\\mathrm{HCO_3^-}]+8$ 程度になる．その $P_{\\mathrm{CO_2}}$ を求めよ．\n\\item そのときの pH を有効数字3桁で求めよ．\n\\item この呼吸の変化（クスマウル呼吸）がどのように pH を守るのかを説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $7.40$ (2) $26$ (3) $7.29$ (4) 換気を増やして CO2 を排出し，比 HCO3-/CO2 の低下を小さくする"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $6.1+\\log_{10}(24/1.2)=6.1+1.301=\\boldsymbol{7.40}$．\n\n(2) $1.5\\times12+8=\\boldsymbol{26\\,\\mathrm{mmHg}}$．\n\n(3) $6.1+\\log_{10}(12/0.78)=6.1+1.187\\approx\\boldsymbol{7.29}$．代償がなければ $6.1+\\log_{10}(12/1.2)=7.10$ まで下がるところ．\n\n(4) 深く速い呼吸で\\textbf{$\\mathrm{CO_2}$ を多く吐き出し}，分母の $P_{\\mathrm{CO_2}}$ を下げて，比 $[\\mathrm{HCO_3^-}]/P_{\\mathrm{CO_2}}$ の低下を小さくする．完全には戻らない（代償は部分的）．"
+   }
+  ],
+  "idea": {
+   "tex": "pH は HCO₃⁻（腎臓）と CO₂（肺）の比で決まる．片方の異常をもう片方で代償する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈7.40 (0.3%)\n(2) P_CO2 [mmHg]：26\n(3) ≈7.29 (0.3%)\n(4) 記述：換気を増やして CO₂ を吐き出し，P_CO2 を下げて HCO₃⁻/CO₂ の比の低下を小さくする"
+  },
+  "methods": [],
+  "tags": [
+   "酸塩基平衡",
+   "ヘンダーソン＝ハッセルバルヒの式",
+   "代償",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

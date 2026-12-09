@@ -1,0 +1,302 @@
+[
+ {
+  "id": "MB-06-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 0,
+  "minutes": 6,
+  "theme": "PCR の増幅",
+  "topic": "PCR の増幅",
+  "statement": {
+   "tex": "PCR では理想的には 1 サイクルごとに目的の DNA が 2 倍になる．\n\\begin{enumerate}\n\\item 1 分子から 30 サイクル後の分子数を $2^n$ の形で答えよ．\n\\item 100 分子から $10^{11}$ 分子以上にするには最低何サイクルか（$\\log_{10}2=0.301$）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2^{30}$ (2) $30$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{2^{30}}\\approx1.07\\times10^9$．(2) $2^n\\ge10^9$ より $n\\ge29.9$，$\\boldsymbol{30}$．後半は試薬が減って頭打ちになるので，定量には増え始めのサイクル数（Ct）を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "指数増幅では，サイクル数の差が量の比の対数になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 2^30\n(2) 30"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "PCR",
+   "指数関数",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-06-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 1,
+  "minutes": 10,
+  "theme": "リアルタイム PCR の ΔΔCt 法",
+  "topic": "リアルタイム PCR の ΔΔCt 法",
+  "statement": {
+   "tex": "増幅効率 100\\,\\% の定量 PCR で，処理群と対照群の mRNA を比べた．\n\\begin{tabular}{lcc}\n & 目的の遺伝子の Ct & 参照遺伝子の Ct \\\\\n処理群 & 24.0 & 18.0 \\\\\n対照群 & 26.0 & 18.5\n\\end{tabular}\n\\begin{enumerate}\n\\item $\\Delta\\Delta\\mathrm{Ct}$（処理 − 対照）を求めよ．\n\\item 発現の変化倍率を有効数字3桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-1.5$ (2) $2.83$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 処理 $6.0$，対照 $7.5$ で $\\boldsymbol{-1.5}$．(2) $2^{1.5}\\approx\\boldsymbol{2.83}$ 倍．参照遺伝子で割るのは RNA 量や逆転写効率の違いを打ち消すため．"
+   }
+  ],
+  "idea": {
+   "tex": "Ct は量の対数（底 2）．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -1.5\n(2) ≈2.83 (1%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "定量PCR",
+   "ΔΔCt",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-06-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 1,
+  "minutes": 8,
+  "theme": "ウェスタンブロットの手順",
+  "topic": "ウェスタンブロットの手順",
+  "statement": {
+   "tex": "細胞の中の特定のタンパク質の量を調べるウェスタンブロットの手順を，正しい順に並べよ．"
+  },
+  "answer": {
+   "tex": "細胞を溶かしてタンパク質を抽出 → SDS-PAGE で分子量ごとに分離 → 膜に転写 → ブロッキング → 一次抗体 → 標識二次抗体 → 検出"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "SDS はタンパク質をほどいて負電荷をそろえるので，泳動では\\textbf{分子量}で分かれる．膜に移した後，抗体が膜そのものに付かないよう\\textbf{ブロッキング}してから，目的のタンパク質に結合する\\textbf{一次抗体}，その抗体を認識する\\textbf{標識二次抗体}の順に反応させる．アクチンなど量の変わらないタンパク質を同じ膜で検出し，読み込み量の対照にする．"
+   }
+  ],
+  "idea": {
+   "tex": "分離 → 固定 → 特異的な検出．ブロッキングを抗体より前に置く理由を言えること．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 細胞を溶かしてタンパク質を抽出する | SDS-PAGE で分子量ごとに分ける | ゲルから膜に転写する | 膜をブロッキングする | 一次抗体と反応させる | 標識した二次抗体と反応させて検出する }"
+  },
+  "methods": [],
+  "tags": [
+   "ウェスタンブロット",
+   "SDS-PAGE",
+   "抗体",
+   "実験手法",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-06-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 2,
+  "minutes": 12,
+  "theme": "サンガー法の読み取り",
+  "topic": "サンガー法の読み取り",
+  "statement": {
+   "tex": "ジデオキシ法で，鋳型にプライマーを結合させて DNA を合成した．4 つの反応（ddA，ddC，ddG，ddT をそれぞれ少量含む）の産物を泳動すると，プライマーから数えた伸長の長さ（塩基数）は次のとおりだった．\nddA：3，7　ddC：1，5，8　ddG：2，6　ddT：4，9\n\\begin{enumerate}\n\\item 合成された鎖の配列を 5′→3′ に答えよ（プライマーの直後から）．\n\\item ジデオキシヌクレオチドで伸長が止まる理由を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) CGATCGACT (2) 3′-OH がないので次のヌクレオチドを結合できない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 短い順に並べると 1:C，2:G，3:A，4:T，5:C，6:G，7:A，8:C，9:T．\\textbf{CGATCGACT}．鋳型はこれと相補的で，逆向き（3′→5′ に GCTAGCTGA）である．\n\n(2) ddNTP は糖の \\textbf{3′ 位に OH がない}ので，次の dNTP とのリン酸ジエステル結合をつくれず，そこで合成が止まる．"
+   }
+  ],
+  "idea": {
+   "tex": "止まった長さ＝その位置の塩基．短い順に読むと 5′→3′ の配列になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 語句{ CGATCGACT / 5′-CGATCGACT-3′ }\n(2) 記述：ddNTP は 3′-OH をもたないので次のヌクレオチドと結合できない"
+  },
+  "methods": [],
+  "tags": [
+   "サンガー法",
+   "DNA配列決定",
+   "実験手法",
+   "一問一答",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-06-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 3,
+  "minutes": 12,
+  "theme": "制限酵素地図",
+  "topic": "制限酵素地図",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 6 塩基を認識する制限酵素の部位は，ランダムな配列で平均何 bp に1回現れるか．\n\\item $5.0\\,\\mathrm{kb}$ の環状プラスミドを EcoRI で切ると $5.0\\,\\mathrm{kb}$ が1本，BamHI でも $5.0\\,\\mathrm{kb}$ が1本，両方で切ると $3.2$ と $1.8\\,\\mathrm{kb}$ になった．2 つの部位の間の短い方の距離（kb）を求めよ．\n\\item さらに HindIII で切ると $5.0\\,\\mathrm{kb}$ が1本，EcoRI と HindIII では $4.5$ と $0.5\\,\\mathrm{kb}$，BamHI と HindIII では $2.3$ と $2.7\\,\\mathrm{kb}$ になった．HindIII の部位は EcoRI と BamHI の間の短い弧（$1.8\\,\\mathrm{kb}$）の内側か外側か．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4096$ (2) $1.8$ (3) 外側"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $4^6=\\boldsymbol{4096}$．(2) $\\boldsymbol{1.8\\,\\mathrm{kb}}$．\n\n(3) EcoRI を 0 とし，BamHI を 1.8 に置く．HindIII は EcoRI から 0.5 の位置（+0.5 か −0.5 = 4.5）．+0.5 なら BamHI まで 1.3（あるいは 3.7）で，実測 2.3/2.7 と合わない．−0.5（= 4.5）なら BamHI まで $1.8+0.5=2.3$（反対回りは 2.7）で合う．したがって HindIII は短い弧の\\textbf{外側}にある．"
+   }
+  ],
+  "idea": {
+   "tex": "環状地図は1点を原点に置き，各組合せの断片長と矛盾しない位置を探す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4096\n(2) 距離 [kb]：1.8\n(3) 選択{ 外側 | 内側 | どちらとも決まらない | 部位はない }"
+  },
+  "methods": [],
+  "tags": [
+   "制限酵素",
+   "制限酵素地図",
+   "選択",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-06-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 4,
+  "minutes": 20,
+  "theme": "RNA-seq の正規化（TPM）",
+  "topic": "RNA-seq の正規化（TPM）",
+  "statement": {
+   "tex": "ある試料の RNA-seq で，3 つの遺伝子だけが検出されたとする（簡単のため）．\n\\begin{tabular}{lcc}\n遺伝子 & 長さ（kb） & リード数 \\\\\nA & 1.0 & 100 \\\\\nB & 2.0 & 400 \\\\\nC & 4.0 & 400\n\\end{tabular}\nTPM は，各遺伝子のリード数を長さ（kb）で割った値（RPK）を求め，その合計が $10^6$ になるように比例配分した値である．\n\\begin{enumerate}\n\\item A の TPM を求めよ．\n\\item B の TPM を求めよ．\n\\item リード数は B と C で同じなのに，TPM が違うのはなぜか．\n\\item 試料間で遺伝子の発現を比べるとき，TPM がリード数そのものより適している理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $2.5\\times10^{5}$ (2) $5.0\\times10^{5}$ (3) 長い遺伝子ほど同じ分子数から多くのリードが出るため (4) 長さと総リード数の違いを補正しており，各試料の合計が同じになるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "RPK：A $100$，B $200$，C $100$，合計 $400$．\n\n(1) $100/400\\times10^6=\\boldsymbol{2.5\\times10^{5}}$．(2) $\\boldsymbol{5.0\\times10^{5}}$．C は $2.5\\times10^5$．\n\n(3) 断片化された RNA から読むので，\\textbf{長い転写産物ほど1分子あたり多くのリード}を生む．長さで割ると分子数に比例する量になる．\n\n(4) TPM は長さで補正したうえで，\\textbf{試料ごとの合計を同じ（$10^6$）にそろえる}ので，「全転写産物のうちの割合」として比べられる．ただし一部の遺伝子が大きく増えると他の遺伝子の TPM が見かけ上下がる（組成の効果）ので，発現差の検定ではそれを考慮した正規化を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "リード数は「分子数×長さ×読んだ総量」に比例する．何で割るかを意識する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 250000\n(2) 500000\n(3) 記述：長い転写産物ほど1分子から多くのリード（断片）が生じるから\n(4) 記述：長さと読んだ総量を補正し，試料ごとの合計が同じになるので割合として比べられる"
+  },
+  "methods": [],
+  "tags": [
+   "RNA-seq",
+   "TPM",
+   "正規化",
+   "バイオインフォマティクス",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]
