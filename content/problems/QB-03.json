@@ -1,0 +1,307 @@
+[
+ {
+  "id": "QB-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QB-03",
+  "level": 0,
+  "minutes": 6,
+  "theme": "基本再生産数",
+  "topic": "基本再生産数",
+  "statement": {
+   "tex": "SIR モデルで，感染者 1 人が 1 日に他の人に感染させる速さを $\\beta=0.50$（/日），回復の速さを $\\gamma=0.20$（/日）とする．\n\\begin{enumerate}\n\\item 感染している期間の平均（日）を求めよ．\n\\item 基本再生産数 $R_0=\\beta/\\gamma$ を求めよ．\n\\item $R_0$ が 1 より大きいとき，何が起こるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5$ (2) $2.5$ (3) 感染が広がる（流行が起こる）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1/\\gamma=\\boldsymbol{5}$ 日．(2) $0.50\\times5=\\boldsymbol{2.5}$．1 人がうつる期間に平均 2.5 人にうつす．\n\n(3) 1 人が 1 人より多くにうつすので\\textbf{広がる}．$R_0<1$ なら自然に消える．"
+   }
+  ],
+  "idea": {
+   "tex": "R₀ ＝ うつす速さ × うつせる期間．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 5\n(2) 2.5\n(3) 選択{ 感染が広がる（流行が起こる） | 自然に消える | 一定の人数で保たれる }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "基本再生産数",
+   "SIRモデル",
+   "疫学",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QB-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QB-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "流行の初期の増え方",
+  "topic": "流行の初期の増え方",
+  "statement": {
+   "tex": "SIR モデルで，流行の初期（ほぼ全員が感受性）には感染者数 $I$ が $\\dfrac{dI}{dt}=(\\beta-\\gamma)I$ で増える．$\\beta=0.50$，$\\gamma=0.20$（/日）とする．\n\\begin{enumerate}\n\\item 初期の増加率（/日）を求めよ．\n\\item 感染者数が 2 倍になる日数を有効数字3桁で求めよ．\n\\item 人の接触を半分に減らすと（$\\beta$ が半分），初期の感染者数はどう変わっていくか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.3$ (2) $2.31$ (3) ゆっくり増える（増加率 0.05）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $0.50-0.20=\\boldsymbol{0.3}$．(2) $\\ln2/0.3\\approx\\boldsymbol{2.31}$ 日．\n\n(3) $\\beta=0.25$ なら $\\beta-\\gamma=0.05>0$ なので，まだ\\textbf{ゆっくり増える}（倍加時間は約 14 日）．流行を縮小させるには $\\beta<\\gamma$，すなわち接触を 6 割より多く減らす必要がある．対策の効果は「増え方が遅くなる」ことと「減り始める」ことで大きく違う．"
+   }
+  ],
+  "idea": {
+   "tex": "初期の増加率は β−γ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.3\n(2) ≈2.31 (1%)\n(3) 選択{ ゆっくり増える | 減っていく | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "SIRモデル",
+   "指数増殖",
+   "倍加時間",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QB-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QB-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "流行の最終規模",
+  "topic": "流行の最終規模",
+  "statement": {
+   "tex": "SIR モデルで，流行が終わるまでに一度でも感染した人の割合 $z$ は，最終規模方程式 $z=1-e^{-R_0z}$ を満たす．\n\\begin{enumerate}\n\\item $R_0=2$ のとき，$z$ を数値的に求めよ（有効数字3桁）．\n\\item 流行が終わっても，感受性のある人が残るのはなぜか．\n\\item $R_0=2$ の感染症で集団免疫に必要な割合（$1-1/R_0$）と (1) を比べ，その違いの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.797$ (2) 感染者が減ると，残った人に出会ってうつす機会がなくなるから (3) 集団免疫のしきい値は 0.5 だが，実際の流行は勢いでそれを超えて約 0.8 まで感染する（行き過ぎ）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $z=0.5$ から $z\\leftarrow1-e^{-2z}$ を繰り返すと $z\\approx\\boldsymbol{0.797}$．\n\n(2) 感受性のある人が減ると 1 人がうつす人数が 1 を下回り，\\textbf{感染者が残った人に出会う前に回復}してしまうので，全員には広がらない．\n\n(3) 必要な免疫の割合は 0.5 だが，流行のピークの時点でまだ多くの感染者がいるので，その後も感染が続き，\\textbf{しきい値を大きく超えて}約 8 割まで感染する（行き過ぎ）．流行のピークを抑えると，最終的な感染者も減らせる．"
+   }
+  ],
+  "idea": {
+   "tex": "流行は集団免疫のしきい値で止まらず，行き過ぎる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) z：≈0.797 (1%)\n(2) 記述：感受性者が減ると 1 人がうつす人数が 1 を下回り，感染者が残った人に出会う前に回復してしまうから\n(3) 記述：しきい値は 0.5 だが，ピーク後も残った感染者が感染を広げ，しきい値を超えて約 8 割まで感染する（行き過ぎ）"
+  },
+  "methods": [],
+  "tags": [
+   "SIRモデル",
+   "最終規模方程式",
+   "集団免疫",
+   "数値解法",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QB-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QB-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "流行のピークの位置",
+  "topic": "流行のピークの位置",
+  "statement": {
+   "tex": "SIR モデルで，感受性者の割合を $s$ とすると，感染者数の変化は $\\dfrac{dI}{dt}=(\\beta s-\\gamma)I$ である．$R_0=\\beta/\\gamma=2.5$ とする．\n\\begin{enumerate}\n\\item 感染者数が最大になる（ピーク）ときの $s$ を求めよ．\n\\item ワクチンで最初から 20\\,\\% の人が免疫をもっていると，実効的な再生産数はいくらか．\n\\item 接触を減らす対策で，流行のピークの高さと時期はそれぞれどうなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.4$ (2) $2$ (3) ピークは低くなり，遅くなる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\beta s=\\gamma$ より $s=1/R_0=\\boldsymbol{0.4}$．感受性者が 4 割まで減った時点がピーク．\n\n(2) $2.5\\times0.8=\\boldsymbol{2}$．\n\n(3) $\\beta$ が下がるとピークは\\textbf{低く}なり，時期は\\textbf{遅く}なる（「カーブを平らにする」）．医療の能力を超えないようにする目的がある．"
+   }
+  ],
+  "idea": {
+   "tex": "ピーク ＝ 感受性者が 1/R₀ まで減ったとき．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.4\n(2) 2\n(3) ピークの高さ：選択{ 低くなる | 高くなる | 変わらない } ; 時期：選択{ 遅くなる | 早くなる | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "SIRモデル",
+   "流行のピーク",
+   "公衆衛生",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QB-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QB-03",
+  "level": 3,
+  "minutes": 18,
+  "theme": "増加率から再生産数を推定する",
+  "topic": "増加率から再生産数を推定する",
+  "statement": {
+   "tex": "流行の初期に，感染者数が 1 日あたり $r=0.10$ の割合で指数的に増えていた．感染してから回復するまでの時間が平均 $1/\\gamma$ の指数分布に従うとき，再生産数は $R=1+r/\\gamma$ と推定できる．\n\\begin{enumerate}\n\\item $1/\\gamma=5$ 日のとき $R$ を求めよ．\n\\item $1/\\gamma=10$ 日なら $R$ はいくらか．\n\\item 同じ増加率でも，感染期間（世代時間）が長いと $R$ が大きく推定される理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.5$ (2) $2$ (3) 同じ速さで増えるには，世代の間隔が長いほど 1 世代あたりに多くの人にうつす必要があるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $1+0.10\\times5=\\boldsymbol{1.5}$．(2) $1+0.10\\times10=\\boldsymbol{2}$．\n\n(3) 増加率 $r$ は「1 日あたり」，$R$ は「1 世代あたり」の増え方．\\textbf{世代の間隔が長いと，同じ 1 日あたりの増え方を実現するには 1 世代で多くの人にうつす必要がある}．したがって，$R$ の推定には世代時間の分布の知識が欠かせない．"
+   }
+  ],
+  "idea": {
+   "tex": "時間あたりの増加率と世代あたりの増え方を，世代時間でつなぐ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1.5\n(2) 2\n(3) 記述：同じ 1 日あたりの増え方を実現するには，世代の間隔が長いほど 1 世代あたりに多くの人にうつす必要があるから"
+  },
+  "methods": [],
+  "tags": [
+   "再生産数",
+   "増加率",
+   "世代時間",
+   "疫学",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "QB-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "QB-03",
+  "level": 4,
+  "minutes": 25,
+  "theme": "SIR モデルの保存量",
+  "topic": "SIR モデルの保存量",
+  "statement": {
+   "tex": "SIR モデル $\\dfrac{dS}{dt}=-\\beta SI$，$\\dfrac{dI}{dt}=\\beta SI-\\gamma I$（$S,I$ は人口に対する割合）を考える．\n\\begin{enumerate}\n\\item $\\dfrac{dI}{dS}$ を $S$ だけの式で表せ（$R_0=\\beta/\\gamma$ を使う）．\n\\item それを積分して，$I+S-\\dfrac{1}{R_0}\\ln S$ が時間によらず一定であることを示せ（保存量を答えよ）．\n\\item 最初 $S\\approx1$，$I\\approx0$ で，$R_0=2.5$ のとき，ピークの感染者の割合 $I_{\\max}$ を有効数字3桁で求めよ（ピークでは $S=1/R_0$）．\n\\item (3) の結果を最終規模（$R_0=2.5$ で約 0.89）と比べ，「同時に感染している人」と「累計の感染者」の違いの意味を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $-1+\\dfrac{1}{R_0S}$ (2) $I+S-\\dfrac{1}{R_0}\\ln S$ (3) $0.233$ (4) 同時に感染しているのは約 2 割でも，累計では約 9 割が感染する"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\dfrac{dI}{dS}=\\dfrac{\\beta SI-\\gamma I}{-\\beta SI}=\\boldsymbol{-1+\\dfrac{1}{R_0S}}$．\n\n(2) 積分すると $I=-S+\\dfrac{1}{R_0}\\ln S+\\text{一定}$．よって $\\boldsymbol{I+S-\\dfrac{1}{R_0}\\ln S}$ が保存される．\n\n(3) 最初の値は $0+1-0=1$．ピークで $S=0.4$：$I_{\\max}=1-0.4+\\dfrac{1}{2.5}\\ln0.4=0.6-0.367\\approx\\boldsymbol{0.233}$．\n\n(4) ピークで同時に感染しているのは約 23\\,\\% だが，流行の全体では約 89\\,\\% が感染する．医療の負担は前者，集団の免疫は後者で決まる．"
+   }
+  ],
+  "idea": {
+   "tex": "相平面で保存量を見つけると，時間を解かずにピークや最終規模がわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) -1+1/(R_0 S)\n(2) 記述：I+S−(1/R₀)ln S（dI/dS を S で積分して得られる）\n(3) I_max：≈0.233 (1%)\n(4) 記述：ピークで同時に感染しているのは約 2 割だが，累計では約 9 割が感染する（医療の負担と集団の免疫は別の量）"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "SIRモデル",
+   "保存量",
+   "相平面",
+   "微分方程式",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

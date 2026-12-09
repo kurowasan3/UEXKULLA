@@ -1,0 +1,306 @@
+[
+ {
+  "id": "EC-01-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 0,
+  "minutes": 6,
+  "theme": "指数増殖と倍加時間",
+  "topic": "指数増殖と倍加時間",
+  "statement": {
+   "tex": "ある個体群は $N=N_0e^{rt}$ で増える．内的自然増加率を $r=0.10$（/年）とする．\n\\begin{enumerate}\n\\item 個体数が 2 倍になるのにかかる年数を有効数字3桁で求めよ．\n\\item $r=0.20$ なら何年か（有効数字3桁）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6.93$ (2) $3.47$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $e^{rt}=2$ より $t=\\ln2/r\\approx\\boldsymbol{6.93}$ 年．(2) $\\boldsymbol{3.47}$ 年．倍加時間は $r$ に反比例する（「70 の法則」：年率 $x$\\,\\% なら約 $70/x$ 年）．"
+   }
+  ],
+  "idea": {
+   "tex": "倍加時間＝ln 2 ÷ 増加率．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈6.93 (1%)\n(2) ≈3.47 (1%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "指数増殖",
+   "倍加時間",
+   "個体群",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "ロジスティック増殖と最大持続収量",
+  "topic": "ロジスティック増殖と最大持続収量",
+  "statement": {
+   "tex": "ある魚の個体群はロジスティック式 $\\dfrac{dN}{dt}=rN\\left(1-\\dfrac NK\\right)$ に従い，$r=0.50$（/年），環境収容力 $K=1000$ である．\n\\begin{enumerate}\n\\item 個体群の増え方 $dN/dt$ が最大になる $N$ を求めよ．\n\\item そのときの $dN/dt$ を求めよ．\n\\item 毎年 (2) の量だけ漁獲し続けると，個体群はどうなると考えられるか．このやり方の危うさを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $500$ (2) $125$ (3) N=500 で保たれるが，少しでも減ると回復できずに崩壊しうる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $N(1-N/K)$ は $N=K/2=\\boldsymbol{500}$ で最大．\n\n(2) $rK/4=\\boldsymbol{125}$（最大持続収量）．\n\n(3) 理屈の上では $N=500$ で保たれるが，この平衡は\\textbf{不安定}で，推定の誤りや不漁の年などで $N$ が少しでも減ると増え方が漁獲を下回り，\\textbf{崩壊へ向かう}．実際の漁業では，安全のため漁獲を少なめにする．"
+   }
+  ],
+  "idea": {
+   "tex": "増え方が最大になるのは，満杯の半分のとき．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 500\n(2) 125\n(3) 記述：N=500 で保たれるが平衡は不安定で，少しでも減ると漁獲が増加を上回り崩壊しうる"
+  },
+  "methods": [],
+  "tags": [
+   "ロジスティック方程式",
+   "最大持続収量",
+   "資源管理",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 1,
+  "minutes": 8,
+  "theme": "生存曲線の型",
+  "topic": "生存曲線の型",
+  "statement": {
+   "tex": "次の生物の生存曲線（年齢と生存個体数の対数の関係）として最も近い型を選べ．\n\\begin{enumerate}\n\\item ヒトやゾウ：若いうちはほとんど死なず，老齢で急に死ぬ．\n\\item 多くの魚や樹木：大量の卵や種子のほとんどが幼いうちに死ぬ．\n\\item 一部の鳥：どの年齢でもほぼ一定の割合で死ぬ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) I 型 (2) III 型 (3) II 型"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{I 型}（晩死型）．少数の子を手厚く育てる．(2) \\textbf{III 型}（早死型）．多数の子を産んで世話をしない．(3) \\textbf{II 型}．死亡率が年齢によらず一定なので，対数目盛で直線になる．"
+   }
+  ],
+  "idea": {
+   "tex": "子の数と世話のかけ方が，生存曲線の形に表れる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ I 型 | II 型 | III 型 }\n(2) 選択{ III 型 | I 型 | II 型 }\n(3) 選択{ II 型 | I 型 | III 型 }"
+  },
+  "methods": [],
+  "tags": [
+   "生存曲線",
+   "生活史戦略",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 2,
+  "minutes": 12,
+  "theme": "標識再捕法",
+  "topic": "標識再捕法",
+  "statement": {
+   "tex": "池の魚を 100 匹捕まえて標識を付けて放し，数日後に 80 匹を捕まえたところ，16 匹に標識があった．\n\\begin{enumerate}\n\\item 池の魚の総数を推定せよ．\n\\item この推定が正しいために必要な仮定をすべて選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $500$ (2) 1，2，4"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2 回目の標識の割合（16/80）が池全体での割合（100/N）に等しいとして $N=100\\times80/16=\\boldsymbol{500}$．\n\n(2) 1：標識が取れたり，標識で死にやすくなったりしない．2：標識した魚が池全体によく混ざる．4：調査の間に出生・死亡・移入・移出がない（閉じた個体群）．\n3 は誤り．標識した魚が捕まりやすく（あるいは捕まりにくく）なると推定は偏る．捕まりやすさは同じである必要がある．"
+   }
+  ],
+  "idea": {
+   "tex": "「標本の中の割合＝全体の中の割合」と置く．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 500\n(2) 複数選択{ 標識が取れたり，標識で死亡率が変わったりしない | 標識した個体が全体によく混ざる | 標識した個体の方が捕まりやすい | 調査の間に出生・死亡・移出入がない }=1,2,4"
+  },
+  "methods": [],
+  "tags": [
+   "標識再捕法",
+   "個体数推定",
+   "実験計画",
+   "選択",
+   "計算",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 3,
+  "minutes": 20,
+  "theme": "齢構成のある個体群（レスリー行列）",
+  "topic": "齢構成のある個体群（レスリー行列）",
+  "statement": {
+   "tex": "2 つの齢級（幼体と成体）からなる個体群を考える．幼体は繁殖せず，生存率 $s_1=0.50$ で次の年に成体になる．成体は毎年 $f_2=4$ 匹の子（次の年の幼体）を産み，その年に死ぬ．個体数のベクトルは $\\boldsymbol n_{t+1}=L\\boldsymbol n_t$，$L=\\begin{pmatrix}0&f_2\\\\ s_1&0\\end{pmatrix}$ に従う．\n\\begin{enumerate}\n\\item $L$ の正の固有値 $\\lambda$（1 年あたりの増加率）を求めよ（厳密な値と有効数字3桁）．\n\\item 安定齢分布での 幼体／成体 の比 $\\lambda/s_1$ を有効数字3桁で求めよ．\n\\item 個体群が増えも減りもしない（$\\lambda=1$）ための $s_1f_2$ の値を答えよ．\n\\item 幼体の生存率と成体の産子数のどちらを改善しても $\\lambda$ への効果が同じになるのはなぜか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\sqrt2\\approx1.41$ (2) $2.83$ (3) $1$ (4) λ は積 s1 f2 だけで決まるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 固有方程式 $\\lambda^2=s_1f_2=2$ より $\\lambda=\\boldsymbol{\\sqrt2}\\approx\\boldsymbol{1.41}$．\n\n(2) 固有ベクトルは $n_1=f_2n_2/\\lambda$，$n_1/n_2=f_2/\\lambda=\\lambda/s_1\\approx\\boldsymbol{2.83}$．\n\n(3) $\\boldsymbol{1}$（1 匹の成体が生涯に残す成体の数がちょうど 1）．\n\n(4) $\\lambda=\\sqrt{s_1f_2}$ は\\textbf{積 $s_1f_2$ だけ}で決まるので，どちらを何倍にしても効果は同じ．一般には，どの段階の生存率を改善すると λ が最も増えるか（感度）は行列から計算でき，保全の優先順位を決めるのに使う．"
+   }
+  ],
+  "idea": {
+   "tex": "齢構成のある個体群の増加率は，行列の最大の固有値．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) λ：sqrt(2)\n(2) ≈2.83 (1%)\n(3) 1\n(4) 記述：λ = √(s₁f₂) は積 s₁f₂ だけで決まるから"
+  },
+  "methods": [],
+  "tags": [
+   "レスリー行列",
+   "固有値",
+   "個体群動態",
+   "保全",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "EC-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 4,
+  "minutes": 25,
+  "theme": "離散時間のロジスティックと振動",
+  "topic": "離散時間のロジスティックと振動",
+  "statement": {
+   "tex": "世代が重ならない個体群が $N_{t+1}=N_t+rN_t\\left(1-\\dfrac{N_t}{K}\\right)$ に従うとする．\n\\begin{enumerate}\n\\item 平衡点 $N^*=K$ の近くで $N_t=K+x_t$ とおくと，$x_{t+1}\\approx(1-r)x_t$ となる．平衡が安定（ずれが小さくなる）である $r$ の範囲を答えよ．\n\\item $1<r<2$ のとき，平衡への近づき方はどうなるか．\n\\item $r$ がさらに大きくなると，個体数はどのようにふるまうか．\n\\item 連続時間のロジスティック方程式では (3) のようなふるまいは起こらない．その違いの原因を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0<r<2$ (2) 平衡の上下を行き来しながら（振動しながら）近づく (3) 2 周期・4 周期の振動を経て，カオスになる (4) 1 世代の時間遅れで行き過ぎが起こるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $|1-r|<1$ より $\\boldsymbol{0<r<2}$．\n\n(2) $1-r$ が負なので，ずれの符号が毎世代入れ替わり，\\textbf{平衡の上下を行き来しながら}近づく．\n\n(3) $r>2$ で平衡は不安定になり，\\textbf{2 周期の振動}，さらに 4，8 周期と周期倍分岐を重ね，やがて\\textbf{カオス}（予測できない変動）になる（メイ，1976）．\n\n(4) 離散時間では今の個体数で次の世代がまとめて決まるので，\\textbf{1 世代の時間遅れ}があり，増え過ぎ・減り過ぎ（行き過ぎ）が起こる．連続時間では変化が滑らかなので行き過ぎない．単純な決定論的な規則から複雑な変動が生まれる例である．"
+   }
+  ],
+  "idea": {
+   "tex": "時間遅れのある密度依存性は，振動やカオスを生む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 0<r<2 | 0<r<1 | r>2 | すべての r>0 }\n(2) 選択{ 平衡の上下を行き来しながら近づく | 片側から単調に近づく | 平衡から離れていく | 近づかずに一定の振幅で振動する }\n(3) 記述：2 周期・4 周期…と周期倍分岐を重ねて振動し，やがてカオスになる\n(4) 記述：離散時間では 1 世代の時間遅れがあり，増え過ぎ・減り過ぎの行き過ぎが起こるから"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "離散ロジスティック写像",
+   "カオス",
+   "安定性",
+   "非線形ダイナミクス",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

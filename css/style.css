@@ -513,7 +513,7 @@ body[data-tab="graph"] #bird:not(.talk) { opacity: .0; }
 .radar .rl { font-size: 12px; font-weight: 700; fill: var(--ink); }
 .radar .rl.none { fill: var(--ink-3); font-weight: 500; }
 .radar .rs { font-size: 11px; font-weight: 500; fill: var(--ink-3); }
-.radar .rt { font-size: 9px; fill: var(--ink-3); paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.radar .rt { font-size: 9px; fill: var(--ink-2); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
 .sw-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
 .sw-cols > div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .sw-cols em { font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; }

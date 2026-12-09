@@ -1,0 +1,307 @@
+[
+ {
+  "id": "IM-02-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 0,
+  "minutes": 6,
+  "theme": "抗体の構造",
+  "topic": "抗体の構造",
+  "statement": {
+   "tex": "IgG 抗体について答えよ．\n\\begin{enumerate}\n\\item IgG は何本のポリペプチド鎖からなるか．\n\\item 抗原と結合する部位はいくつあるか．\n\\item 抗原と結合する部分は，H 鎖と L 鎖のどの領域にあるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $4$ (2) $2$ (3) 可変部"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) H 鎖 2 本と L 鎖 2 本の $\\boldsymbol{4}$ 本がジスルフィド結合でつながった Y 字形．(2) Y の2本の腕の先に $\\boldsymbol{2}$ つ．\n\n(3) 抗体ごとに配列が違う\\textbf{可変部}．定常部（とくに Fc 部分）は，食細胞の受容体や補体との結合など「抗体が結合した後に何をするか」を決める．IgM は5量体で結合部位が 10 個ある．"
+   }
+  ],
+  "idea": {
+   "tex": "「何に結合するか」は可変部，「結合した後どうするか」は定常部．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 4\n(2) 2\n(3) 選択{ 可変部 | 定常部 | Fc 部分 | ヒンジ部 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "抗体",
+   "免疫グロブリン",
+   "IgG",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-02-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 1,
+  "minutes": 10,
+  "theme": "V(D)J 組換えの組合せの数",
+  "topic": "V(D)J 組換えの組合せの数",
+  "statement": {
+   "tex": "ある生物の抗体の H 鎖の遺伝子領域に V 断片が 40，D 断片が 25，J 断片が 6 種類あり，各 B 細胞はそれぞれ 1 つずつを選んでつなぐ．L 鎖は κ 鎖（V 40，J 5）か λ 鎖（V 30，J 4）のどちらかで，V と J を 1 つずつ選ぶ．\n\\begin{enumerate}\n\\item H 鎖の組合せの数を求めよ．\n\\item L 鎖の組合せの数を求めよ．\n\\item H 鎖と L 鎖の組合せで，抗体は何通りできるか．\n\\item 実際の多様性は (3) よりはるかに大きい．断片をつなぐ過程で多様性を増やす仕組みを1つ挙げよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $6000$ (2) $320$ (3) $1.92\\times10^{6}$ (4) 結合部の塩基の付加・削除（結合部の多様性）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $40\\times25\\times6=\\boldsymbol{6000}$．(2) $40\\times5+30\\times4=\\boldsymbol{320}$．(3) $6000\\times320=\\boldsymbol{1.92\\times10^{6}}$．\n\n(4) 断片をつなぐときに塩基がランダムに付け加えられたり削られたりする\\textbf{結合部の多様性}（TdT による N 塩基の付加など）で，組合せの数を何桁も超える多様性が生まれる．抗原に出会った後は体細胞超変異でさらに変わる．"
+   }
+  ],
+  "idea": {
+   "tex": "限られた遺伝子から，組合せとつなぎ目のゆらぎで膨大な種類をつくる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 6000\n(2) 320\n(3) 1920000\n(4) 記述：断片をつなぐときの塩基の付加・削除（結合部の多様性，TdT による N 塩基の付加）"
+  },
+  "methods": [],
+  "tags": [
+   "V(D)J組換え",
+   "抗体の多様性",
+   "組合せ",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-02-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 2,
+  "minutes": 12,
+  "theme": "一次応答と二次応答",
+  "topic": "一次応答と二次応答",
+  "statement": {
+   "tex": "同じ抗原を2回注射したとき，2回目（二次応答）は1回目（一次応答）と比べてどう変わるか．\n\\begin{enumerate}\n\\item 抗体が増え始めるまでの時間\n\\item 抗体の量の最大値\n\\item 抗体の中の IgG の割合\n\\item 抗体の抗原への平均的な親和性\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 減る (2) 増える (3) 増える (4) 増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "二次応答では，一次応答でできた\\textbf{記憶 B 細胞}がすぐに働くので，立ち上がりが\\textbf{速く}，量が\\textbf{多く}なる．記憶 B 細胞の多くはすでに\\textbf{クラススイッチ}して IgG をつくり，胚中心での\\textbf{親和性成熟}を経ているので親和性も\\textbf{高い}．ワクチンの追加接種の効果はこれによる．"
+   }
+  ],
+  "idea": {
+   "tex": "記憶細胞は「速く・多く・強く」応答する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 減る | 増える | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 増える | 減る | 変わらない }\n(4) 選択{ 増える | 減る | 変わらない }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "免疫記憶",
+   "クラススイッチ",
+   "親和性成熟",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-02-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 2,
+  "minutes": 10,
+  "theme": "胚中心での B 細胞の成熟",
+  "topic": "胚中心での B 細胞の成熟",
+  "statement": {
+   "tex": "抗原に出会った B 細胞が，親和性の高い抗体をつくる形質細胞や記憶 B 細胞になるまでの過程を順に並べよ．"
+  },
+  "answer": {
+   "tex": "B 細胞受容体が抗原に結合 → ヘルパー T 細胞の助けを受ける → 胚中心で増殖し体細胞超変異 → 親和性の高い細胞が選択される → 形質細胞・記憶 B 細胞に分化"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "\\textbf{抗原の結合}で活性化された B 細胞は，同じ抗原を認識する\\textbf{ヘルパー T 細胞の助け}（CD40L とサイトカイン）を受け，リンパ節の胚中心に入る．\\textbf{体細胞超変異}で可変部に変異を入れながら増え，抗原により強く結合できる細胞だけが生き残る（\\textbf{選択}）．最後に\\textbf{形質細胞}（抗体をつくる）や\\textbf{記憶 B 細胞}になる．ダーウィン的な変異と選択が体の中の数週間で起こる．"
+   }
+  ],
+  "idea": {
+   "tex": "変異と選択の進化が，リンパ節の中で数週間のうちに起こる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ B 細胞受容体が抗原に結合する | ヘルパー T 細胞の助けを受ける | 胚中心で増殖しながら体細胞超変異を起こす | 抗原に強く結合する細胞が選択される | 形質細胞や記憶 B 細胞に分化する }"
+  },
+  "methods": [],
+  "tags": [
+   "胚中心",
+   "体細胞超変異",
+   "親和性成熟",
+   "B細胞",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-02-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 3,
+  "minutes": 18,
+  "theme": "抗体の結合の平衡と結合力",
+  "topic": "抗体の結合の平衡と結合力",
+  "statement": {
+   "tex": "ある抗体の結合部位 1 つと抗原の解離定数は $K_d=1.0\\times10^{-8}\\,\\mathrm{M}$ である．\n\\begin{enumerate}\n\\item 抗原の濃度が $1.0\\times10^{-8}\\,\\mathrm{M}$（抗体よりずっと多い）のとき，結合部位のうち抗原が結合しているものの割合を求めよ．\n\\item 抗原の濃度が $1.0\\times10^{-7}\\,\\mathrm{M}$ のときはどうか（分数）．\n\\item IgM は結合部位 1 つの親和性が IgG より低いことが多いのに，細菌の表面のように同じ抗原が多数並ぶ相手には強く結合する．その理由を説明せよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac12$ (2) $\\dfrac{10}{11}$ (3) 多数の結合部位で同時に結合し，すべてが同時に外れにくい（結合力が大きい）から"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "占有率は $\\dfrac{[\\mathrm{Ag}]}{K_d+[\\mathrm{Ag}]}$．\n\n(1) $\\boldsymbol{1/2}$．(2) $\\dfrac{10^{-7}}{1.1\\times10^{-7}}=\\boldsymbol{10/11}$．\n\n(3) IgM は結合部位を 10 個もつ．1 つが外れても他がつながっているのですぐ結合し直せ，\\textbf{全部が同時に外れる確率は非常に小さい}．このような多価の結合の強さを\\textbf{結合力（アビディティ）}といい，1 か所の親和性の積に近い効果をもつ．一次応答の初期に IgM が役立つ理由である．"
+   }
+  ],
+  "idea": {
+   "tex": "1か所の強さ（親和性）と，多数か所の合計の強さ（結合力）を区別する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/2\n(2) 10/11\n(3) 記述：多数の結合部位で同時に結合するので，すべてが同時に外れにくい（結合力・アビディティが大きい）から"
+  },
+  "methods": [],
+  "tags": [
+   "抗体",
+   "解離定数",
+   "親和性",
+   "アビディティ",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 4,
+  "minutes": 25,
+  "theme": "体細胞超変異の速さ",
+  "topic": "体細胞超変異の速さ",
+  "statement": {
+   "tex": "胚中心の B 細胞では，抗体の可変部（約 350 塩基対）に，1 回の分裂あたり 1 塩基対につき $1.0\\times10^{-3}$ の確率で変異が入る．\n\\begin{enumerate}\n\\item 1 回の分裂で可変部に入る変異の数の期待値を求めよ．\n\\item 1 回の分裂で可変部に変異が 1 つも入らない確率を，ポアソン分布で有効数字3桁で求めよ．\n\\item 10 回の分裂の後，1 つの系譜に蓄積する変異の数の期待値を求めよ．\n\\item 体細胞超変異の率がゲノムの他の部分の約 $10^{6}$ 倍も高いのに，がん化の原因になりにくいのはなぜか．考えられる理由を1つ述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.35$ (2) $0.705$ (3) $3.5$ (4) 変異が抗体遺伝子の可変部の近くに限られるように制御されているから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $350\\times10^{-3}=\\boldsymbol{0.35}$．(2) $e^{-0.35}\\approx\\boldsymbol{0.705}$．(3) $\\boldsymbol{3.5}$ 個．数回の分裂ごとに選択を受けながら親和性が上がる．\n\n(4) 変異を起こす酵素 AID の働きが，転写されている\\textbf{抗体遺伝子の可変部付近に限られるように制御}されている．それでも一部のリンパ腫では，抗体遺伝子以外への誤った変異や転座が見られ，この制御が破れることががん化につながる．"
+   }
+  ],
+  "idea": {
+   "tex": "高い変異率は「場所を限る」ことで安全に使われている．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 0.35\n(2) ≈0.705 (1%)\n(3) 3.5\n(4) 記述：変異を起こす酵素 AID の働きが，抗体遺伝子の可変部付近に限られるよう制御されているから"
+  },
+  "methods": [],
+  "tags": [
+   "体細胞超変異",
+   "AID",
+   "ポアソン分布",
+   "親和性成熟",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

@@ -1,0 +1,309 @@
+[
+ {
+  "id": "IM-04-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-04",
+  "level": 0,
+  "minutes": 6,
+  "theme": "免疫の病気の分類",
+  "topic": "免疫の病気の分類",
+  "statement": {
+   "tex": "次の病気・状態に最もよく当てはまるものを選べ．\n\\begin{enumerate}\n\\item 花粉症（スギ花粉に対する反応）\n\\item 1 型糖尿病（すい臓の B 細胞が破壊される）\n\\item 移植された臓器が攻撃される\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) アレルギー (2) 自己免疫疾患 (3) 拒絶反応"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 無害な外来物質への過剰な反応で\\textbf{アレルギー}（IgE が関わる I 型）．(2) 自分の組織を攻撃する\\textbf{自己免疫疾患}．(3) 他人の MHC を異物と認識する\\textbf{拒絶反応}．"
+   }
+  ],
+  "idea": {
+   "tex": "攻撃の相手が「無害な外来物」「自分」「他人の組織」のどれか．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ アレルギー | 自己免疫疾患 | 免疫不全 | 拒絶反応 }\n(2) 選択{ 自己免疫疾患 | アレルギー | 免疫不全 | 拒絶反応 }\n(3) 選択{ 拒絶反応 | アレルギー | 自己免疫疾患 | 免疫不全 }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "アレルギー",
+   "自己免疫疾患",
+   "拒絶反応",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-04-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-04",
+  "level": 1,
+  "minutes": 8,
+  "theme": "即時型アレルギーの過程",
+  "topic": "即時型アレルギーの過程",
+  "statement": {
+   "tex": "花粉に対する即時型（I 型）アレルギーが起こるまでを，順に並べよ．"
+  },
+  "answer": {
+   "tex": "初めての接触で IgE がつくられる → IgE がマスト細胞の受容体に結合 → 再び花粉が入る → 花粉が IgE を架橋 → マスト細胞からヒスタミンが放出"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "最初の接触では症状は出ず，\\textbf{IgE がつくられ}，マスト細胞の表面の受容体に\\textbf{結合}して待機する（感作）．\\textbf{再び抗原が入る}と，隣り合う IgE が抗原で\\textbf{架橋}され，マスト細胞が\\textbf{ヒスタミン}などを一気に放出して，くしゃみ・鼻水・かゆみが数分で起こる．抗ヒスタミン薬は最後の段階を抑える．"
+   }
+  ],
+  "idea": {
+   "tex": "感作（1回目）と発症（2回目以降）を分けて考える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ 初めての接触で IgE がつくられる | IgE がマスト細胞の受容体に結合する | 再び花粉が体内に入る | 花粉が IgE を架橋する | マスト細胞がヒスタミンを放出する }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "アレルギー",
+   "IgE",
+   "マスト細胞",
+   "ヒスタミン",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-04-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "制御性 T 細胞",
+  "topic": "制御性 T 細胞",
+  "statement": {
+   "tex": "転写因子 Foxp3 は制御性 T 細胞（Treg）の分化に必要である．Foxp3 の機能を失った変異をもつ雄マウス（ヒトでは IPEX 症候群）について，次の量はどう変わるか（野生型と比べる）．\n\\begin{enumerate}\n\\item 制御性 T 細胞の数\n\\item 自己の組織に対する T 細胞の反応\n\\item 多くの臓器での炎症\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 減る (2) 増える (3) 増える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "Treg が\\textbf{ほとんどできず}，胸腺の選択をすり抜けた自己反応性 T 細胞を抑えられないので，自己への反応と多臓器の炎症が\\textbf{増える}．\n自己寛容は胸腺での除去（中枢性寛容）だけでは不完全で，Treg による抑制（末梢性寛容）が欠かせない（2025 年ノーベル賞）．"
+   }
+  ],
+  "idea": {
+   "tex": "寛容は「除く」と「抑える」の二重の仕組み．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 減る | 増える | 変わらない }\n(2) 選択{ 増える | 減る | 変わらない }\n(3) 選択{ 増える | 減る | 変わらない }"
+  },
+  "methods": [],
+  "tags": [
+   "制御性T細胞",
+   "Foxp3",
+   "末梢性寛容",
+   "因果",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-04-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-04",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ABO 式血液型と輸血",
+  "topic": "ABO 式血液型と輸血",
+  "statement": {
+   "tex": "A 型の人の血漿には抗 B 抗体が，B 型には抗 A 抗体が，O 型には両方が含まれ，AB 型にはどちらも含まれない．赤血球の輸血（血漿は少ないとして，受ける人の抗体と輸血する赤血球の抗原だけを考える）について答えよ．\n\\begin{enumerate}\n\\item A 型の人が安全に受けられる赤血球の型をすべて選べ．\n\\item どの型の人にも原則として赤血球を与えられる型を答えよ．\n\\item O 型の人がこれらの抗体を，その抗原に出会ったことがなくても持っている理由として考えられることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) A，O (2) O (3) 腸内細菌などがもつ似た糖鎖に対して抗体がつくられるから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) A 型の人の抗 B 抗体と反応しない \\textbf{A 型と O 型}．\n\n(2) \\textbf{O 型}の赤血球は A 抗原も B 抗原ももたない．\n\n(3) A・B 抗原は糖鎖で，\\textbf{腸内細菌など身のまわりの微生物にも似た糖鎖がある}．自分がもたない方の糖鎖に対して自然に抗体ができると考えられている．自分がもつ方には寛容になっている．"
+   }
+  ],
+  "idea": {
+   "tex": "受ける人の抗体と，入ってくる赤血球の抗原の組合せで考える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 複数選択{ A | B | AB | O }=1,4\n(2) 語句{ O / O型 }\n(3) 記述：腸内細菌など身のまわりの微生物がもつ似た糖鎖に対して抗体がつくられるから（自分がもつ糖鎖には寛容）"
+  },
+  "methods": [],
+  "tags": [
+   "ABO式血液型",
+   "輸血",
+   "抗体",
+   "一問一答",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-04-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-04",
+  "level": 3,
+  "minutes": 18,
+  "theme": "Rh 式血液型不適合の予防",
+  "topic": "Rh 式血液型不適合の予防",
+  "statement": {
+   "tex": "Rh 陰性（RhD 抗原をもたない）の母親が Rh 陽性の子を妊娠した．\n\\begin{enumerate}\n\\item 1 人目の出産の際に胎児の赤血球が母体に入ると，母親の体で何が起こるか．\n\\item 2 人目も Rh 陽性のとき，胎児に問題が起こりうる．その理由を，抗体のクラスを使って説明せよ．\n\\item 1 人目の出産直後に抗 D 抗体を母親に注射すると，2 人目の問題を防げる．その仕組みとして考えられることを述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) RhD に対する抗体がつくられ，記憶が残る (2) 二次応答の IgG が胎盤を通って胎児の赤血球を壊すから (3) 母体に入った胎児の赤血球を，母親が自分で応答を始める前に取り除くから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) RhD に対する\\textbf{抗体がつくられ，記憶 B 細胞が残る}（感作）．1 人目は通常問題がない．\n\n(2) 2 人目では記憶による二次応答で \\textbf{IgG} が多くつくられ，IgG は\\textbf{胎盤を通る}ので胎児の赤血球を壊す（新生児溶血性疾患）．IgM は胎盤を通らない．\n\n(3) 注射した抗体が胎児の赤血球に結合して\\textbf{母親の免疫が応答を始める前に除去}させる（抗原を隠す・抑制する）ので，母親自身の抗体と記憶ができにくい．"
+   }
+  ],
+  "idea": {
+   "tex": "どの抗体のクラスが胎盤を通るかが，2人目に問題が出る理由．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：RhD に対する抗体がつくられ，記憶 B 細胞が残る（感作）\n(2) 記述：二次応答で多量につくられる IgG が胎盤を通り，胎児の赤血球を壊すから\n(3) 記述：母体に入った胎児の赤血球を，母親自身が応答を始める前に除去させ，抗体と記憶ができるのを防ぐ"
+  },
+  "methods": [],
+  "tags": [
+   "Rh式血液型",
+   "IgG",
+   "胎盤",
+   "免疫記憶",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-04-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-04",
+  "level": 4,
+  "minutes": 25,
+  "theme": "ワクチンと集団免疫のしきい値",
+  "topic": "ワクチンと集団免疫のしきい値",
+  "statement": {
+   "tex": "感染症の基本再生産数 $R_0$（全員が感受性のある集団で，1 人の感染者が生む二次感染者の数）が 12 であるとする．人口の割合 $p$ が免疫をもつと，実効再生産数は $R_0(1-p)$ になる．\n\\begin{enumerate}\n\\item 流行が広がらない（$R_0(1-p)<1$）ための $p$ の最小値を有効数字3桁で求めよ．\n\\item ワクチンの有効率が 95\\,\\% のとき，必要な接種率を有効数字3桁で求めよ．\n\\item $R_0=2$ の感染症では，必要な免疫の割合はいくらか．\n\\item 接種率がしきい値を超えていても，局所的に流行が起こることがある．その理由を1つ述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $0.917$ (2) $0.965$ (3) $0.5$ (4) 接種率の低い集団がかたまっていると，そこで局所的にしきい値を下回るから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $p>1-1/R_0=1-1/12\\approx\\boldsymbol{0.917}$．\n\n(2) $0.917/0.95\\approx\\boldsymbol{0.965}$．$R_0$ の大きい感染症ほど，ほぼ全員の接種が必要になる．\n\n(3) $1-1/2=\\boldsymbol{0.5}$．\n\n(4) この式は人々がよく混ざり合うことを仮定している．実際には\\textbf{接種率の低い人々が地域や学校でかたまっていると，そこだけしきい値を下回り}，流行が起こりうる．ほかに，免疫が時間とともに弱まることなども理由になる．"
+   }
+  ],
+  "idea": {
+   "tex": "しきい値 1−1/R₀．R₀ が大きいほど要求は厳しい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ≈0.917 (0.5%)\n(2) ≈0.965 (0.5%)\n(3) 0.5\n(4) 記述：接種率の低い人々がかたまっていると，その集団の中ではしきい値を下回り局所的に流行が起こるから（免疫の減衰なども）"
+  },
+  "methods": [],
+  "tags": [
+   "集団免疫",
+   "基本再生産数",
+   "ワクチン",
+   "疫学",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

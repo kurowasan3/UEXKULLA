@@ -1,0 +1,310 @@
+[
+ {
+  "id": "IM-03-001",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-03",
+  "level": 0,
+  "minutes": 6,
+  "theme": "MHC クラス I とクラス II",
+  "topic": "MHC クラス I とクラス II",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item ほぼすべての有核細胞が表面に出し，細胞内でつくられたタンパク質の断片を示す MHC はクラス I と II のどちらか．\n\\item クラス I に結合したペプチドを認識する T 細胞は CD4 と CD8 のどちらをもつか．\n\\item 樹状細胞などが取り込んだ外来のタンパク質の断片を示し，ヘルパー T 細胞に提示する MHC はどちらか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) クラス I (2) CD8 (3) クラス II"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \\textbf{クラス I}．ウイルスに感染した細胞やがん細胞の「中身」を外に見せる．(2) \\textbf{CD8}（キラー T 細胞）．感染した細胞を殺す．\n\n(3) \\textbf{クラス II}．抗原提示細胞（樹状細胞・マクロファージ・B 細胞）が出し，\\textbf{CD4} をもつヘルパー T 細胞が認識する．"
+   }
+  ],
+  "idea": {
+   "tex": "I は「中身を見せる→CD8」，II は「食べたものを見せる→CD4」．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ クラス I | クラス II }\n(2) 選択{ CD8 | CD4 }\n(3) 選択{ クラス II | クラス I }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "MHC",
+   "抗原提示",
+   "CD4",
+   "CD8",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-03-002",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-03",
+  "level": 1,
+  "minutes": 8,
+  "theme": "クラス I 経路の抗原提示",
+  "topic": "クラス I 経路の抗原提示",
+  "statement": {
+   "tex": "細胞内のタンパク質の断片が MHC クラス I に載ってキラー T 細胞に認識されるまでを，順に並べよ．"
+  },
+  "answer": {
+   "tex": "プロテアソームで分解 → TAP で小胞体へ輸送 → 小胞体で MHC クラス I に結合 → ゴルジ体を経て細胞表面へ → CD8 T 細胞の TCR が認識"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "細胞質のタンパク質は\\textbf{プロテアソーム}で短いペプチドに分解され，輸送体 \\textbf{TAP} で小胞体に運ばれる．小胞体で\\textbf{MHC クラス I に載り}，ゴルジ体を通って\\textbf{細胞表面}に出る．\\textbf{CD8 T 細胞の T 細胞受容体}がペプチドと MHC の組をまとめて認識する．ウイルスの中には TAP を阻害して見つかりにくくするものもある．"
+   }
+  ],
+  "idea": {
+   "tex": "分解 → 運搬 → 積み込み → 表示 → 認識．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "順序{ プロテアソームで分解される | TAP で小胞体に運ばれる | 小胞体で MHC クラス I に結合する | ゴルジ体を経て細胞表面に出る | CD8 T 細胞の T 細胞受容体が認識する }"
+  },
+  "methods": [],
+  "tags": [
+   "抗原提示",
+   "MHCクラスI",
+   "プロテアソーム",
+   "TAP",
+   "順序"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-03-003",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-03",
+  "level": 2,
+  "minutes": 15,
+  "theme": "MHC 拘束性の発見",
+  "topic": "MHC 拘束性の発見",
+  "statement": {
+   "tex": "ツィンカーナーゲルとドハーティは，系統 A（MHC 型 a）のマウスをあるウイルスに感染させ，そのキラー T 細胞を取り出して，次の標的細胞を殺すかを調べた．\n\\begin{tabular}{ll}\n標的細胞 & 結果 \\\\\n系統 A の細胞・感染 & 殺す \\\\\n系統 A の細胞・非感染 & 殺さない \\\\\n系統 B（MHC 型 b）の細胞・感染 & 殺さない\n\\end{tabular}\n\\begin{enumerate}\n\\item 2行目が示すことを答えよ．\n\\item 3行目が示すことを答えよ．\n\\item T 細胞受容体が実際に認識しているものを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ウイルスの抗原を認識して殺している (2) 同じウイルスでも MHC の型が違うと認識できない (3) MHC 分子とそれに載ったペプチドの組"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 感染していない自分の細胞は殺さないので，\\textbf{ウイルスの抗原}を認識している．\n\n(2) 同じウイルスに感染していても MHC の型が違うと殺さない．T 細胞は\\textbf{自分の MHC と一緒になった}抗原しか認識できない（MHC 拘束性）．\n\n(3) \\textbf{MHC 分子と，その溝に載ったペプチドの組}．抗体が抗原そのものを認識するのとは違う．（1996 年ノーベル賞）"
+   }
+  ],
+  "idea": {
+   "tex": "対照（非感染・型違い）を置くことで，認識の対象を絞り込む．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：感染していない自分の細胞は殺さないので，ウイルスの抗原を認識して殺している\n(2) 記述：同じウイルスに感染していても MHC の型が違うと認識できない（MHC 拘束性）\n(3) 選択{ MHC 分子とそれに載ったペプチドの組 | ウイルスの粒子そのもの | MHC 分子だけ | 細胞膜の脂質 }"
+  },
+  "methods": [],
+  "tags": [
+   "MHC拘束性",
+   "キラーT細胞",
+   "実験考察",
+   "選択",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-03-004",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "胸腺での T 細胞の選択",
+  "topic": "胸腺での T 細胞の選択",
+  "statement": {
+   "tex": "胸腺で成熟する T 細胞は2段階の選択を受ける．次の T 細胞はそれぞれどうなるか．\n\\begin{enumerate}\n\\item 自分の MHC にまったく結合できない T 細胞受容体をもつ細胞\n\\item 自分の MHC と自己ペプチドの組に強く結合する T 細胞受容体をもつ細胞\n\\item 自分の MHC に弱く結合する T 細胞受容体をもつ細胞\n\\item (2) の選択が働かないと，何が起こりやすくなるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 死ぬ (2) 死ぬ (3) 生き残り成熟する (4) 自己免疫疾患"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 自分の MHC を使えない細胞は役に立たないので\\textbf{死ぬ}（正の選択に失敗）．\n\n(2) 自己に強く反応する危険な細胞は\\textbf{死ぬ}（負の選択）．\n\n(3) \\textbf{生き残る}．弱く結合できるので，外来のペプチドが載った自分の MHC には強く反応しうる．\n\n(4) 自己に反応する T 細胞が残り，\\textbf{自己免疫疾患}が起こりやすくなる．胸腺で体中の組織のタンパク質を発現させる AIRE の欠損で多くの臓器に自己免疫が起こる．"
+   }
+  ],
+  "idea": {
+   "tex": "使えない細胞と危険な細胞を除き，「ほどほど」の細胞だけを残す．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 死ぬ | 生き残り成熟する }\n(2) 選択{ 死ぬ | 生き残り成熟する }\n(3) 選択{ 生き残り成熟する | 死ぬ }\n(4) 語句{ 自己免疫疾患 / 自己免疫 / 自己免疫病 }"
+  },
+  "methods": [],
+  "tags": [
+   "胸腺",
+   "正の選択",
+   "負の選択",
+   "自己寛容",
+   "一問一答",
+   "選択",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-03-005",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "クローン増殖",
+  "topic": "クローン増殖",
+  "statement": {
+   "tex": "ある抗原を認識する T 細胞は，ナイーブ T 細胞の中に約 $10^{5}$ 個に 1 個しかない．\n\\begin{enumerate}\n\\item ナイーブ T 細胞が $10^{11}$ 個あるとき，この抗原を認識する T 細胞はいくつあるか．\n\\item 活性化した T 細胞 1 個が 8 時間ごとに分裂を 5 日間続けると，何個になるか（$2^n$ の値で）．\n\\item 感染が終わると，増えた T 細胞の大部分は死ぬ．残った一部の細胞の役割を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1.0\\times10^{6}$ (2) $32768$ (3) 記憶 T 細胞として次の感染に備える"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $10^{11}/10^5=\\boldsymbol{10^{6}}$ 個．\n\n(2) 5 日で 15 回分裂：$2^{15}=\\boldsymbol{32768}$ 個．抗原に出会ったクローンだけが選ばれて増える（クローン選択）．\n\n(3) \\textbf{記憶 T 細胞}として長く残り，次に同じ抗原に出会ったとき速く強く応答する．"
+   }
+  ],
+  "idea": {
+   "tex": "まれなクローンを「選んで増やす」ことで，無数の抗原に対応する．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1e6\n(2) 32768\n(3) 語句{ 記憶T細胞 / メモリーT細胞 / 記憶細胞 / memory T cell }"
+  },
+  "methods": [],
+  "tags": [
+   "クローン選択",
+   "T細胞",
+   "免疫記憶",
+   "指数関数",
+   "一問一答",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "IM-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-03",
+  "level": 4,
+  "minutes": 25,
+  "theme": "T 細胞受容体の速度論的校正",
+  "topic": "T 細胞受容体の速度論的校正",
+  "statement": {
+   "tex": "T 細胞受容体（TCR）がペプチド–MHC に結合してから信号が出るまでに $N$ 段階の修飾（リン酸化など）が必要で，各段階は速度定数 $k_p$ で進み，途中で解離（速度定数 $k_{\\mathrm{off}}$）すると最初に戻るとする．1 回の結合で信号に至る確率は $\\left(\\dfrac{k_p}{k_p+k_{\\mathrm{off}}}\\right)^N$ である．$k_p=1.0\\,\\mathrm{s^{-1}}$，$N=5$ とする．\n\\begin{enumerate}\n\\item 自己ペプチド（$k_{\\mathrm{off}}=1.0\\,\\mathrm{s^{-1}}$）で信号に至る確率を分数で求めよ．\n\\item 外来ペプチド（$k_{\\mathrm{off}}=0.10\\,\\mathrm{s^{-1}}$）では，有効数字3桁でいくらか．\n\\item 2 つの確率の比を有効数字3桁で求め，結合の強さ（$k_{\\mathrm{off}}$）の比 10 倍と比べよ．\n\\item このしくみが T 細胞にとって重要な理由を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\dfrac{1}{32}$ (2) $0.621$ (3) $19.9$ 倍（10 倍より大きい） (4) わずかな結合の差を大きな応答の差に変え，自己と外来をよく見分けられる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $(1/2)^5=\\boldsymbol{1/32}$．\n\n(2) $(1/1.1)^5\\approx\\boldsymbol{0.621}$．\n\n(3) $0.621/(1/32)\\approx\\boldsymbol{19.9}$ 倍．$k_{\\mathrm{off}}$ の差は 10 倍なのに，識別は約 20 倍に広がる．$N$ を大きくするほど差は広がる（代わりに信号は遅く弱くなる）．\n\n(4) 自己のペプチドは非常に多く，外来ペプチドとの結合の強さの差はわずかなことが多い．\\textbf{時間をかけて何段階も確かめることで，わずかな差を大きな応答の差に増幅}し，自己を攻撃せずに外来の抗原に反応できる．翻訳の速度論的校正と同じ考え方である．"
+   }
+  ],
+  "idea": {
+   "tex": "段階を重ねると，解離の速さの差が指数的に効いてくる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1/32\n(2) ≈0.621 (1%)\n(3) ≈19.9 (1%)\n(4) 記述：わずかな結合の強さの差を，段階を重ねて大きな応答の差に増幅し，自己と外来をよく見分けられる"
+  },
+  "value": 1,
+  "methods": [],
+  "tags": [
+   "速度論的校正",
+   "T細胞受容体",
+   "自己と非自己",
+   "数理モデル",
+   "論述",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ }
+]

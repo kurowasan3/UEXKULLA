@@ -213,13 +213,14 @@ const rh = await CAT.searchProblems('実験考察', { levels: lvOnly });
 const rall = await CAT.searchProblems('実験考察');
 ok(rh.hiddenByLevel === rall.length - rh.length && rh.hiddenByLevel > 0, `難易度で外れた数を返す（${rh.hiddenByLevel}問）`);
 ok(CAT.exactIdHit('ｂｃ－０１－００３')?.id === 'BC-01-003' && CAT.exactIdHit('実験考察') === null, 'exactIdHit：表記ゆれを吸収して完全一致だけ');
-// 科目名・分野名でも絞れる
+// 科目名・分野名でも絞れる（分野名に「生化学」を含む分野も当たってよい）
+const inBC = e => { const f = CAT.fieldByKey[e.f]; return f.subject === '生化学' || /生化/.test(f.name || f.title || ''); };
 for (const q of ['生化学 004', '生化 004']) {
   const r = await CAT.searchProblems(q);
-  ok(r.length >= 1 && r.every(e => CAT.fieldByKey[e.f].subject === '生化学') && r.some(e => e.id === 'BC-01-004'), `「${q}」で生化学の004番だけ（${r.map(e => e.id).join(', ')}）`);
+  ok(r.length >= 1 && r.every(inBC) && r.some(e => e.id === 'BC-01-004'), `「${q}」で生化学の004番だけ（${r.map(e => e.id).join(', ')}）`);
 }
 const rb = await CAT.searchProblems('生化学 計算');
-ok(rb.length > 10 && rb.every(e => CAT.fieldByKey[e.f].subject === '生化学'), `「生化学 計算」は生化学だけ（${rb.length}問）`);
+ok(rb.length > 10 && rb.every(inBC), `「生化学 計算」は生化学だけ（${rb.length}問）`);
 // 問題番号の前半で探すと番号順
 const rpre = await CAT.searchProblems('BC-01-00');
 ok(rpre.every((e, i) => !i || rpre[i - 1].id.localeCompare(e.id, 'en', { numeric: true }) < 0), `番号の前半「BC-01-00」は番号順（${rpre.slice(0, 6).map(e => e.id).join(' ')}）`);
