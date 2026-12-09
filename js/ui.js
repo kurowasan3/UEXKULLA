@@ -186,11 +186,8 @@ export function birdMessage(kind, ctxInfo = {}) {
     return pick(SUMMARY.normal);
   }
   if (kind === 'greet') {
-    const g = pick(h < 5 ? GREET.night : h < 11 ? GREET.morning : h < 18 ? GREET.day : GREET.evening);
-    const r = Math.random();
-    if (r < 0.3) return g + pick(HEALTH);
-    if (r < 0.7) return g + pick(ADVICE);
-    const q = pick(QUOTES); return `${g}今日のことば：「${q[0]}」（${q[1]}）`;
+    // ホームを開いたときのあいさつは短く（吹き出しがホームの操作に重ならないように。助言や名言は演習中の声かけで出す）
+    return pick(h < 5 ? GREET.night : h < 11 ? GREET.morning : h < 18 ? GREET.day : GREET.evening);
   }
   const r = Math.random();
   if (r < 0.3) return pick(HEALTH);
