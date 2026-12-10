@@ -7,6 +7,7 @@
 //     ・移行・読み込み（置き換え）・全消去の前に、端末の中に控えを残す
 import { review } from './scheduler.js';
 
+import { mergeLrec } from './learn/core.js';
 export const FILE_VERSION = '0.34.0';
 export const KEY = 'uexkulla.v1';           // 学習記録の本体（UEXKULLA。受験数学版 Lemma の lemma.v2 とは別）
 export const SNAP_KEY = 'uexkulla.snap.v1';        // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
@@ -538,6 +539,7 @@ function dropBefore(S, at) {
     explains: Object.fromEntries(Object.entries(S.explains || {}).map(([k, v]) => [k, (v || []).filter(e => e.t >= at)]).filter(([, v]) => v.length)),
     streak: S.streak && (S.streak.last || '') > dk ? S.streak : { last: '', count: 0 },
     drill: S.drill ? { ...S.drill, best: {} } : undefined,   // 自己ベストも記録のうち
+    lrec: S.lrec ? Object.fromEntries(Object.entries(S.lrec).filter(([, v]) => v && (v.t || 0) >= at)) : undefined,   // 学ぶの記録（last は得点なので t で見る）
   };
 }
 
@@ -624,6 +626,8 @@ export function mergeState(L, R) {
     }
     out.drill = { ...dr, ...dl, best };
   }
+  // UEXKULLA：学ぶの記録（図のクイズ・並べかえ・実験の考察など）。キーごとに新しい方、最高点は大きい方
+  if (L.lrec || R.lrec) out.lrec = mergeLrec(L.lrec, R.lrec); else delete out.lrec;
   // 連続日数：最後に解いた日が新しい方（同じ日なら長い方）
   const sl = L.streak || {}, sr = R.streak || {};
   out.streak = (sl.last || '') > (sr.last || '') ? sl : (sr.last || '') > (sl.last || '') ? sr : ((sl.count || 0) >= (sr.count || 0) ? sl : sr);

@@ -121,6 +121,7 @@ def data_version(files, tax_path):
     h = hashlib.sha256()
     extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
     extra += sorted((tax_path.parent / 'figs').glob('*'))   # UEXKULLA：問題の図（SVG と index.json）
+    extra += sorted((tax_path.parent / 'learn').rglob('*.*'))   # UEXKULLA：学ぶ（概念・教材）
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -415,7 +416,10 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     (out / 'techniques.json').write_text(json.dumps({'dataVersion': version, 'groups': tdoc['groups'], 'kinds': tdoc.get('kinds', []),
                                                      'manual': sorted(manual), 'nomain': sorted(nomain), 'techniques': tout},
                                                     ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    return {'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
+    # UEXKULLA：学ぶ（概念データベースと教材）→ data/learn.json
+    import build_learn
+    learn = build_learn.build(content, out)
+    return {'learn': learn, 'techniques': len(techs), 'tech_linked': len(links), 'tech_main': len({i for v in tech_main.values() for i in v}), 'bad_tech': bad_tech,
             'collections': len(cols), 'count': len(index), 'choice': sum(1 for e in index if e.get('ch')), 'fields': len(fields), 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
             'dataVersion': version, 'unknown': sorted(unknown), 'warn': list(WARN)}
 
@@ -425,6 +429,8 @@ def main():
     r = build(args[0] if args else ROOT / 'content', args[1] if len(args) > 1 else ROOT / 'data')
     print(f"{r['count']}問を書き出しました（{r['fields']}分野、入力して採点できる問題 {r['auto']}問、"
           f"非表示 {r['hidden']}問、dataVersion {r['dataVersion']}）")
+    lr = r['learn']
+    print(f"学ぶ：概念 {lr['concepts']}・概念をもつ問題 {lr['problems']}問")
     print(f"解法カード {r['techniques']}枚（結びつく問題 {r['tech_linked']}問・うち主な解法がある {r['tech_main']}問）")
     for b in r['bad_tech']:
         print('  解法の指定の誤り', b)

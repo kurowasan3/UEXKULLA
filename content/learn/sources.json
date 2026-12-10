@@ -1,0 +1,146 @@
+{
+ "schema": "uexkulla.sources/1",
+ "note": "教材の出典。各教材の sources に ID を書く。URL は公開されている教科書・原著論文の案内ページ。",
+ "sources": [
+  {
+   "id": "openstax-bio2e",
+   "cite": "Clark, M. A. et al. Biology 2e. OpenStax (2018), CC BY 4.0",
+   "url": "https://openstax.org/details/books/biology-2e"
+  },
+  {
+   "id": "libretexts-bio",
+   "cite": "Biology LibreTexts（大学の生物学の公開教材）",
+   "url": "https://bio.libretexts.org/"
+  },
+  {
+   "id": "ncbi-bookshelf",
+   "cite": "NCBI Bookshelf（Alberts『Molecular Biology of the Cell』4th ed.、Lodish『Molecular Cell Biology』4th ed. ほか）",
+   "url": "https://www.ncbi.nlm.nih.gov/books/"
+  },
+  {
+   "id": "mit-ocw-bio",
+   "cite": "MIT OpenCourseWare 7.01SC Fundamentals of Biology / 7.016 Introductory Biology",
+   "url": "https://ocw.mit.edu/search/?d=Biology"
+  },
+  {
+   "id": "biointeractive",
+   "cite": "HHMI BioInteractive（教材・データ解析の演習）",
+   "url": "https://www.biointeractive.org/"
+  },
+  {
+   "id": "ibiology",
+   "cite": "iBiology（研究者による講義）",
+   "url": "https://www.ibiology.org/"
+  },
+  {
+   "id": "mm1913",
+   "cite": "Michaelis, L. & Menten, M. L. Die Kinetik der Invertinwirkung. Biochem. Z. 49, 333–369 (1913)",
+   "url": "https://doi.org/10.1021/bi201284u"
+  },
+  {
+   "id": "bh1925",
+   "cite": "Briggs, G. E. & Haldane, J. B. S. A note on the kinetics of enzyme action. Biochem. J. 19, 338–339 (1925)",
+   "url": "https://doi.org/10.1042/bj0190338"
+  },
+  {
+   "id": "hh1952",
+   "cite": "Hodgkin, A. L. & Huxley, A. F. A quantitative description of membrane current and its application to conduction and excitation in nerve. J. Physiol. 117, 500–544 (1952)",
+   "url": "https://doi.org/10.1113/jphysiol.1952.sp004764"
+  },
+  {
+   "id": "ghk",
+   "cite": "Goldman, D. E. J. Gen. Physiol. 27, 37–60 (1943); Hodgkin, A. L. & Katz, B. J. Physiol. 108, 37–77 (1949)",
+   "url": "https://doi.org/10.1085/jgp.27.1.37"
+  },
+  {
+   "id": "hardy1908",
+   "cite": "Hardy, G. H. Mendelian proportions in a mixed population. Science 28, 49–50 (1908)",
+   "url": "https://doi.org/10.1126/science.28.706.49"
+  },
+  {
+   "id": "haldane1919",
+   "cite": "Haldane, J. B. S. The combination of linkage values and the calculation of distances between the loci of linked factors. J. Genet. 8, 299–309 (1919)",
+   "url": "https://doi.org/10.1007/BF02983270"
+  },
+  {
+   "id": "lotka-volterra",
+   "cite": "Lotka, A. J. Elements of Physical Biology (1925); Volterra, V. Nature 118, 558–560 (1926)",
+   "url": "https://doi.org/10.1038/118558a0"
+  },
+  {
+   "id": "verhulst",
+   "cite": "Verhulst, P.-F. Notice sur la loi que la population suit dans son accroissement (1838)",
+   "url": "https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth"
+  },
+  {
+   "id": "nw1970",
+   "cite": "Needleman, S. B. & Wunsch, C. D. J. Mol. Biol. 48, 443–453 (1970)",
+   "url": "https://doi.org/10.1016/0022-2836(70)90057-4"
+  },
+  {
+   "id": "sw1981",
+   "cite": "Smith, T. F. & Waterman, M. S. J. Mol. Biol. 147, 195–197 (1981)",
+   "url": "https://doi.org/10.1016/0022-2836(81)90087-5"
+  },
+  {
+   "id": "blast1990",
+   "cite": "Altschul, S. F. et al. Basic local alignment search tool. J. Mol. Biol. 215, 403–410 (1990)",
+   "url": "https://doi.org/10.1016/S0022-2836(05)80360-2"
+  },
+  {
+   "id": "karlin-altschul",
+   "cite": "Karlin, S. & Altschul, S. F. PNAS 87, 2264–2268 (1990)",
+   "url": "https://doi.org/10.1073/pnas.87.6.2264"
+  },
+  {
+   "id": "nj1987",
+   "cite": "Saitou, N. & Nei, M. The neighbor-joining method. Mol. Biol. Evol. 4, 406–425 (1987)",
+   "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040454"
+  },
+  {
+   "id": "jc1969",
+   "cite": "Jukes, T. H. & Cantor, C. R. Evolution of protein molecules (1969)",
+   "url": "https://openstax.org/books/biology-2e/pages/20-2-determining-evolutionary-relationships"
+  },
+  {
+   "id": "bergman1979",
+   "cite": "Bergman, R. N. et al. Quantitative estimation of insulin sensitivity. Am. J. Physiol. 236, E667–E677 (1979)",
+   "url": "https://doi.org/10.1152/ajpendo.1979.236.6.E667"
+  },
+  {
+   "id": "goodwin1965",
+   "cite": "Goodwin, B. C. Oscillatory behavior in enzymatic control processes. Adv. Enzyme Regul. 3, 425–438 (1965)",
+   "url": "https://doi.org/10.1016/0065-2571(65)90067-1"
+  },
+  {
+   "id": "alon2007",
+   "cite": "Alon, U. An Introduction to Systems Biology. CRC Press (2006/2019)",
+   "url": "https://doi.org/10.1201/9781420011432"
+  },
+  {
+   "id": "daniel2010",
+   "cite": "Daniel, R. M. & Danson, M. J. A new understanding of how temperature affects the catalytic activity of enzymes. Trends Biochem. Sci. 35, 584–591 (2010)",
+   "url": "https://doi.org/10.1016/j.tibs.2010.05.001"
+  },
+  {
+   "id": "pcr-livak",
+   "cite": "Livak, K. J. & Schmittgen, T. D. Analysis of relative gene expression data using real-time quantitative PCR and the 2^−ΔΔCT method. Methods 25, 402–408 (2001)",
+   "url": "https://doi.org/10.1006/meth.2001.1262"
+  },
+  {
+   "id": "eutils",
+   "cite": "NCBI E-utilities（Entrez Programming Utilities）の利用条件：APIキーなし毎秒3回まで、キーありで毎秒10回まで",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK25497/"
+  },
+  {
+   "id": "bh1995",
+   "cite": "Benjamini, Y. & Hochberg, Y. Controlling the false discovery rate. J. R. Stat. Soc. B 57, 289–300 (1995)",
+   "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+  },
+  {
+   "id": "km1958",
+   "cite": "Kaplan, E. L. & Meier, P. Nonparametric estimation from incomplete observations. J. Am. Stat. Assoc. 53, 457–481 (1958)",
+   "url": "https://doi.org/10.1080/01621459.1958.10501452"
+  }
+ ]
+}

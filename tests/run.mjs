@@ -39,6 +39,8 @@ process.exit(ok ? 0 : 1);`]],
   ['入力用の答え（読める・正解を入れると正解になる）', 'node', ['tools/check_answers.mjs', 'data']],
   ['選択式の選択肢（content/choices.json）が入力用の答えと合っている', 'node', ['tools/make_choices.mjs', 'content', '--check']],
   // UEXKULLA：自動の図（make_figures.mjs）は使わないので、figures.json と問題文の照合はしない（tests/figures.test.mjs が空であることを確かめる）
+  ['学ぶ：概念データベースと教材（content/learn → data/learn.json が最新・参照切れなし）', py, ['tools/build_learn.py', '--check']],
+  ['学ぶ：理解度・学習経路・記録の同期・数理モデルの数値', 'node', ['tests/learn.test.mjs']],
   ['問題の図（figs/*.json の作図仕様から作った content/figs/*.svg が最新・安全）', py, ['tools/make_figs.py', '--check']],
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],

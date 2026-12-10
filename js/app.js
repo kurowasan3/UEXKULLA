@@ -18,6 +18,8 @@ import { freshState, createStore, audit, repair, makeBackup, readBackup, restore
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX, formulaTeX, equationTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
+import { renderLearn, stopLearn } from './learn/index.js';
+import { loadLearn, pathForProblem } from './learn/core.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -404,7 +406,8 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab)));
+  $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (['practice', 'search', 'techs', 'tech', 'sets'].includes(tab) ? 'today' : tab === 'drill' ? 'learn' : tab)));
+  stopLearn();
   document.body.dataset.tab = tab;
   clearGraphs();
   document.body.classList.remove('immersive');
@@ -419,12 +422,40 @@ function route() {
   if (tab === 'techs') return renderTechs(arg);
   if (tab === 'tech') return renderTech(arg);
   if (tab === 'drill') return renderDrillHome(view, drillCtx);
+  if (tab === 'learn') return renderLearn(view, arg, learnCtx());
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
   return renderToday();
 }
 window.addEventListener('hashchange', route);
+
+// ---------- 学ぶ（js/learn/）：概念データベースと教材 ----------
+const fetchJSON = (u) => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${u}（${r.status}）`); return r.json(); });
+function learnCtx() {
+  return {
+    esc, math, toast, play, save, openIds, fetchJSON, FIELDS, Graph,
+    fieldByKey: (k) => fieldByKey[k], entryById: (id) => entryById.get(id),
+    state: () => state,
+    paperProblems: () => ENTRIES.filter(x => (x.tg || []).includes('論文読解')).map(x => x.id),
+  };
+}
+// 解いた直後：この問題の概念と（不正解・一部正解なら）学習経路を出す
+async function mountLearnPath(pid, sg) {
+  const box = $('#lpath');
+  if (!box) return;
+  let L;
+  try { L = await loadLearn(fetchJSON); } catch { return; }
+  const cids = L.byProblem[pid] || [];
+  if (!cids.length || !document.body.contains(box)) return;
+  const chips = `<div class="lr-chips">${cids.map(id => `<a class="lr-chip" href="#learn=concept/${esc(id)}">${esc(L.cById[id].name)}</a>`).join('')}</div>`;
+  const steps = sg === 'full' ? [] : pathForProblem(pid, state, L).slice(0, 6);
+  box.innerHTML = `<div class="panel lr-after fade-in"><div class="label">この問題の概念</div>${chips}
+    ${steps.length ? `<div class="label">学習経路（ここから順に）</div><ol class="lr-path">${steps.map(st => st.kind === 'problems'
+      ? `<li><button class="lr-step lr-pstep" data-ids="${st.ids.join(',')}"><b>${esc(st.label)}</b><small>${esc(st.why)}</small></button></li>`
+      : `<li><a class="lr-step" href="${st.href}"><b>${esc(st.label)}</b><small>${esc(st.why)}</small></a></li>`).join('')}</ol>` : ''}</div>`;
+  $$('.lr-pstep', box).forEach(b => b.addEventListener('click', () => openIds(b.dataset.ids.split(','))));
+}
 
 // ---------- 解法カード（data/techniques.json）と解法の習熟（mastery.js） ----------
 let TECH = null;   // 読みこみ後：{ groups, kinds, list, byId, byProblem, manual }
@@ -2133,6 +2164,7 @@ function renderWritten(step, e) {
       <div class="verdict v-${sg} fade-in">${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b></div>
       ${confNoteHTML(sg, a.conf, $('#solbox') ? '' : b.k)}
       ${recallHTML(e.id)}
+      <div id="lpath"></div>
       ${$('#solbox') ? '' : solutionHTML()}
       <div class="label">手応え（任意）</div>
       <div class="feel" id="feel">${FEEL.map(f => `<button data-k="${f.k}"><b>${f.k}</b><span>${f.label}</span></button>`).join('')}</div>
@@ -2143,6 +2175,7 @@ function renderWritten(step, e) {
         <button class="btn primary" id="next">${session.i + 1 < session.steps.length ? '次へ' : '結果を見る'}</button>
       </div>`;
     math(after); mountAnswerFigures(after);
+    mountLearnPath(e.id, sg);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     bindRecall(e.id, sg);
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
