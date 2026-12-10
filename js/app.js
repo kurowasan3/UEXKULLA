@@ -19,7 +19,7 @@ import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
 import { renderLearn, stopLearn } from './learn/index.js';
-import { loadLearn, pathForProblem } from './learn/core.js';
+import { loadLearn, pathForProblem, conceptMastery, weakness, level as cLevel, LEVEL_NAME } from './learn/core.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -414,7 +414,7 @@ function route() {
   window.scrollTo(0, 0);
   $('#bird')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'graph') return renderGraphPage();
-  if (tab === 'map') return renderMap();
+  if (tab === 'map') { renderMap(); mountConceptMastery(); return; }
   if (tab === 'settings') return renderSettings();
   if (tab === 'practice') return renderPractice(arg);
   if (tab === 'sets') return renderSets();
@@ -426,7 +426,7 @@ function route() {
   // 結果画面を見たあとに「今日」へ戻ったら、ホームを出す
   if (session && session.shown && !session.steps[session.i]) session = null;
   if (session) return renderStep();
-  return renderToday();
+  renderToday(); mountTodayLearn();
 }
 window.addEventListener('hashchange', route);
 
@@ -440,6 +440,28 @@ function learnCtx() {
     paperProblems: () => ENTRIES.filter(x => (x.tg || []).includes('論文読解')).map(x => x.id),
   };
 }
+// 定着度：概念の理解度（問題と学ぶの課題の結果から）と、弱点・前提の不足
+async function mountConceptMastery() {
+  const box = $('#cmastery'); if (!box) return;
+  let L; try { L = await loadLearn(fetchJSON); } catch { return; }
+  if (!document.body.contains(box)) return;
+  const M = conceptMastery(state, L), cnt = { good: 0, mid: 0, weak: 0, some: 0, new: 0 };
+  L.concepts.forEach(c => cnt[cLevel(M[c.id])]++);
+  const W = weakness(state, L).slice(0, 5);
+  box.innerHTML = `<h2>概念の理解度</h2><p class="sub">問題の結果と学ぶの課題（図のクイズ・並べかえ・実験の考察など）から、${L.concepts.length}の概念ごとに計算します（新しい結果ほど重い。結果が2件以上で表示）。</p>
+    <div class="lr-levels">${['good', 'mid', 'weak', 'some', 'new'].map(k => `<span class="lv lv-${k}">${LEVEL_NAME[k]} ${cnt[k]}</span>`).join('')}</div>
+    ${W.length ? `<div class="panel">${W.map(w => `<a class="lr-next-row" href="#learn=concept/${esc(w.id)}"><b>${esc(L.cById[w.id].name)}</b><span class="lv lv-${cLevel(w.m)}">${LEVEL_NAME[cLevel(w.m)]}</span>${w.gaps.length ? `<span class="muted small">前提の不足かも：${w.gaps.map(g => esc(L.cById[g.id].name)).join('、')}</span>` : ''}</a>`).join('')}<a class="small" href="#learn=weak">弱点の分析と学習経路 ›</a></div>` : '<p class="muted small">苦手な概念はまだ見つかっていません。</p>'}
+    <a class="btn block" href="#learn=concepts">概念マップを開く</a>`;
+}
+async function mountTodayLearn() {
+  const box = $('#todaylearn'); if (!box) return;
+  let L; try { L = await loadLearn(fetchJSON); } catch { return; }
+  if (!document.body.contains(box)) return;
+  const w = weakness(state, L)[0];
+  if (!w) return;
+  box.innerHTML = `<a class="today-learn" href="#learn=concept/${esc(w.id)}"><span class="muted small">苦手な概念を学び直す</span><b>${esc(L.cById[w.id].name)}</b><span class="small">${w.gaps.length ? `前提：${esc(L.cById[w.gaps[0].id].name)} から` : '図・アニメーション・類題の学習経路'} ›</span></a>`;
+}
+
 // 解いた直後：この問題の概念と（不正解・一部正解なら）学習経路を出す
 async function mountLearnPath(pid, sg) {
   const box = $('#lpath');
@@ -823,6 +845,7 @@ function renderToday() {
           <b>今日の演習を始める</b>
           <span>${planText || '今は出題できる問題がありません'}。分野を混ぜて出すので、どの解法を使うかを見抜く練習になります。</span>
         </button>
+        <div id="todaylearn"></div>
         <button class="lv-summary" id="lvopen" aria-haspopup="dialog"><span>出題の設定：<b>${levelsLabel(pr.levels)}・${pr.size}問</b></span><span class="lv-summary__go">変更 ›</span></button>
       </section>
 `;
@@ -2658,6 +2681,7 @@ function renderMap() {
       ${(() => { const all = pool({ levels: state.practice.levels }); return `<p class="sub" id="solvedline">解いた問題 ${all.filter(e => state.problems[e.id]).length.toLocaleString('ja-JP')} / ${all.length.toLocaleString('ja-JP')}問（出題の設定の難易度：${levelsLabel(state.practice.levels)}）</p>`; })()}
       ${nextActionsHTML()}
       ${strengthHTML()}
+      <div id="cmastery"></div>
       ${techStrengthHTML()}
       <h2>自信と結果のズレ</h2>
       <div class="calib">

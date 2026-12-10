@@ -90,8 +90,15 @@ try {
     hits.length = 0;
     await p2.evaluate("__lemma.open(['MB-04-001','GE-04-001'])"); await p2.waitForTimeout(1200);
     ok(first === 2 && hits.filter(h => h.includes('/data/b/')).length === 0, `2回目はサーバーに本文を取りに行かない（1回目 ${first}件 → 2回目 ${hits.filter(h => h.includes('/data/b/')).length}件）`);
+    await p2.goto(U + '#learn=concept/action-potential'); await p2.waitForTimeout(1500);   // 学ぶのデータを一度読む
+    await p2.goto(U + '#today');
     await c2.setOffline(true);
     await p2.reload().catch(() => {}); await p2.waitForTimeout(1500);
+    await p2.goto(U + '#learn=law/nernst'); await p2.waitForTimeout(1500);
+    ok(await p2.locator('.law-eq').count() === 1 && await p2.locator('#lplot svg').count() === 1, 'dist：オフラインでも学ぶ（法則のページ）が開ける');
+    await p2.goto(U + '#learn=dg/synapse'); await p2.waitForTimeout(1200);
+    ok(await p2.locator('#dgv .pin').count() > 5, 'dist：オフラインでも学ぶの図が開ける');
+    await p2.goto(U + '#today'); await p2.waitForTimeout(800);
     await p2.evaluate("__lemma.open(['MB-04-001'])"); await p2.waitForTimeout(1200);
     ok(await p2.locator('#inputs input').count() > 0, 'dist：オフラインでも開いた問題が開ける');
     ok(e2.length === 0, `Service Worker でも CSP 違反・エラーなし ${e2.join(' / ')}`);
