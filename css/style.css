@@ -1245,3 +1245,21 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .anim-stages button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 10px; font: inherit; color: var(--ink); cursor: pointer; min-height: 40px; }
 .anim-stages button b { color: var(--accent); margin-right: 8px; } .anim-stages button.on { border-color: var(--accent); background: var(--accent-soft); }
 .anim-seq, .anim-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; min-height: 40px; }
+/* 学ぶの因果ネットワーク */
+.cnet-wrap { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 4px; margin: 8px 0; }
+.cnet { display: block; width: 100%; height: auto; max-height: 70vh; }
+.cnet .cnode rect { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.4; } .cnet .cnode { cursor: pointer; }
+.cnet .cnode text { fill: var(--ink); font-size: 12.5px; text-anchor: middle; font-family: var(--sans); font-weight: 600; } .cnet .cnode text.sm { font-size: 10.5px; }
+.cnet .cnode.sel rect { stroke: var(--accent); stroke-width: 2.5; } .cnet .cnode:focus { outline: none; } .cnet .cnode:focus rect { stroke: var(--accent); stroke-width: 3; }
+.cnet .cnode.ko rect { fill: var(--surface-2); stroke-dasharray: 4 3; opacity: .7; } .cnet .kox { stroke: var(--bad); stroke-width: 2; }
+.cnet .m-start rect { fill: var(--key-soft); stroke: var(--key); stroke-width: 2.2; } .cnet .m-ask rect { stroke: var(--warn); stroke-width: 2.2; stroke-dasharray: 4 3; }
+.cnet .m-ok rect { fill: var(--ok-soft); stroke: var(--ok); } .cnet .m-ng rect { fill: var(--bad-soft); stroke: var(--bad); } .cnet .m-pass rect { fill: var(--accent-soft); stroke: var(--accent); } .cnet .m-guess rect { stroke: var(--key); }
+.cnet .cbadge { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.4; } .cnet .cbt { fill: var(--ink); font-size: 13px; font-weight: 800; text-anchor: middle; }
+.cnet .cedge path { fill: none; stroke-width: 1.8; } .cnet .cedge.pos path { stroke: var(--lr-pos); } .cnet .cedge.neg path { stroke: var(--lr-neg); } .cnet .cedge.fb path { stroke-dasharray: 5 4; }
+.cnet .cedge circle { fill: var(--card); stroke-width: 1.2; } .cnet .cedge.pos circle { stroke: var(--lr-pos); } .cnet .cedge.neg circle { stroke: var(--lr-neg); }
+.cnet .cedge text { font-size: 11px; font-weight: 800; text-anchor: middle; } .cnet .cedge.pos text { fill: var(--lr-pos); } .cnet .cedge.neg text { fill: var(--lr-neg); }
+.cnet .cedge.on path { stroke-width: 3.4; } .cnet .cedge.dim { opacity: .25; } .cnet .ahp { fill: var(--lr-pos); } .cnet .ahn { fill: var(--lr-neg); }
+.lg-pos { color: var(--lr-pos); font-weight: 700; } .lg-neg { color: var(--lr-neg); font-weight: 700; } .lg-fb { color: var(--ink-2); }
+.clist2 { padding-left: 18px; margin: 6px 0; } .clist2 li { margin: 6px 0; line-height: 1.6; } .clist2 li.okc b { color: var(--ok-ink); } .clist2 li.ngc b { color: var(--bad-ink); }
+.lr-ko summary { cursor: pointer; font-size: 14px; } .lr-ko .chipbtn input { margin-right: 4px; }
+.mono { font-family: ui-monospace, Menlo, monospace; }

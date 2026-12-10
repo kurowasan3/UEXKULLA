@@ -68,6 +68,19 @@ for (const d of L.diagrams) {
   }
 }
 
+// 因果：予測で聞く因子は始点からたどれ、増減が1つに決まる（経路で食い違うものを聞かない）
+{
+  const { propagate } = await import('../js/learn/models.js');
+  for (const net of L.nets) {
+    const ids = new Set(net.nodes.map(n => n.id));
+    ok(net.edges.every(ed => ids.has(ed.from) && ids.has(ed.to) && (ed.sign === 1 || ed.sign === -1)), `因果 ${net.id}：矢印の両端と符号`);
+    for (const sc of net.scenarios) {
+      const pr = propagate(net, sc.start, sc.dir, { knock: sc.knock || [] });
+      for (const id of sc.ask) ok(id in pr.dist && pr.res[id] !== null && pr.res[id] !== 0, `因果 ${net.id}/${sc.id}：${id} の増減が決まる`);
+    }
+  }
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');

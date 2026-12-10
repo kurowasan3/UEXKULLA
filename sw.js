@@ -33,6 +33,8 @@ const FILES = [
   "js/learn/anim.js",
   "js/learn/animdraw.js",
   "js/learn/models.js",
+  "js/learn/causal.js",
+  "js/learn/plot.js",
   "privacy.html",
   "terms.html",
   "vendor/katex.min.js",

@@ -1,0 +1,1255 @@
+{
+ "schema": "uexkulla.nets/1",
+ "note": "符号つきの因果ネットワーク。col・row は配置。scenarios の答えは矢印の符号から計算する（js/learn/models.js の propagate）。model は定量模型（仮定を note に書く）",
+ "nets": [
+  {
+   "id": "lac",
+   "title": "lac オペロン",
+   "desc": "大腸菌のラクトース利用遺伝子の制御。リプレッサー（負の制御）と CAP–cAMP（正の制御）の組合せ。",
+   "concepts": [
+    "gene-regulation",
+    "transcription"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "glu",
+     "label": "グルコース",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "camp",
+     "label": "cAMP",
+     "col": 0,
+     "row": 1.3
+    },
+    {
+     "id": "cap",
+     "label": "CAP–cAMP",
+     "col": 0,
+     "row": 2.6
+    },
+    {
+     "id": "lac",
+     "label": "ラクトース",
+     "col": 2,
+     "row": 0
+    },
+    {
+     "id": "allo",
+     "label": "アロラクトース",
+     "col": 2,
+     "row": 1.3
+    },
+    {
+     "id": "laci",
+     "label": "LacI\nリプレッサー",
+     "col": 2,
+     "row": 2.6
+    },
+    {
+     "id": "lacz",
+     "label": "lacZYA の\n転写",
+     "col": 1,
+     "row": 3.9
+    },
+    {
+     "id": "bgal",
+     "label": "β-ガラクトシダーゼ\n・パーミアーゼ",
+     "col": 1,
+     "row": 5.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "glu",
+     "to": "camp",
+     "sign": -1,
+     "note": "グルコースがあるとアデニル酸シクラーゼの活性が下がり cAMP が減る（カタボライト抑制）"
+    },
+    {
+     "from": "camp",
+     "to": "cap",
+     "sign": 1,
+     "note": "cAMP が CAP に結合して活性型にする"
+    },
+    {
+     "from": "cap",
+     "to": "lacz",
+     "sign": 1,
+     "note": "CAP–cAMP がプロモーター上流に結合し RNA ポリメラーゼの結合を助ける"
+    },
+    {
+     "from": "lac",
+     "to": "allo",
+     "sign": 1,
+     "note": "β-ガラクトシダーゼがラクトースの一部をアロラクトースに異性化する"
+    },
+    {
+     "from": "allo",
+     "to": "laci",
+     "sign": -1,
+     "note": "アロラクトース（誘導物質）がリプレッサーに結合し、オペレーターから外す"
+    },
+    {
+     "from": "laci",
+     "to": "lacz",
+     "sign": -1,
+     "note": "リプレッサーがオペレーターに結合して転写を妨げる"
+    },
+    {
+     "from": "lacz",
+     "to": "bgal",
+     "sign": 1,
+     "note": "転写された mRNA から酵素ができる"
+    },
+    {
+     "from": "bgal",
+     "to": "lac",
+     "sign": -1,
+     "note": "ラクトースを分解・取り込んで減らす",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "lac",
+     "title": "ラクトースを加えた",
+     "start": "lac",
+     "dir": 1,
+     "ask": [
+      "allo",
+      "laci",
+      "lacz",
+      "bgal"
+     ],
+     "explain": "アロラクトースがリプレッサーを外すので転写が増える（グルコースがなければ CAP–cAMP も働いて強く発現）。"
+    },
+    {
+     "id": "glu",
+     "title": "グルコースを加えた",
+     "start": "glu",
+     "dir": 1,
+     "ask": [
+      "camp",
+      "cap",
+      "lacz"
+     ],
+     "explain": "cAMP が減って CAP の正の制御が弱まり、ラクトースがあっても発現が低くなる（ジオーキシー）。"
+    },
+    {
+     "id": "lacI",
+     "title": "lacI の欠損株（構成的発現）",
+     "start": "laci",
+     "dir": -1,
+     "ask": [
+      "lacz",
+      "bgal"
+     ],
+     "explain": "リプレッサーがないので、誘導物質がなくても発現する（構成的変異）。"
+    }
+   ]
+  },
+  {
+   "id": "glucose",
+   "title": "血糖の調節",
+   "desc": "インスリンとグルカゴンによる血糖の拮抗的な調節（肝臓・筋・脂肪組織）。",
+   "concepts": [
+    "glucose-homeostasis",
+    "endocrine"
+   ],
+   "sources": [
+    "bergman1979",
+    "openstax-bio2e"
+   ],
+   "nodes": [
+    {
+     "id": "bg",
+     "label": "血糖濃度",
+     "col": 1.5,
+     "row": 0
+    },
+    {
+     "id": "ins",
+     "label": "インスリン\n（B 細胞）",
+     "col": 0.5,
+     "row": 1.4
+    },
+    {
+     "id": "gcg",
+     "label": "グルカゴン\n（A 細胞）",
+     "col": 2.5,
+     "row": 1.4
+    },
+    {
+     "id": "glut4",
+     "label": "GLUT4 の\n膜への移行",
+     "col": 0,
+     "row": 2.8
+    },
+    {
+     "id": "gsyn",
+     "label": "肝のグリコーゲン\n合成",
+     "col": 1,
+     "row": 2.8
+    },
+    {
+     "id": "hgo",
+     "label": "肝の糖放出\n（分解・糖新生）",
+     "col": 2.5,
+     "row": 2.8
+    },
+    {
+     "id": "uptake",
+     "label": "筋・脂肪の\n取り込み",
+     "col": 0,
+     "row": 4.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "bg",
+     "to": "ins",
+     "sign": 1,
+     "note": "B 細胞は GLUT2 で取り込んだグルコースの代謝 → ATP/ADP 比 ↑ → K_ATP チャネルが閉じて分泌"
+    },
+    {
+     "from": "bg",
+     "to": "gcg",
+     "sign": -1,
+     "note": "血糖の低下で A 細胞が分泌"
+    },
+    {
+     "from": "ins",
+     "to": "gcg",
+     "sign": -1,
+     "note": "インスリンは近くの A 細胞の分泌を抑える"
+    },
+    {
+     "from": "ins",
+     "to": "glut4",
+     "sign": 1,
+     "note": "インスリン受容体 → PI3K–Akt で GLUT4 小胞が膜へ"
+    },
+    {
+     "from": "glut4",
+     "to": "uptake",
+     "sign": 1
+    },
+    {
+     "from": "ins",
+     "to": "gsyn",
+     "sign": 1,
+     "note": "グリコーゲン合成酵素の活性化"
+    },
+    {
+     "from": "ins",
+     "to": "hgo",
+     "sign": -1,
+     "note": "糖新生・グリコーゲン分解の抑制"
+    },
+    {
+     "from": "gcg",
+     "to": "hgo",
+     "sign": 1,
+     "note": "cAMP–PKA でグリコーゲン分解と糖新生を促す"
+    },
+    {
+     "from": "uptake",
+     "to": "bg",
+     "sign": -1,
+     "fb": true
+    },
+    {
+     "from": "gsyn",
+     "to": "bg",
+     "sign": -1,
+     "fb": true
+    },
+    {
+     "from": "hgo",
+     "to": "bg",
+     "sign": 1,
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "meal",
+     "title": "食後に血糖が上がった",
+     "start": "bg",
+     "dir": 1,
+     "ask": [
+      "ins",
+      "gcg",
+      "glut4",
+      "hgo"
+     ],
+     "explain": "インスリンが増え、グルカゴンが減る。取り込み・貯蔵が増え、肝臓からの放出が減る（負のフィードバック）。"
+    },
+    {
+     "id": "t1",
+     "title": "B 細胞が壊された（1 型糖尿病）",
+     "start": "ins",
+     "dir": -1,
+     "ask": [
+      "glut4",
+      "gsyn",
+      "hgo",
+      "bg"
+     ],
+     "explain": "インスリンがないと取り込みが減り、肝臓の糖放出も止まらず、高血糖になる。"
+    }
+   ],
+   "model": {
+    "kind": "bergman",
+    "note": {
+     "assume": "血糖 G とインスリン作用 X の2変数（バーグマンのミニマルモデル）。インスリン濃度 I(t) は与えた時間変化（分泌の模型ではない）。グルコースは1区画に均一に分布する。",
+     "range": "静脈内糖負荷試験（IVGTT）の 3 時間程度のふるまい。パラメータは健常者の目安。",
+     "real": "実際には消化管からの吸収・インクレチン・肝臓と筋肉の違い・グルカゴンも関わる。パラメータは個人差が大きく、診断には使えない。"
+    }
+   }
+  },
+  {
+   "id": "thyroid",
+   "title": "視床下部–下垂体–甲状腺軸",
+   "desc": "階層的な負のフィードバックによる甲状腺ホルモンの調節。",
+   "concepts": [
+    "endocrine"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "cold",
+     "label": "寒冷刺激",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "trh",
+     "label": "TRH\n（視床下部）",
+     "col": 1,
+     "row": 0.8
+    },
+    {
+     "id": "tsh",
+     "label": "TSH\n（下垂体前葉）",
+     "col": 1,
+     "row": 2.1
+    },
+    {
+     "id": "t4",
+     "label": "甲状腺ホルモン\n（T₄・T₃）",
+     "col": 1,
+     "row": 3.4
+    },
+    {
+     "id": "met",
+     "label": "代謝・熱産生",
+     "col": 2.3,
+     "row": 3.4
+    },
+    {
+     "id": "iod",
+     "label": "ヨウ素の摂取",
+     "col": 2.3,
+     "row": 2.1
+    }
+   ],
+   "edges": [
+    {
+     "from": "cold",
+     "to": "trh",
+     "sign": 1,
+     "note": "体温調節中枢からの入力"
+    },
+    {
+     "from": "trh",
+     "to": "tsh",
+     "sign": 1,
+     "note": "下垂体門脈で前葉へ"
+    },
+    {
+     "from": "tsh",
+     "to": "t4",
+     "sign": 1,
+     "note": "TSH 受容体（GPCR）で合成・分泌を促す"
+    },
+    {
+     "from": "iod",
+     "to": "t4",
+     "sign": 1,
+     "note": "ホルモンの合成にヨウ素が必要"
+    },
+    {
+     "from": "t4",
+     "to": "met",
+     "sign": 1,
+     "note": "核内受容体で代謝関連遺伝子の転写を変える"
+    },
+    {
+     "from": "t4",
+     "to": "tsh",
+     "sign": -1,
+     "note": "前葉への負のフィードバック",
+     "fb": true
+    },
+    {
+     "from": "t4",
+     "to": "trh",
+     "sign": -1,
+     "note": "視床下部への負のフィードバック",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "iod",
+     "title": "ヨウ素が不足した",
+     "start": "iod",
+     "dir": -1,
+     "ask": [
+      "t4",
+      "tsh",
+      "trh",
+      "met"
+     ],
+     "explain": "ホルモンが減るとフィードバックが弱まり、TSH が増えて甲状腺が肥大する（甲状腺腫）。"
+    },
+    {
+     "id": "drug",
+     "title": "甲状腺ホルモン剤を飲んだ",
+     "start": "t4",
+     "dir": 1,
+     "ask": [
+      "tsh",
+      "trh",
+      "met"
+     ],
+     "explain": "フィードバックで TSH・TRH が下がる。代謝は上がる。"
+    }
+   ]
+  },
+  {
+   "id": "camp",
+   "title": "GPCR と cAMP によるグリコーゲン分解",
+   "desc": "アドレナリンが肝細胞・筋細胞でグリコーゲンを分解させるカスケード。",
+   "concepts": [
+    "signaling"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "adr",
+     "label": "アドレナリン",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "rec",
+     "label": "β アドレナリン\n受容体",
+     "col": 0,
+     "row": 1.2
+    },
+    {
+     "id": "gs",
+     "label": "Gs",
+     "col": 0,
+     "row": 2.4
+    },
+    {
+     "id": "ac",
+     "label": "アデニル酸\nシクラーゼ",
+     "col": 0,
+     "row": 3.6
+    },
+    {
+     "id": "camp",
+     "label": "cAMP",
+     "col": 1.3,
+     "row": 3.6
+    },
+    {
+     "id": "pde",
+     "label": "ホスホジエステラーゼ",
+     "col": 2.6,
+     "row": 2.4
+    },
+    {
+     "id": "pka",
+     "label": "PKA",
+     "col": 1.3,
+     "row": 4.8
+    },
+    {
+     "id": "phk",
+     "label": "ホスホリラーゼ\nキナーゼ",
+     "col": 0.2,
+     "row": 6
+    },
+    {
+     "id": "gp",
+     "label": "グリコーゲン\nホスホリラーゼ",
+     "col": 0.2,
+     "row": 7.2
+    },
+    {
+     "id": "gsyn",
+     "label": "グリコーゲン\n合成酵素",
+     "col": 2.4,
+     "row": 6
+    },
+    {
+     "id": "g1p",
+     "label": "グリコーゲンの\n分解",
+     "col": 1.3,
+     "row": 8.4
+    },
+    {
+     "id": "caf",
+     "label": "カフェイン",
+     "col": 2.6,
+     "row": 1.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "adr",
+     "to": "rec",
+     "sign": 1
+    },
+    {
+     "from": "rec",
+     "to": "gs",
+     "sign": 1,
+     "note": "GDP を GTP に交換させて活性化"
+    },
+    {
+     "from": "gs",
+     "to": "ac",
+     "sign": 1
+    },
+    {
+     "from": "ac",
+     "to": "camp",
+     "sign": 1,
+     "note": "ATP から cAMP をつくる（1 分子が多数）"
+    },
+    {
+     "from": "pde",
+     "to": "camp",
+     "sign": -1,
+     "note": "cAMP を AMP に分解"
+    },
+    {
+     "from": "caf",
+     "to": "pde",
+     "sign": -1,
+     "note": "ホスホジエステラーゼを阻害"
+    },
+    {
+     "from": "camp",
+     "to": "pka",
+     "sign": 1,
+     "note": "調節サブユニットから触媒サブユニットを外す"
+    },
+    {
+     "from": "pka",
+     "to": "phk",
+     "sign": 1,
+     "note": "リン酸化で活性化"
+    },
+    {
+     "from": "phk",
+     "to": "gp",
+     "sign": 1,
+     "note": "リン酸化で活性化"
+    },
+    {
+     "from": "pka",
+     "to": "gsyn",
+     "sign": -1,
+     "note": "リン酸化で不活性化（分解と合成を同時に切り替える）"
+    },
+    {
+     "from": "gp",
+     "to": "g1p",
+     "sign": 1,
+     "note": "グルコース 1-リン酸を切り出す"
+    },
+    {
+     "from": "gsyn",
+     "to": "g1p",
+     "sign": -1
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "adr",
+     "title": "アドレナリンが増えた",
+     "start": "adr",
+     "dir": 1,
+     "ask": [
+      "camp",
+      "pka",
+      "gp",
+      "gsyn",
+      "g1p"
+     ],
+     "explain": "各段で酵素が多くの分子を活性化し、信号は増幅される。合成酵素は止まり、分解だけが進む。"
+    },
+    {
+     "id": "caf",
+     "title": "カフェイン（PDE 阻害）",
+     "start": "caf",
+     "dir": 1,
+     "ask": [
+      "pde",
+      "camp",
+      "pka",
+      "g1p"
+     ],
+     "explain": "cAMP の分解が遅れ、cAMP が長く高く保たれる。"
+    }
+   ]
+  },
+  {
+   "id": "mapk",
+   "title": "RTK–Ras–MAPK 経路",
+   "desc": "増殖因子の信号を核へ伝える経路。がんでは Ras の活性化変異や NF1（GAP）の欠損がみられる。",
+   "concepts": [
+    "signaling",
+    "apoptosis"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "egf",
+     "label": "EGF",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "egfr",
+     "label": "EGF 受容体\n（RTK）",
+     "col": 0,
+     "row": 1.2
+    },
+    {
+     "id": "sos",
+     "label": "Grb2–SOS",
+     "col": 0,
+     "row": 2.4
+    },
+    {
+     "id": "ras",
+     "label": "Ras-GTP",
+     "col": 1,
+     "row": 3.2
+    },
+    {
+     "id": "gap",
+     "label": "Ras-GAP\n（NF1）",
+     "col": 2.2,
+     "row": 2.4
+    },
+    {
+     "id": "raf",
+     "label": "Raf",
+     "col": 1,
+     "row": 4.4
+    },
+    {
+     "id": "mek",
+     "label": "MEK",
+     "col": 1,
+     "row": 5.6
+    },
+    {
+     "id": "erk",
+     "label": "ERK",
+     "col": 1,
+     "row": 6.8
+    },
+    {
+     "id": "tf",
+     "label": "転写因子\n（Elk-1 など）",
+     "col": 0,
+     "row": 8
+    },
+    {
+     "id": "prol",
+     "label": "細胞増殖",
+     "col": 1.5,
+     "row": 9.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "egf",
+     "to": "egfr",
+     "sign": 1,
+     "note": "二量体化と自己リン酸化"
+    },
+    {
+     "from": "egfr",
+     "to": "sos",
+     "sign": 1,
+     "note": "リン酸化チロシンに Grb2 が結合"
+    },
+    {
+     "from": "sos",
+     "to": "ras",
+     "sign": 1,
+     "note": "GDP を GTP に交換"
+    },
+    {
+     "from": "gap",
+     "to": "ras",
+     "sign": -1,
+     "note": "GTP の加水分解を促して不活性化"
+    },
+    {
+     "from": "ras",
+     "to": "raf",
+     "sign": 1
+    },
+    {
+     "from": "raf",
+     "to": "mek",
+     "sign": 1,
+     "note": "リン酸化"
+    },
+    {
+     "from": "mek",
+     "to": "erk",
+     "sign": 1,
+     "note": "リン酸化"
+    },
+    {
+     "from": "erk",
+     "to": "tf",
+     "sign": 1,
+     "note": "核へ移行してリン酸化"
+    },
+    {
+     "from": "tf",
+     "to": "prol",
+     "sign": 1,
+     "note": "サイクリン D などの発現"
+    },
+    {
+     "from": "erk",
+     "to": "sos",
+     "sign": -1,
+     "note": "SOS のリン酸化による負のフィードバック",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "egf",
+     "title": "増殖因子を加えた",
+     "start": "egf",
+     "dir": 1,
+     "ask": [
+      "ras",
+      "erk",
+      "prol"
+     ],
+     "explain": "カスケードで ERK が活性化し、増殖に関わる遺伝子が発現する。"
+    },
+    {
+     "id": "nf1",
+     "title": "NF1（Ras-GAP）が欠損",
+     "start": "gap",
+     "dir": -1,
+     "ask": [
+      "ras",
+      "raf",
+      "erk",
+      "prol"
+     ],
+     "explain": "Ras が GTP 型のまま残り、増殖因子がなくても信号が出続ける。"
+    }
+   ]
+  },
+  {
+   "id": "p53",
+   "title": "p53 と DNA 損傷応答",
+   "desc": "DNA 損傷で p53 が安定化し、細胞周期の停止やアポトーシスを起こす。p53 と Mdm2 は負のフィードバックをつくる。",
+   "concepts": [
+    "apoptosis",
+    "cell-cycle"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "dmg",
+     "label": "DNA 損傷",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "atm",
+     "label": "ATM/ATR\nキナーゼ",
+     "col": 0,
+     "row": 1.2
+    },
+    {
+     "id": "p53",
+     "label": "p53",
+     "col": 1,
+     "row": 2.4
+    },
+    {
+     "id": "mdm2",
+     "label": "Mdm2",
+     "col": 2.3,
+     "row": 2.4
+    },
+    {
+     "id": "p21",
+     "label": "p21",
+     "col": 0,
+     "row": 3.6
+    },
+    {
+     "id": "cdk",
+     "label": "CDK 活性",
+     "col": 0,
+     "row": 4.8
+    },
+    {
+     "id": "cyc",
+     "label": "細胞周期の進行",
+     "col": 0,
+     "row": 6
+    },
+    {
+     "id": "bax",
+     "label": "Bax・PUMA",
+     "col": 2,
+     "row": 3.6
+    },
+    {
+     "id": "apo",
+     "label": "アポトーシス",
+     "col": 2,
+     "row": 4.8
+    }
+   ],
+   "edges": [
+    {
+     "from": "dmg",
+     "to": "atm",
+     "sign": 1
+    },
+    {
+     "from": "atm",
+     "to": "p53",
+     "sign": 1,
+     "note": "リン酸化で Mdm2 との結合を弱め、p53 を安定化"
+    },
+    {
+     "from": "mdm2",
+     "to": "p53",
+     "sign": -1,
+     "note": "ユビキチン化して分解させる"
+    },
+    {
+     "from": "p53",
+     "to": "mdm2",
+     "sign": 1,
+     "note": "Mdm2 の転写を誘導（負のフィードバック）",
+     "fb": true
+    },
+    {
+     "from": "p53",
+     "to": "p21",
+     "sign": 1,
+     "note": "転写の誘導"
+    },
+    {
+     "from": "p21",
+     "to": "cdk",
+     "sign": -1,
+     "note": "CDK 阻害タンパク質"
+    },
+    {
+     "from": "cdk",
+     "to": "cyc",
+     "sign": 1
+    },
+    {
+     "from": "p53",
+     "to": "bax",
+     "sign": 1,
+     "note": "転写の誘導"
+    },
+    {
+     "from": "bax",
+     "to": "apo",
+     "sign": 1,
+     "note": "ミトコンドリアからシトクロム c"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "dmg",
+     "title": "DNA が損傷した",
+     "start": "dmg",
+     "dir": 1,
+     "ask": [
+      "p53",
+      "p21",
+      "cdk",
+      "cyc",
+      "apo"
+     ],
+     "explain": "p53 が増えて細胞周期を止め（修復の時間をつくる）、損傷が大きいとアポトーシスへ。"
+    },
+    {
+     "id": "ko",
+     "title": "p53 を失った（がん）",
+     "start": "p53",
+     "dir": -1,
+     "ask": [
+      "p21",
+      "cdk",
+      "cyc",
+      "apo"
+     ],
+     "explain": "チェックポイントが働かず、損傷をもったまま増殖する。"
+    }
+   ]
+  },
+  {
+   "id": "wnt",
+   "title": "Wnt/β-カテニン経路",
+   "desc": "発生の体軸形成や幹細胞の維持に働く。大腸がんでは APC の変異が多い。",
+   "concepts": [
+    "signaling",
+    "gene-regulation"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "wnt",
+     "label": "Wnt",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "fz",
+     "label": "Frizzled/LRP",
+     "col": 0,
+     "row": 1.2
+    },
+    {
+     "id": "dsh",
+     "label": "Dishevelled",
+     "col": 0,
+     "row": 2.4
+    },
+    {
+     "id": "dc",
+     "label": "分解複合体\n（APC・Axin・GSK3）",
+     "col": 1,
+     "row": 3.6
+    },
+    {
+     "id": "apc",
+     "label": "APC 遺伝子",
+     "col": 2.2,
+     "row": 2.4
+    },
+    {
+     "id": "bcat",
+     "label": "β-カテニン",
+     "col": 1,
+     "row": 4.8
+    },
+    {
+     "id": "tcf",
+     "label": "TCF の標的遺伝子\n（c-Myc など）",
+     "col": 1,
+     "row": 6
+    }
+   ],
+   "edges": [
+    {
+     "from": "wnt",
+     "to": "fz",
+     "sign": 1
+    },
+    {
+     "from": "fz",
+     "to": "dsh",
+     "sign": 1
+    },
+    {
+     "from": "dsh",
+     "to": "dc",
+     "sign": -1,
+     "note": "分解複合体を阻害"
+    },
+    {
+     "from": "apc",
+     "to": "dc",
+     "sign": 1,
+     "note": "複合体の成分"
+    },
+    {
+     "from": "dc",
+     "to": "bcat",
+     "sign": -1,
+     "note": "リン酸化してユビキチン化・分解させる"
+    },
+    {
+     "from": "bcat",
+     "to": "tcf",
+     "sign": 1,
+     "note": "核へ移り TCF と転写を活性化"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "wnt",
+     "title": "Wnt が結合した",
+     "start": "wnt",
+     "dir": 1,
+     "ask": [
+      "dc",
+      "bcat",
+      "tcf"
+     ],
+     "explain": "分解複合体が働かなくなり、β-カテニンが蓄積して核へ入る。"
+    },
+    {
+     "id": "apc",
+     "title": "APC が変異した",
+     "start": "apc",
+     "dir": -1,
+     "ask": [
+      "dc",
+      "bcat",
+      "tcf"
+     ],
+     "explain": "Wnt がなくても β-カテニンが分解されず、増殖遺伝子が発現し続ける。"
+    }
+   ]
+  },
+  {
+   "id": "reflex",
+   "title": "伸張反射の神経回路",
+   "desc": "膝蓋腱反射。単シナプス反射と、拮抗筋の相反抑制。",
+   "concepts": [
+    "synapse",
+    "neuron"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "str",
+     "label": "筋の伸張\n（筋紡錘）",
+     "col": 1,
+     "row": 0
+    },
+    {
+     "id": "ia",
+     "label": "Ia 求心性\nニューロン",
+     "col": 1,
+     "row": 1.2
+    },
+    {
+     "id": "ae",
+     "label": "伸筋の\nα運動ニューロン",
+     "col": 0,
+     "row": 2.6
+    },
+    {
+     "id": "inh",
+     "label": "抑制性\n介在ニューロン",
+     "col": 2,
+     "row": 2.6
+    },
+    {
+     "id": "af",
+     "label": "屈筋の\nα運動ニューロン",
+     "col": 2,
+     "row": 3.9
+    },
+    {
+     "id": "ec",
+     "label": "伸筋の収縮",
+     "col": 0,
+     "row": 3.9
+    },
+    {
+     "id": "fc",
+     "label": "屈筋の収縮",
+     "col": 2,
+     "row": 5.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "str",
+     "to": "ia",
+     "sign": 1,
+     "note": "筋紡錘の伸張受容器が発火"
+    },
+    {
+     "from": "ia",
+     "to": "ae",
+     "sign": 1,
+     "note": "単シナプスの興奮性結合（グルタミン酸）"
+    },
+    {
+     "from": "ia",
+     "to": "inh",
+     "sign": 1
+    },
+    {
+     "from": "inh",
+     "to": "af",
+     "sign": -1,
+     "note": "グリシンによる抑制（相反抑制）"
+    },
+    {
+     "from": "ae",
+     "to": "ec",
+     "sign": 1,
+     "note": "神経筋接合部（アセチルコリン）"
+    },
+    {
+     "from": "af",
+     "to": "fc",
+     "sign": 1
+    },
+    {
+     "from": "ec",
+     "to": "str",
+     "sign": -1,
+     "note": "収縮で筋の伸張が戻る",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "tap",
+     "title": "膝蓋腱をたたいた",
+     "start": "str",
+     "dir": 1,
+     "ask": [
+      "ia",
+      "ae",
+      "inh",
+      "af",
+      "ec",
+      "fc"
+     ],
+     "explain": "伸筋は収縮し、拮抗筋（屈筋）は抑制されて弛緩する。"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "title": "負のフィードバックの遺伝子回路",
+   "desc": "遺伝子 X の mRNA → タンパク質 → 抑制因子が X の転写を抑える。環が長く応答が急峻だと振動する（概日時計・Hes1 などのしくみ）。",
+   "concepts": [
+    "gene-circuits",
+    "gene-regulation"
+   ],
+   "sources": [
+    "goodwin1965",
+    "alon2007"
+   ],
+   "nodes": [
+    {
+     "id": "x",
+     "label": "mRNA",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "y",
+     "label": "タンパク質",
+     "col": 1.5,
+     "row": 1.4
+    },
+    {
+     "id": "z",
+     "label": "抑制因子",
+     "col": 0,
+     "row": 2.8
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "y",
+     "sign": 1,
+     "note": "翻訳"
+    },
+    {
+     "from": "y",
+     "to": "z",
+     "sign": 1,
+     "note": "修飾・核移行などの遅れ"
+    },
+    {
+     "from": "z",
+     "to": "x",
+     "sign": -1,
+     "note": "転写の抑制（ヒル係数 n）",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "up",
+     "title": "mRNA が一時的に増えた",
+     "start": "x",
+     "dir": 1,
+     "ask": [
+      "y",
+      "z"
+     ],
+     "explain": "タンパク質と抑制因子が遅れて増え、やがて mRNA を減らす（負のフィードバック）。"
+    }
+   ],
+   "model": {
+    "kind": "goodwin",
+    "note": {
+     "assume": "3 段の線形な産生と、等しい分解速度 b。抑制はヒル関数 1/(1+zⁿ)。分子数が多く確率的なゆらぎは無視する（決定論的な微分方程式）。",
+     "range": "分解速度が等しいとき、n > 8 で持続振動する（線形安定性解析）。単位は無次元。",
+     "real": "実際の時計遺伝子の回路はさらに多くの段と正のフィードバックをもち、時間遅れや分子数のゆらぎも振動に影響する。"
+    }
+   }
+  }
+ ]
+}
