@@ -146,6 +146,13 @@ for (const d of L.diagrams) {
   ok(cl.includes('種C,種D') || cl.includes('種A,種B,種E'), '近隣結合法：C と D がまとまる');
 }
 
+// 上の帯（アプリ名）は高さにノッチの余白を含める（含めないとホーム画面のアプリで帯が二重に高くなり、× や戻るを隠す）
+{
+  const css = fs.readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const rule = css.slice(css.indexOf('body::before {'), css.indexOf('}', css.indexOf('body::before {')));
+  ok(/box-sizing:\s*border-box/.test(rule) && /padding:\s*env\(safe-area-inset-top\)/.test(rule), '上の帯：box-sizing: border-box でノッチの余白を高さに含める');
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');
