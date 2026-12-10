@@ -1204,3 +1204,44 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .chipbtn.used { opacity: .65; } .chipbtn.okc { border-color: var(--good); background: var(--good-soft); } .chipbtn.ngc { border-color: var(--bad); background: var(--bad-soft); }
 .btn.small { font-size: 13px; }
+/* 学ぶのアニメーション（js/learn/animdraw.js の部品） */
+.anim-box { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.anim-box svg { display: block; width: 100%; height: auto; }
+.anim-box .at { fill: var(--ink); font-size: 11px; font-family: var(--sans); } .anim-box .at.sm { font-size: 9.5px; fill: var(--ink-2); } .anim-box .at.xs { font-size: 8.5px; fill: var(--ink-2); }
+.anim-box .at.mono { font-family: ui-monospace, Menlo, monospace; font-size: 10px; fill: var(--ink); }
+.anim-box.nolab .at.sm, .anim-box.nolab .at.xs { display: none; }
+.anim-box .al, .anim-box .aa { stroke: var(--ink-2); stroke-width: 1.4; fill: none; } .anim-box .aa.on { stroke: var(--accent); stroke-width: 2; } .anim-box .aah { fill: var(--ink-2); }
+.anim-box .st1 { stroke: #3f7fd6; stroke-width: 3; fill: none; } .anim-box .st2 { stroke: #d9574a; stroke-width: 3; fill: none; } .anim-box .rung { stroke: var(--line-strong); stroke-width: 1; }
+.anim-box .newst { stroke: #2e9d5b; stroke-width: 3.2; fill: none; } .anim-box .primer { fill: #e2903a; } .anim-box .pol { fill: #8a62c4; } .anim-box .lig { fill: #e6be3a; }
+.anim-box .enz, .anim-box .enzb { fill: var(--gg-purple); stroke: #8a62c4; stroke-width: 1.4; } .anim-box .prom { fill: var(--gg-yellow); } .anim-box .term { fill: var(--gg-red); } .anim-box .bubble { fill: var(--gg-blue); }
+.anim-box .rna { stroke: #e2903a; stroke-width: 3; fill: none; } .anim-box .exon { stroke: none; } .anim-box .exon.e1 { fill: #3f7fd6; } .anim-box .exon.e2 { fill: #2e9d5b; } .anim-box .intron { stroke: var(--ink-2); stroke-width: 2.4; fill: none; stroke-dasharray: 4 3; }
+.anim-box .cap { fill: #e6be3a; } .anim-box .snrnp { fill: var(--gg-purple); stroke: #8a62c4; } .anim-box .nucenv { stroke: var(--ink-2); stroke-width: 3; fill: none; stroke-dasharray: 20 8; } .anim-box .pore { fill: var(--surface-2); stroke: var(--ink-2); }
+.anim-box .ribo { fill: var(--gg-blue); fill-opacity: .75; stroke: #3f7fd6; } .anim-box .ribo2 { fill: var(--gg-teal); fill-opacity: .6; stroke: #1a9aa8; } .anim-box .trna { stroke: #8a62c4; } .anim-box .t1 { fill: var(--gg-purple); } .anim-box .t2 { fill: var(--gg-orange); }
+.anim-box .aa { } .anim-box circle.aa, .anim-box .aa.p0 { fill: #d9574a; } .anim-box .aa.p1 { fill: #3f7fd6; } .anim-box .aa.p2 { fill: #2e9d5b; } .anim-box .rf { fill: var(--gg-red); stroke: #d9574a; }
+.anim-box .chain { stroke: var(--ink-2); stroke-width: 2; fill: none; } .anim-box .hyd { fill: #e2903a; } .anim-box .pol2 { fill: var(--gg-blue); stroke: #3f7fd6; } .anim-box .chap { fill: var(--gg-teal); fill-opacity: .6; stroke: #1a9aa8; }
+.anim-box .cell { fill: var(--gg-white); stroke: var(--dg-line); stroke-width: 1.6; } .anim-box .nuc { fill: var(--gg-purple); stroke: #8a62c4; } .anim-box .nuc.dense { fill: #8a62c4; }
+.anim-box .chromatin { fill: none; stroke-width: 2.5; } .anim-box .chromatin.cA { stroke: #d9574a; } .anim-box .chromatin.cB { stroke: #3f7fd6; }
+.anim-box rect.cA { fill: #d9574a; } .anim-box rect.cB { fill: #3f7fd6; } .anim-box .cen { fill: var(--ink); } .anim-box .cent { fill: #e2903a; } .anim-box .spindle { stroke: #9aa0aa; stroke-width: 1; }
+.anim-box .xover { stroke: var(--ink); stroke-width: 2; } .anim-box .mito { fill: var(--gg-orange); stroke: #e2903a; } .anim-box .cytc { fill: #d9574a; } .anim-box .casp { fill: var(--gg-red); stroke: #d9574a; } .anim-box .phago { fill: var(--gg-teal); stroke: #1a9aa8; }
+.anim-box .mem { fill: var(--gg-yellow); } .anim-box .meml { stroke: #b99a3c; stroke-width: 2; fill: none; } .anim-box .lig { fill: #e6be3a; } .anim-box .clath { fill: #8a62c4; } .anim-box .ves { fill: var(--gg-pink); stroke: #c86a9a; } .anim-box .dyn { fill: #2e9d5b; }
+.anim-box .endo { fill: var(--gg-pink); stroke: #c86a9a; } .anim-box .golgi { fill: var(--gg-orange); stroke: #c08a3e; } .anim-box .cargo { fill: #d9574a; }
+.anim-box .sub { fill: #e6be3a; stroke: #b99a3c; } .anim-box .prod { fill: #2e9d5b; } .anim-box .gnone { stroke: var(--ink-2); stroke-dasharray: 4 3; fill: none; stroke-width: 1.4; }
+.anim-box .gbox { fill: var(--surface-2); stroke: var(--line); } .anim-box .ggrid { stroke: var(--line); stroke-width: 1; } .anim-box .gline { stroke: var(--accent); stroke-width: 2; fill: none; } .anim-box .gcur { stroke: var(--ink-2); stroke-dasharray: 2 2; } .anim-box .gdot { fill: var(--accent); }
+.anim-box .cring { fill: var(--gg-teal); stroke: #1a9aa8; } .anim-box .csub { fill: #1a9aa8; } .anim-box .asub { fill: var(--gg-orange); stroke: #e2903a; } .anim-box .gamma { fill: #8a62c4; }
+.anim-box .beta { stroke: var(--ink-2); } .anim-box .b-O { fill: var(--gg-white); } .anim-box .b-L { fill: var(--gg-yellow); } .anim-box .b-T { fill: var(--gg-red); } .anim-box .atp { fill: #e6be3a; }
+.anim-box .cx { fill: var(--gg-purple); stroke: #8a62c4; } .anim-box .atps { fill: var(--gg-teal); stroke: #1a9aa8; } .anim-box .q { fill: #e6be3a; } .anim-box .elec { fill: #3f7fd6; }
+.anim-box .met { fill: var(--surface-2); stroke: var(--line-strong); } .anim-box .met.on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; } .anim-box .met.done { fill: var(--card); }
+.anim-box .kch, .anim-box .nach, .anim-box .pump { fill: var(--gg-teal); stroke: #1a9aa8; } .anim-box .nach { fill: var(--gg-orange); stroke: #e2903a; } .anim-box .pump { fill: var(--gg-purple); stroke: #8a62c4; }
+.anim-box .gate { fill: var(--ink-2); } .anim-box .ball { fill: #d9574a; } .anim-box .barna { fill: #e2903a; } .anim-box .bark { fill: #1a9aa8; }
+.anim-box .plus { fill: #d9574a; font-size: 13px; } .anim-box .minus { fill: #3f7fd6; font-size: 13px; }
+.anim-box .ion circle { stroke: none; } .anim-box .ion text { font-size: 5.5px; fill: #fff; text-anchor: middle; font-family: var(--sans); font-weight: 700; }
+.anim-box .i-na circle { fill: #e2903a; } .anim-box .i-k circle { fill: #1a9aa8; } .anim-box .i-ca circle { fill: #8a62c4; } .anim-box .i-h circle { fill: #d9574a; } .anim-box .i-cl circle { fill: #2e9d5b; }
+.anim-box .psd { stroke: var(--ink); stroke-width: 3; } .anim-box .cach { fill: #8a62c4; } .anim-box .rec { fill: var(--gg-teal); stroke: #1a9aa8; } .anim-box .rec.on { fill: #1a9aa8; } .anim-box .trans { fill: var(--gg-orange); stroke: #e2903a; } .anim-box .nt { fill: #d9574a; }
+#aseek { width: 100%; margin: 8px 0 2px; }
+.anim-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; } .anim-ctrl .btn { min-width: 48px; min-height: 40px; } .anim-ctrl select { min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0 8px; }
+.anim-cap { min-height: 110px; } .anim-cap p { margin: 6px 0; line-height: 1.7; } .anim-step { font-size: 13px; color: var(--ink-2); } .anim-step b { color: var(--ink); font-size: 15px; }
+.anim-key { color: var(--accent); font-weight: 700; font-size: 13.5px; }
+.anim-stages { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.anim-stages button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 10px; font: inherit; color: var(--ink); cursor: pointer; min-height: 40px; }
+.anim-stages button b { color: var(--accent); margin-right: 8px; } .anim-stages button.on { border-color: var(--accent); background: var(--accent-soft); }
+.anim-seq, .anim-pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; min-height: 40px; }

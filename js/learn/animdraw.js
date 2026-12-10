@@ -1,0 +1,500 @@
+// 生命現象のアニメーションの描画：段階 s（0〜）と段階内の進み u（0〜1）から SVG の中身を返す（viewBox 0 0 400 260）
+//   段階の名前・説明は content/learn/anims.json。段階の数は tests/learn.test.mjs で照合する。
+//   活動電位はホジキン＝ハクスリー方程式を実際に解いた結果（js/learn/models.js）でチャネルとグラフを動かす。
+import { hhSim } from './models.js';
+export const FILE_VERSION = '0.4.0';
+export const VIEWBOX = '0 0 400 260';
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const f1 = (v) => (Math.round(v * 10) / 10).toString();
+const T = (x, y, s, cls = 'at', anchor = 'middle') => `<text x="${f1(x)}" y="${f1(y)}" class="${cls}" text-anchor="${anchor}">${s}</text>`;
+const L = (x1, y1, x2, y2, cls = 'al') => `<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" class="${cls}"/>`;
+const A = (x1, y1, x2, y2, cls = 'aa') => `<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" class="${cls}" marker-end="url(#an-ah)"/>`;
+const Cc = (x, y, r, cls) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" class="${cls}"/>`;
+const Rr = (x, y, w, h, cls, rx = 3) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}" rx="${rx}" class="${cls}"/>`;
+const P = (d, cls) => `<path d="${d}" class="${cls}"/>`;
+const op = (o, inner) => `<g opacity="${f1(clamp(o))}">${inner}</g>`;
+const DEFS = '<defs><marker id="an-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="aah"/></marker></defs>';
+const ion = (x, y, kind) => `<g class="ion i-${kind}"><circle cx="${f1(x)}" cy="${f1(y)}" r="6"/><text x="${f1(x)}" y="${f1(y + 3)}">${{ na: 'Na', k: 'K', ca: 'Ca', h: 'H', cl: 'Cl' }[kind]}</text></g>`;
+// 二本鎖の一部（はしご）
+function ladder(x1, x2, y1, y2, cls1 = 'st1', cls2 = 'st2', rungs = true) {
+  let s = L(x1, y1, x2, y1, cls1) + L(x1, y2, x2, y2, cls2);
+  if (rungs) for (let x = x1 + 6; x < x2; x += 12) s += L(x, y1 + 2, x, y2 - 2, 'rung');
+  return s;
+}
+const memb = (y, x1 = 0, x2 = 400, h = 16) => Rr(x1, y, x2 - x1, h, 'mem', 0) + L(x1, y, x2, y, 'meml') + L(x1, y + h, x2, y + h, 'meml');
+
+// ---------------------------------------------------------------- 分子生物学
+function replication(s, u) {
+  let o = '';
+  const fx = 150 + (s >= 2 ? (Math.min(s, 5) - 2 + (s < 5 ? u : 0)) * 40 : s === 1 ? 0 : 0) ;
+  // 親の二本鎖（右）とほどけた鋳型（左）
+  o += ladder(fx, 390, 120, 140, 'st1', 'st2');
+  const open = s === 0 ? ease(u) : 1;
+  o += P(`M${f1(fx)} 120 C${f1(fx - 40)} 120 ${f1(fx - 60)} ${f1(120 - 40 * open)} 20 ${f1(120 - 50 * open)}`, 'st1');
+  o += P(`M${f1(fx)} 140 C${f1(fx - 40)} 140 ${f1(fx - 60)} ${f1(140 + 40 * open)} 20 ${f1(140 + 50 * open)}`, 'st2');
+  o += `<polygon points="${f1(fx - 8)},130 ${f1(fx - 2)},118 ${f1(fx + 10)},118 ${f1(fx + 16)},130 ${f1(fx + 10)},142 ${f1(fx - 2)},142" class="enz"/>`;
+  o += T(fx + 4, 108, 'ヘリカーゼ', 'at sm');
+  o += T(380, 112, '5′', 'at sm') + T(380, 156, '3′', 'at sm');
+  // リーディング鎖（下の鋳型 3′→5′ を読んで、フォークの方へ連続的に）
+  if (s >= 1) {
+    const end = s === 1 ? 60 + 20 * u : fx - 20;
+    o += Rr(30, 180, 12, 4, 'primer', 1);
+    if (s >= 2) o += L(42, 182, end, 182, 'newst') + Cc(end, 182, 6, 'pol');
+    o += T(30, 202, s >= 2 ? 'リーディング鎖（連続）→' : 'プライマー', 'at sm', 'start');
+  }
+  // ラギング鎖（上の鋳型。フォークから離れる向きに岡崎フラグメント）
+  if (s >= 3) {
+    const nf = s === 3 ? 1 + Math.floor(u * 2.99) : 3;
+    for (let k = 0; k < nf; k++) {
+      const x0 = 40 + k * 40, len = (s === 3 && k === nf - 1) ? 30 * u : 30;
+      const primer = s < 4 || (s === 4 && u < 0.5 && k === 0);
+      if (primer || s < 4) o += Rr(x0 + 26, 76, 8, 4, 'primer', 1);
+      o += L(x0 + 26, 78, x0 + 26 - len, 78, 'newst');
+      if (s >= 5 && k > 0) o += op(1 - u * 0.0, Cc(x0 + 32, 78, 3.5, s === 5 ? 'lig' : 'newst'));
+    }
+    if (s === 3) o += Cc(40 + (nf - 1) * 40 + 26 - 30 * u, 78, 6, 'pol');
+    o += T(30, 62, '← ラギング鎖（岡崎フラグメント）', 'at sm', 'start');
+  }
+  if (s >= 1 && s <= 3) o += T(fx - 30, 100, 'プライマーゼ', 'at sm');
+  if (s === 4) o += T(200, 232, 'RNA プライマーを除去し DNA に置き換える', 'at');
+  if (s === 5) o += T(200, 232, 'DNA リガーゼが切れ目をつなぐ', 'at');
+  return o;
+}
+function transcription(s, u) {
+  let o = ladder(20, 380, 110, 130, 'st1', 'st2');
+  o += Rr(70, 104, 40, 32, 'prom', 4) + T(90, 98, 'プロモーター', 'at sm');
+  const px = s === 0 ? lerp(-40, 90, ease(u)) : s === 1 ? 90 : s === 2 ? lerp(110, 300, u) : lerp(300, 330, u);
+  const bub = s >= 1 ? (s === 1 ? ease(u) : 1) : 0;
+  if (bub) o += Rr(px - 18, 108, 36, 24, 'bubble', 10);
+  o += op(s === 3 ? 1 - u : 1, `<ellipse cx="${f1(px)}" cy="${s === 3 ? f1(120 - 50 * u) : 120}" rx="30" ry="22" class="enz"/>` + T(px, s === 3 ? 124 - 50 * u : 124, 'RNA pol', 'at sm'));
+  if (s >= 2) {
+    const len = s === 2 ? (px - 110) : 190;
+    const y0 = s === 3 ? 170 + 20 * u : 160;
+    o += P(`M${f1(Math.max(110, px - 10))} 128 Q${f1(px - 20)} ${y0} ${f1(Math.max(110, px - 10 - len))} ${y0}`, 'rna');
+    o += T(150, y0 + 18, 'RNA（5′→3′ に伸びる）', 'at sm');
+  }
+  if (s === 0) o += T(200, 220, 'シグマ因子（原核）・基本転写因子（真核）がプロモーターを認識させる', 'at');
+  if (s === 3) o += Rr(320, 104, 24, 32, 'term', 4) + T(332, 98, 'ターミネーター', 'at sm');
+  o += T(14, 104, '5′', 'at sm') + T(14, 146, '3′', 'at sm');
+  return o;
+}
+function splicing(s, u) {
+  let o = '';
+  const y = 120;
+  const ex = (x, w, k) => Rr(x, y - 9, w, 18, `exon e${k}`, 3);
+  if (s <= 1) {
+    o += Cc(28, y, 9, 'cap') + T(28, y + 26, 'キャップ', 'at sm') + ex(40, 90, 1) + L(130, y, 270, y, 'intron') + ex(270, 90, 2) + T(372, y + 4, 'AAAA', 'at sm', 'start');
+    o += T(85, y - 16, 'エキソン1', 'at sm') + T(315, y - 16, 'エキソン2', 'at sm') + T(200, y - 10, 'イントロン', 'at sm');
+    o += T(136, y + 24, 'GU', 'at sm') + T(240, y + 24, 'A', 'at sm') + T(262, y + 24, 'AG', 'at sm');
+    if (s === 1) o += op(ease(u), Cc(136, y - 26, 12, 'snrnp') + T(136, y - 22, 'U1', 'at sm') + Cc(240, y - 26, 12, 'snrnp') + T(240, y - 22, 'U2', 'at sm'));
+  } else if (s === 2) {
+    // 分岐点の A が 5′ スプライス部位を攻撃 → ラリアット
+    o += Cc(28, y, 9, 'cap') + ex(40, 90, 1) + ex(270, 90, 2) + T(372, y + 4, 'AAAA', 'at sm', 'start');
+    const k = ease(u);
+    o += P(`M130 ${y} C${f1(150 - 10 * k)} ${f1(y - 60 * k)} ${f1(240)} ${f1(y - 60 * k)} 240 ${y} L270 ${y}`, 'intron');
+    o += T(190, y - 54, 'ラリアット（投げ縄）', 'at sm');
+  } else if (s === 3) {
+    const k = ease(u);
+    o += Cc(28 + 70 * k, y, 9, 'cap') + ex(40 + 70 * k, 90, 1) + ex(270 - 70 * k, 90, 2) + T(372 - 70 * k, y + 4, 'AAAA', 'at sm', 'start');
+    o += op(1 - k, P(`M190 ${y - 20} m-30 0a30 22 0 1 0 60 0a30 22 0 1 0 -60 0`, 'intron'));
+    o += T(200, y + 50, 'エキソンどうしが連結される', 'at');
+  } else {
+    const k = ease(u);
+    o += P('M0 60H400', 'nucenv') + T(12, 52, '核', 'at sm', 'start') + T(12, 76, '細胞質', 'at sm', 'start');
+    const yy = lerp(150, 30, k);
+    o += Cc(110, yy, 9, 'cap') + Rr(122, yy - 9, 80, 18, 'exon e1', 3) + Rr(202, yy - 9, 80, 18, 'exon e2', 3) + T(286, yy + 4, 'AAAA', 'at sm', 'start');
+    o += Rr(190, 54, 20, 12, 'pore', 2);
+  }
+  return o;
+}
+function translation(s, u) {
+  let o = L(10, 170, 390, 170, 'rna') + T(12, 186, "5′", 'at sm', 'start') + T(388, 186, "3′", 'at sm', 'end');
+  const cod = ['AUG', 'GCU', 'UUC', 'GGA', 'UAA'];
+  const step = s <= 1 ? 0 : s === 2 ? 0 : s === 3 ? u : s === 4 ? 1 + u : 3;
+  const rx = 150 + step * 42;
+  cod.forEach((c, i) => { o += T(130 + i * 42, 184, c, 'at mono'); });
+  o += op(s === 5 ? 1 - u * 0.6 : 1, `<ellipse cx="${f1(rx + 20)}" cy="140" rx="64" ry="40" class="ribo"/><ellipse cx="${f1(rx + 20)}" cy="176" rx="60" ry="14" class="ribo2"/>` +
+    T(rx - 22, 124, 'E', 'at sm') + T(rx + 20, 124, 'P', 'at sm') + T(rx + 62, 124, 'A', 'at sm'));
+  const trna = (x, y, aa, col = 't1') => `${Rr(x - 8, y, 16, 30, 'trna ' + col, 4)}${Cc(x, y - 8, 9, 'aa ' + col)}${T(x, y - 5, aa, 'at sm')}`;
+  if (s === 0) o += trna(rx + 20, lerp(60, 132, ease(u)), 'M') + T(200, 236, '開始 tRNA（Met）が開始コドン AUG と対合し、大サブユニットが結合', 'at');
+  if (s >= 1) {
+    const peptide = s <= 2 ? (s === 2 && u > 0.5 ? 2 : 1) : s === 3 ? 2 : s === 4 ? 2 + Math.floor(u * 1.99) : 4;
+    const ax = rx + 62;
+    if (s === 1) o += trna(ax, lerp(40, 132, ease(u)), 'A', 't2') + T(200, 236, 'アミノアシル tRNA（EF-Tu・GTP と結合）が A 部位のコドンに入る', 'at');
+    if (s === 2) { o += trna(rx + 20, 132, '', 't1') + trna(ax, 132, '', 't2'); o += T(200, 236, 'ペプチド転移：P 部位のペプチドが A 部位のアミノ酸へ移る（触媒は rRNA）', 'at'); }
+    if (s >= 3 && s <= 4) o += trna(rx + 20, 132, '', 't2') + T(200, 236, s === 3 ? 'トランスロケーション：リボソームが 1 コドン進む（EF-G・GTP）' : '伸長の繰り返し：1 サイクルで 1 アミノ酸', 'at');
+    // ペプチド鎖
+    let px = (s >= 3 ? rx + 20 : s === 2 && u > 0.5 ? ax : rx + 20), py = 116;
+    for (let k = 0; k < peptide; k++) { o += Cc(px - k * 14, py - 18 - k * 8, 7, `aa p${k % 3}`); }
+    if (s === 5) o += Rr(ax - 10, 120, 20, 22, 'rf', 4) + T(ax, 112, '解離因子', 'at sm') + T(200, 236, '終止コドン（UAA）に解離因子が結合し、ペプチドが放出される', 'at');
+  }
+  return o;
+}
+function folding(s, u) {
+  let o = '';
+  const n = 12;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n;
+    const ext = [30 + i * 30, 130 + 10 * Math.sin(i)];
+    const glob = [200 + 55 * Math.cos(a * 2 * Math.PI), 130 + 45 * Math.sin(a * 2 * Math.PI)];
+    const nat = [200 + 38 * Math.cos(a * 4.2 + 0.3), 130 + 34 * Math.sin(a * 3.1)];
+    const k = s === 0 ? 0 : s === 1 ? ease(u) : 1;
+    const k2 = s >= 2 ? (s === 2 ? ease(u) : 1) : 0;
+    const p1 = [lerp(ext[0], glob[0], k), lerp(ext[1], glob[1], k)];
+    pts.push([lerp(p1[0], nat[0], k2), lerp(p1[1], nat[1], k2)]);
+  }
+  o += P('M' + pts.map(p => `${f1(p[0])} ${f1(p[1])}`).join('L'), 'chain');
+  pts.forEach((p, i) => { o += Cc(p[0], p[1], 8, i % 3 === 0 ? 'hyd' : 'pol2'); });
+  if (s === 0) o += T(200, 220, '伸びたポリペプチド（● 疎水性の残基）', 'at');
+  if (s === 1) o += T(200, 220, '疎水性崩壊：疎水性残基が内側に集まる（モルテングロビュール）', 'at');
+  if (s === 2) o += T(200, 220, '天然構造：自由エネルギーの低い唯一の構造へ', 'at');
+  if (s === 3) { o += op(ease(u), `<path d="M120 60a80 80 0 0 1 160 0v40h-160z" class="chap"/>` + T(200, 52, 'シャペロン（Hsp70・シャペロニン）', 'at sm')) + T(200, 220, '混み合った細胞内では、シャペロンが凝集を防ぎ折りたたみを助ける', 'at'); }
+  return o;
+}
+// ---------------------------------------------------------------- 細胞
+function chrom(x, y, len, ang, two, cls) {
+  const g = two ? 4 : 0;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})">${Rr(-g - 3, -len / 2, 6, len, cls, 3)}${two ? Rr(g - 3, -len / 2, 6, len, cls, 3) : ''}<circle r="${two ? 5 : 3.5}" class="cen"/></g>`;
+}
+function cellOutline(cx, cy, rx, ry, pinch = 0) {
+  const pts = [];
+  for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; let x = rx * Math.cos(a), y = ry * Math.sin(a); y *= 1 - pinch * Math.exp(-(x * x) / (2 * (rx * 0.18) ** 2)); pts.push(`${f1(cx + x)} ${f1(cy + y)}`); }
+  return `<path d="M${pts.join('L')}Z" class="cell"/>`;
+}
+const DNAQ = [1, 1, 2, 2, 2, 2, 1];   // 段階の終わりの細胞あたり DNA 量（G₁ = 1）
+function mitosis(s, u) {
+  let o = '';
+  const cx = 150, cy = 120;
+  const pinch = s === 6 ? ease(u) * 0.95 : 0;
+  o += cellOutline(cx, cy, 120, 85, pinch);
+  const nuc = s <= 2 ? 1 : s === 3 ? 1 - u : s === 6 ? u : 0;
+  const cols = ['cA', 'cB'];
+  if (s <= 2) {
+    o += op(1, `<ellipse cx="${cx}" cy="${cy}" rx="52" ry="42" class="nuc"/>`);
+    for (let k = 0; k < 4; k++) o += P(`M${cx - 30 + k * 16} ${cy - 20} q10 15 0 30 t5 20`, `chromatin ${cols[k % 2]}`) + (s >= 1 && (s > 1 || u > 0.5) ? P(`M${cx - 26 + k * 16} ${cy - 20} q10 15 0 30 t5 20`, `chromatin ${cols[k % 2]}`) : '');
+    if (s === 1) o += T(cx, cy + 70, 'S 期：DNA の複製', 'at');
+  } else {
+    if (nuc > 0) o += op(nuc, `<ellipse cx="${cx}" cy="${cy}" rx="52" ry="42" class="nuc"/>`);
+    // 紡錘体の極
+    const pole = 95;
+    if (s >= 3) { o += Cc(cx - pole, cy, 5, 'cent') + Cc(cx + pole, cy, 5, 'cent'); }
+    const sets = [[-1, 0], [1, 0], [-1, 1], [1, 1]];
+    sets.forEach(([side, k], i) => {
+      const col = cols[k];
+      const yy = cy - 30 + i * 20;
+      let x, two = true;
+      if (s === 3) x = cx - 20 + i * 12 + side * 6 * (1 - u);
+      else if (s === 4) x = lerp(cx - 20 + i * 12, cx, ease(u));
+      else { two = false; }
+      if (two) { o += chrom(x, s === 4 ? lerp(yy, cy - 30 + i * 20, ease(u)) : yy, 26, 0, true, col); if (s === 4) o += L(cx - pole, cy, x - 4, yy, 'spindle') + L(cx + pole, cy, x + 4, yy, 'spindle'); }
+      else {
+        const sep = s === 5 ? ease(u) : 1;
+        const xl = lerp(cx - 4, cx - pole + 20, sep), xr = lerp(cx + 4, cx + pole - 20, sep);
+        o += chrom(xl, yy, 24, 0, false, col) + chrom(xr, yy, 24, 0, false, col);
+        if (s === 5) o += L(cx - pole, cy, xl, yy, 'spindle') + L(cx + pole, cy, xr, yy, 'spindle');
+        if (s === 6) o += op(nuc, `<ellipse cx="${f1(cx - pole + 20)}" cy="${cy}" rx="34" ry="44" class="nuc"/><ellipse cx="${f1(cx + pole - 20)}" cy="${cy}" rx="34" ry="44" class="nuc"/>`);
+      }
+    });
+  }
+  // DNA 量のグラフ（右）
+  o += stepGraph(296, 60, 96, 110, DNAQ.length, s, u, (t) => { const i = Math.min(DNAQ.length - 1, Math.floor(t)); const prev = i ? DNAQ[i - 1] : 1; const v = DNAQ[i]; const fr = t - i; return i === 1 ? lerp(1, 2, fr) : i === 6 ? (fr < 0.6 ? 2 : 1) : (fr < 0.5 ? prev : v); }, [0, 1, 2], '細胞あたりの DNA 量');
+  return o;
+}
+function meiosis(s, u) {
+  let o = '';
+  const cx = 150, cy = 120;
+  if (s <= 3) {
+    o += cellOutline(cx, cy, 110, 80, s === 3 ? ease(u) * 0.9 : 0);
+    const cross = s >= 1 ? (s === 1 ? ease(u) : 1) : 0;
+    // 相同染色体（父由来 cA・母由来 cB）
+    const pairs = [[cy - 22, 30], [cy + 22, 22]];
+    pairs.forEach(([y, len], k) => {
+      if (s === 0) { o += chrom(cx - 30 + k * 60, cy - 20, len, 20, u > 0.5, 'cA') + chrom(cx - 10 + k * 60, cy + 25, len, -20, u > 0.5, 'cB'); return; }
+      const xm = s === 1 ? cx - 30 + k * 60 : cx;
+      const yy = s === 1 ? cy + (k ? 20 : -20) : y;
+      const sep = s === 3 ? ease(u) * 60 : 0;
+      o += `<g transform="translate(${f1(xm - 10 - sep)} ${f1(yy)}) rotate(90)">${Rr(-7, -len / 2, 6, len, 'cA', 3)}${Rr(1, -len / 2, 6, len, 'cA', 3)}${cross > 0.5 ? Rr(1, len / 6, 6, len / 3, 'cB', 2) : ''}</g>`;
+      o += `<g transform="translate(${f1(xm + 10 + sep)} ${f1(yy)}) rotate(90)">${Rr(-7, -len / 2, 6, len, 'cB', 3)}${Rr(1, -len / 2, 6, len, 'cB', 3)}${cross > 0.5 ? Rr(-7, len / 6, 6, len / 3, 'cA', 2) : ''}</g>`;
+      if (s === 1 && k === 0) o += op(cross, P(`M${xm - 4} ${yy - 4}l8 8M${xm + 4} ${yy - 4}l-8 8`, 'xover'));
+    });
+    if (s === 1) o += T(cx, cy + 70, '対合した相同染色体（二価染色体）の間で乗換え', 'at');
+    if (s === 2) o += T(cx, cy + 70, '二価染色体が赤道面に並ぶ', 'at');
+    if (s === 3) o += T(cx, cy + 70, '相同染色体が両極へ分かれる（染色体数が半分に）', 'at');
+  } else {
+    // 第二分裂：2 つの細胞 → 4 つ
+    const cells = s === 6 ? [[80, 70], [80, 170], [220, 70], [220, 170]] : [[90, 120], [230, 120]];
+    if (s === 6) {
+      const tags = [['cA', 'cB'], ['cA', 'cA'], ['cB', 'cB'], ['cB', 'cA']];
+      cells.forEach(([x, y], i) => { o += cellOutline(x, y, 52, 40) + chrom(x - 12, y, 26, 0, false, tags[i][0]) + chrom(x + 12, y, 20, 0, false, tags[i][1]); });
+      o += T(150, 240, '4 個の配偶子（n）。乗換えで組合せが変わったものもある', 'at');
+    } else {
+      cells.forEach(([x, y], i) => {
+        o += cellOutline(x, y, 62, 70, s === 5 ? ease(u) * 0.9 : 0);
+        const sep = s === 5 ? ease(u) * 30 : 0;
+        [[y - 18, 30, i ? 'cB' : 'cA'], [y + 18, 22, i ? 'cA' : 'cB']].forEach(([yy, len, c]) => {
+          if (s === 4) o += chrom(x, yy, len, 90, true, c);
+          else o += chrom(x - 6 - sep, yy, len, 90, false, c) + chrom(x + 6 + sep, yy, len, 90, false, c);
+        });
+      });
+      o += T(160, 230, s === 4 ? '第二分裂中期（DNA は複製しない）' : '姉妹染色分体が分かれる', 'at');
+    }
+  }
+  const dq = [2, 2, 2, 1, 1, 0.5, 0.5];
+  o += stepGraph(296, 60, 96, 110, 7, s, u, (t) => { const i = Math.min(6, Math.floor(t)); const fr = t - i; if (i === 0) return lerp(1, 2, Math.min(1, fr * 2)); const prev = dq[i - 1]; return fr < 0.6 ? prev : dq[i]; }, [0, 1, 2], 'DNA 量（細胞あたり）');
+  return o;
+}
+function apoptosis(s, u) {
+  let o = '';
+  const cx = 160, cy = 125;
+  const shrink = s >= 3 ? (s === 3 ? ease(u) : 1) : 0;
+  if (s < 3) o += cellOutline(cx, cy, 110 - 15 * (s === 2 ? u : 0), 80 - 10 * (s === 2 ? u : 0));
+  if (s === 0) { o += Rr(20, 40, 20, 14, 'lig', 3) + A(42, 50, 70, 70) + T(110, 30, '死の受容体へのリガンド・DNA 損傷（p53）など', 'at sm') + `<ellipse cx="${cx}" cy="${cy}" rx="40" ry="32" class="nuc"/>` + `<ellipse cx="${cx + 60}" cy="${cy + 20}" rx="22" ry="12" class="mito"/>`; }
+  if (s === 1) {
+    o += `<ellipse cx="${cx}" cy="${cy}" rx="40" ry="32" class="nuc"/><ellipse cx="${cx + 60}" cy="${cy + 20}" rx="22" ry="12" class="mito"/>`;
+    for (let k = 0; k < 5; k++) o += Cc(cx + 60 + Math.cos(k) * 30 * ease(u), cy + 20 + Math.sin(k * 1.7) * 25 * ease(u), 3.5, 'cytc');
+    o += T(cx, cy + 100, 'Bax/Bak が外膜に孔をあけ、シトクロム c が出る', 'at');
+  }
+  if (s === 2) {
+    o += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(40 - 10 * u)}" ry="${f1(32 - 8 * u)}" class="nuc dense"/>`;
+    o += Rr(cx + 30, cy - 40, 30, 20, 'casp', 8) + T(cx + 45, cy - 26, 'カスパーゼ', 'at sm');
+    o += T(cx, cy + 100, 'アポトソーム → カスパーゼ 9 → 実行カスパーゼ 3 が活性化', 'at');
+  }
+  if (s >= 3) {
+    const n = 5;
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2, r = 30 + 30 * shrink;
+      o += Cc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 22 - 4 * shrink, 'cell') + Cc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 6, 'nuc dense');
+    }
+    if (s === 3) o += T(cx, cy + 100, '細胞が縮み、膜で包まれたアポトーシス小体に分かれる（DNA は断片化）', 'at');
+    if (s === 4) { o += op(ease(u), `<path d="M300 60c60 0 90 60 60 120s-80 60-100 20" class="phago"/>` + T(340, 50, 'マクロファージ', 'at sm')); o += T(cx, cy + 100, 'ホスファチジルセリンを目印に貪食される（炎症を起こさない）', 'at'); }
+  }
+  return o;
+}
+function endoexo(s, u) {
+  let o = memb(60);
+  o += T(8, 50, '細胞外', 'at sm', 'start') + T(8, 96, '細胞質', 'at sm', 'start');
+  if (s <= 3) {
+    const dent = s === 0 ? 0 : s === 1 ? ease(u) * 30 : 30;
+    const pinch = s >= 2 ? (s === 2 ? ease(u) : 1) : 0;
+    if (pinch < 1) o += P(`M70 76 C90 ${f1(76 + dent)} ${f1(130 - 20 * pinch)} ${f1(76 + dent * 1.4)} 110 ${f1(76 + dent * 1.4)}`, 'meml');
+    for (let k = 0; k < 3; k++) o += Rr(80 + k * 20, 52 + dent * 0.5, 8, 8, 'lig', 2);
+    if (s >= 1) for (let k = 0; k < 5; k++) o += op(s === 3 ? 1 - u : 1, Cc(78 + k * 12, 84 + dent, 4, 'clath'));
+    if (s >= 2) o += op(pinch, Cc(110, 100 + 40 * pinch + (s === 3 ? 30 * u : 0), 18, 'ves'));
+    if (s === 2) o += op(1 - pinch, Rr(98, 80, 24, 8, 'dyn', 3)) + T(150, 92, 'ダイナミンがくびり切る', 'at sm', 'start');
+    if (s === 3) o += `<ellipse cx="180" cy="190" rx="40" ry="26" class="endo"/>` + T(180, 228, '初期エンドソーム（受容体はリサイクル）', 'at sm');
+    if (s === 0) o += T(200, 160, '受容体がリガンドと結合し、膜の一か所に集まる', 'at');
+    if (s === 1) o += T(200, 160, 'クラスリンが集まり、被覆ピットがくぼむ', 'at');
+  } else {
+    o += `<path d="M260 230h100v-40h-100z" class="golgi"/>` + T(310, 248, 'ゴルジ体', 'at sm');
+    const k = s === 4 ? ease(u) : 1;
+    const vy = lerp(180, 96, k);
+    if (s === 4) o += Cc(310, vy, 16, 'ves') + Cc(306, vy - 2, 3, 'cargo') + Cc(314, vy + 3, 3, 'cargo') + T(200, 160, '分泌小胞が細胞膜へ運ばれる（微小管とモーター）', 'at');
+    if (s === 5) {
+      const open = ease(u);
+      o += P(`M${f1(294 - 10 * open)} 76 q16 ${f1(30 * (1 - open))} ${f1(32 + 20 * open)} 0`, 'meml');
+      for (let j = 0; j < 4; j++) o += Cc(304 + j * 6, lerp(84, 30 + j * 6, open), 3, 'cargo');
+      o += T(200, 160, 'SNARE が膜を融合させ、中身を細胞外へ放出（エキソサイトーシス）', 'at');
+    }
+  }
+  return o;
+}
+// ---------------------------------------------------------------- 生化学
+function enzyme(s, u) {
+  let o = '';
+  const ex = 150, ey = 120;
+  const fit = s >= 1 ? (s === 1 ? ease(u) : 1) : 0;
+  o += `<path d="M${ex - 60} ${ey + 40}V${ey - 30}h${f1(40 - 6 * fit)}l${f1(10 + 4 * fit)} 20h20l${f1(10 + 4 * fit)}-20h${f1(40 - 6 * fit)}v70z" class="enzb"/>` + T(ex, ey + 30, '酵素 E', 'at');
+  const sx = s === 0 ? lerp(ex - 10, ex, ease(u)) : ex, sy = s === 0 ? lerp(30, ey - 30, ease(u)) : ey - 30;
+  if (s <= 1) o += `<path d="M${f1(sx - 14)} ${f1(sy - 18)}h28l-6 18h-16z" class="sub"/>` + T(sx, sy - 24, '基質 S', 'at sm');
+  if (s === 2) o += `<path d="M${ex - 14} ${ey - 48}h12l-4 18h-4zM${ex + 2} ${ey - 48}h12l-4 18h-4z" class="prod"/>` + T(ex, ey - 56, '遷移状態を安定化 → EP', 'at sm');
+  if (s === 3) { const k = ease(u); o += `<path d="M${f1(ex - 14 - 50 * k)} ${f1(ey - 48 - 60 * k)}h12l-4 18h-4z" class="prod"/><path d="M${f1(ex + 2 + 50 * k)} ${f1(ey - 48 - 60 * k)}h12l-4 18h-4z" class="prod"/>` + T(ex, 20, '生成物 P が離れ、酵素は元に戻る', 'at sm'); }
+  // エネルギー図（右）：触媒なし（破線）と酵素あり
+  const gx = 270, gy = 50, gw = 120, gh = 140;
+  o += Rr(gx, gy, gw, gh, 'gbox', 4) + T(gx + 4, gy - 6, '自由エネルギー', 'at sm', 'start');
+  const curve = (h) => `M${gx + 6} ${gy + 90} C${gx + 40} ${gy + 90} ${gx + 50} ${gy + 90 - h} ${gx + 60} ${gy + 90 - h} S${gx + 80} ${gy + 110} ${gx + 114} ${gy + 110}`;
+  o += P(curve(80), 'gnone') + P(curve(40), 'gline');
+  const t = (s + u) / 4;
+  const px = gx + 6 + 108 * t;
+  o += Cc(px, gy + 90 - (t > 0.25 && t < 0.75 ? 40 * Math.sin((t - 0.25) / 0.5 * Math.PI) : 0) + (t > 0.75 ? 20 * (t - 0.75) / 0.25 : 0), 4, 'gdot');
+  o += T(gx + 60, gy + 128, '破線：酵素なし', 'at sm');
+  return o;
+}
+function atpsynthase(s, u) {
+  let o = memb(130, 0, 400, 20);
+  o += T(8, 120, '膜間腔（H⁺ が多い）', 'at sm', 'start') + T(8, 172, 'マトリックス', 'at sm', 'start');
+  const rot = (s + u) * 120;
+  // F₀：c リング（膜の中）・a サブユニット
+  o += `<g transform="translate(200 140)"><ellipse rx="44" ry="12" class="cring"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = (i * 45 + rot) * Math.PI / 180; return `<circle cx="${f1(Math.cos(a) * 40)}" cy="${f1(Math.sin(a) * 9)}" r="5" class="csub"/>`; }).join('')}</g>`;
+  o += Rr(248, 120, 18, 40, 'asub', 4) + T(276, 118, 'a', 'at sm', 'start');
+  // γ 軸（回転）
+  o += `<g transform="translate(200 175) rotate(${f1(Math.sin(rot * Math.PI / 180) * 12)})">${Rr(-4, -20, 8, 50, 'gamma', 3)}</g>`;
+  // F₁：α₃β₃（β の状態 O, L, T が順に変わる）
+  const states = ['O', 'L', 'T'];
+  for (let i = 0; i < 3; i++) {
+    const a = (i * 120 - 90) * Math.PI / 180, x = 200 + Math.cos(a) * 50, y = 215 + Math.sin(a) * 18;
+    const st = states[(i + s) % 3];
+    o += Cc(x, y, 18, `beta b-${st}`) + T(x, y + 4, `β${st}`, 'at sm');
+  }
+  // H⁺ の流れ
+  const k = (u * 3) % 1;
+  o += ion(258, lerp(100, 175, k), 'h');
+  if (s === 0) o += T(330, 60, 'H⁺ が a サブユニットを通って c リングに結合', 'at');
+  if (s === 1) o += T(330, 60, 'c リングと γ 軸が回転する', 'at');
+  if (s === 2) o += T(330, 60, 'β サブユニットが O→L→T と形を変える', 'at');
+  if (s === 3) o += T(330, 60, 'T で ADP + Pi → ATP。O で放出（1 回転 3 ATP）', 'at') + op(ease(u), Rr(270, 220, 40, 16, 'atp', 6) + T(290, 232, 'ATP', 'at sm'));
+  return o;
+}
+function etc(s, u) {
+  let o = memb(110, 0, 400, 26);
+  o += T(8, 100, '膜間腔', 'at sm', 'start') + T(8, 160, 'マトリックス', 'at sm', 'start');
+  const cx = [60, 140, 220, 300, 370];
+  const names = ['I', 'II', 'III', 'IV', 'ATP合成酵素'];
+  const pumps = [4, 0, 4, 2, 0];
+  names.forEach((n, i) => { o += Rr(cx[i] - 20, 98, 40, 50, i === 4 ? 'atps' : 'cx', 8) + T(cx[i], 128, n, 'at sm'); });
+  o += Cc(100, 130, 7, 'q') + T(100, 133, 'Q', 'at sm') + Cc(260, 96, 7, 'cytc') + T(260, 86, 'c', 'at sm');
+  const e = (x, y) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4" class="elec"/>`;
+  const k = ease(u);
+  if (s === 0) { o += T(60, 190, 'NADH → NAD⁺', 'at sm') + e(lerp(60, 100, k), lerp(170, 130, k)); }
+  if (s === 1) { o += T(140, 190, 'FADH₂（コハク酸）→ Q', 'at sm') + e(lerp(140, 100, k), lerp(170, 130, k)); }
+  if (s === 2) { o += e(lerp(100, 260, k), lerp(130, 96, k)); }
+  if (s === 3) { o += e(lerp(260, 300, k), lerp(96, 130, k)) + T(300, 190, '½O₂ + 2H⁺ → H₂O', 'at sm'); }
+  if (s < 4) { const i = [0, 1, 2, 3][s]; for (let j = 0; j < pumps[i]; j++) o += ion(cx[i] - 12 + j * 8, lerp(150, 72, k), 'h'); }
+  if (s === 4) { for (let j = 0; j < 3; j++) o += ion(370, lerp(70, 160, (k + j / 3) % 1), 'h'); o += Rr(350, 180, 40, 16, 'atp', 6) + T(370, 192, 'ATP', 'at sm'); }
+  const pumpedTot = [4, 4, 8, 10, 10][s];
+  o += T(200, 240, `NADH 1 つあたり、くみ出した H⁺ の合計：${pumpedTot}`, 'at');
+  return o;
+}
+// 代謝経路：一段ずつ進み、ATP・NADH の収支を数える。段階 i は 物質 i → 物質 i+1 の反応（酵素 rx[i]）
+const GLY = { nodes: ['グルコース', 'G6P', 'F6P', 'F1,6BP', 'GAP+DHAP', 'GAP ×2', '1,3-BPG ×2', '3-PG ×2', '2-PG ×2', 'PEP ×2', 'ピルビン酸 ×2'],
+  rx: [['ヘキソキナーゼ', { ATP: -1 }], ['ホスホグルコースイソメラーゼ', {}], ['ホスホフルクトキナーゼ-1（主な調節段階）', { ATP: -1 }], ['アルドラーゼ（C₆ → C₃ ×2）', {}],
+    ['トリオースリン酸イソメラーゼ（DHAP → GAP）', {}], ['GAP 脱水素酵素（酸化とリン酸化）', { NADH: 2 }], ['ホスホグリセリン酸キナーゼ（基質レベルのリン酸化）', { ATP: 2 }],
+    ['ホスホグリセリン酸ムターゼ', {}], ['エノラーゼ（脱水）', {}], ['ピルビン酸キナーゼ（基質レベルのリン酸化）', { ATP: 2 }]] };
+const TCA = { nodes: ['オキサロ酢酸', 'クエン酸', 'イソクエン酸', '2-オキソグルタル酸', 'スクシニルCoA', 'コハク酸', 'フマル酸', 'リンゴ酸'],
+  rx: [['クエン酸シンターゼ（＋アセチル CoA）', {}], ['アコニターゼ', {}], ['イソクエン酸脱水素酵素', { NADH: 1, CO2: 1 }], ['2-オキソグルタル酸脱水素酵素複合体', { NADH: 1, CO2: 1 }],
+    ['スクシニル CoA シンテターゼ', { 'GTP(ATP)': 1 }], ['コハク酸脱水素酵素（複合体 II）', { FADH2: 1 }], ['フマラーゼ', {}], ['リンゴ酸脱水素酵素', { NADH: 1 }]] };
+function pathway(P0, cycle) {
+  const N = P0.nodes.length;
+  const pos = (i) => cycle ? [200 + 112 * Math.cos(-Math.PI / 2 + i / N * 2 * Math.PI), 118 + 84 * Math.sin(-Math.PI / 2 + i / N * 2 * Math.PI)]
+    : (i < 6 ? [36 + i * 66, 46] : [366 - (i - 6) * 66, 140]);
+  return (s, u) => {
+    let o = '';
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pos(i), j = cycle ? (i + 1) % N : i + 1;
+      if (j < N && (cycle || i < N - 1)) { const [x2, y2] = pos(j); const dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy); o += A(x + dx / l * 34, y + dy / l * 14, x2 - dx / l * 34, y2 - dy / l * 14, i < s || (i === s && u > 0.5) ? 'aa on' : 'aa'); }
+    }
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pos(i);
+      const on = i === s || i === (cycle ? (s + 1) % N : s + 1), done = i <= s;
+      o += Rr(x - 32, y - 12, 64, 24, `met ${on ? 'on' : done ? 'done' : ''}`, 6) + T(x, y + 4, P0.nodes[i], 'at xs');
+    }
+    const [x1, y1] = pos(s), [x2, y2] = pos(cycle ? (s + 1) % N : s + 1);
+    o += Cc(lerp(x1, x2, ease(u)), lerp(y1, y2, ease(u)) - 16, 5, 'gdot');
+    const led = {};
+    for (let i = 0; i <= s; i++) for (const [k, v] of Object.entries(P0.rx[i][1])) led[k] = (led[k] || 0) + v;
+    o += T(200, cycle ? 236 : 196, `酵素：${P0.rx[s][0]}`, 'at');
+    o += T(200, cycle ? 120 : 222, `ここまでの収支（${cycle ? 'アセチル CoA' : 'グルコース'} 1 分子あたり）　${Object.entries(led).map(([k, v]) => `${k} ${v > 0 ? '+' : ''}${v}`).join('　') || '—'}`, 'at sm');
+    return o;
+  };
+}
+// ---------------------------------------------------------------- 神経
+function resting(s, u) {
+  let o = memb(110, 0, 400, 24);
+  o += T(8, 96, '細胞外：Na⁺ 多い', 'at sm', 'start') + T(8, 160, '細胞内：K⁺ 多い', 'at sm', 'start');
+  o += Rr(110, 104, 20, 36, 'kch', 6) + T(120, 160, 'K⁺ 漏洩チャネル', 'at sm');
+  for (let k = 0; k < 6; k++) o += ion(40 + k * 50, 70 + 8 * Math.sin(k), 'na');
+  for (let k = 0; k < 6; k++) o += ion(40 + k * 50, 180 + 6 * Math.cos(k), 'k');
+  if (s >= 0) { const k = s === 0 ? ease(u) : 1; o += ion(120, lerp(170, 80, k), 'k'); }
+  if (s >= 1) { const k = s === 1 ? ease(u) : 1; o += op(k, T(330, 96, '+ + + +', 'at plus') + T(330, 160, '− − − −', 'at minus')); o += T(200, 220, s === 1 ? '出ていく K⁺ を電位差が押し戻すところで釣り合う（E_K ≈ −90 mV）' : '', 'at'); }
+  if (s === 2) { o += Rr(250, 100, 36, 44, 'pump', 8) + T(268, 92, 'Na⁺/K⁺-ATPase', 'at sm'); const k = ease(u); o += ion(260, lerp(170, 70, k), 'na') + ion(276, lerp(70, 170, k), 'k') + T(200, 236, 'ATP 1 つで 3Na⁺ を外へ、2K⁺ を内へ：濃度差を保つ', 'at'); }
+  return o;
+}
+let AP = null;
+function apData() { if (!AP) AP = hhSim((t) => (t >= 1 && t < 2 ? 10 : 0), { tmax: 10, dt: 0.01, every: 2 }); return AP; }
+const AP_T = [0, 1.6, 2.6, 3.4, 5.2, 10];   // 段階の境目の時刻（ms）
+function action(s, u) {
+  const D = apData();
+  const t = lerp(AP_T[s], AP_T[s + 1], u);
+  const i = Math.min(D.t.length - 1, Math.round(t / (D.t[1] - D.t[0])));
+  const V = D.V[i], m = D.m[i], h = D.h[i], n = D.n[i];
+  let o = memb(70, 0, 250, 24);
+  o += T(8, 62, '細胞外', 'at sm', 'start') + T(8, 112, '細胞内', 'at sm', 'start');
+  // Na⁺ チャネル：活性化ゲート m³、不活性化ゲート h
+  const openNa = m ** 3, inact = 1 - h;
+  o += Rr(70, 64, 30, 36, 'nach', 6) + T(85, 58, 'Na⁺', 'at sm');
+  o += Rr(76 + 8 * openNa, 72, 18 - 16 * openNa, 6, 'gate', 2) + op(inact, Cc(85, 104, 7, 'ball'));
+  o += Rr(160, 64, 30, 36, 'kch', 6) + T(175, 58, 'K⁺', 'at sm');
+  o += Rr(166 + 8 * n ** 4, 84, 18 - 16 * n ** 4, 6, 'gate', 2);
+  if (openNa * h > 0.05) o += op(Math.min(1, openNa * h * 3), ion(85, 40 + 70 * ((t * 2) % 1), 'na'));
+  if (n ** 4 > 0.05) o += op(Math.min(1, n ** 4 * 3), ion(175, 110 - 70 * ((t * 2) % 1), 'k'));
+  o += T(130, 140, `V = ${V.toFixed(0)} mV　m³h = ${(openNa * h).toFixed(2)}　n⁴ = ${(n ** 4).toFixed(2)}`, 'at sm');
+  // グラフ（下）：V(t) を HH で計算したもの
+  const gx = 20, gy = 160, gw = 360, gh = 80;
+  const X = (tt) => gx + gw * tt / 10, Y = (v) => gy + gh - gh * (v + 90) / 140;
+  let d = '';
+  D.t.forEach((tt, k) => { d += (k ? 'L' : 'M') + f1(X(tt)) + ' ' + f1(Y(D.V[k])); });
+  o += Rr(gx, gy - 4, gw, gh + 8, 'gbox', 4) + L(gx, Y(0), gx + gw, Y(0), 'ggrid') + T(gx + 2, Y(0) - 3, '0 mV', 'at xs', 'start') + T(gx + 2, Y(-65) + 10, '−65', 'at xs', 'start');
+  o += P(d, 'gline') + L(X(t), gy - 4, X(t), gy + gh + 4, 'gcur') + Cc(X(t), Y(V), 4, 'gdot') + T(gx + gw - 2, gy - 8, 'ホジキン＝ハクスリー模型で計算（刺激 1〜2 ms）', 'at xs', 'end');
+  // 右：コンダクタンスの棒
+  const bx = 280;
+  o += T(bx + 40, 30, 'コンダクタンス', 'at sm') + Rr(bx, 120 - D.gNa[i] / 120 * 80, 30, D.gNa[i] / 120 * 80, 'barna', 2) + Rr(bx + 50, 120 - D.gK[i] / 40 * 80, 30, D.gK[i] / 40 * 80, 'bark', 2) + T(bx + 15, 134, 'g_Na', 'at xs') + T(bx + 65, 134, 'g_K', 'at xs');
+  return o;
+}
+function synaptic(s, u) {
+  let o = '';
+  o += P('M60 0V40C60 70 20 70 20 100C20 120 40 124 70 124H330C360 124 380 120 380 100C380 70 340 70 340 40V0', 'cell');
+  o += Rr(30, 160, 340, 80, 'cell', 6) + L(120, 160, 280, 160, 'psd');
+  o += T(200, 14, 'シナプス前終末', 'at sm') + T(200, 254, 'シナプス後細胞', 'at sm');
+  const ves = [[150, 92], [190, 84], [230, 94], [170, 108]];
+  o += Rr(100, 118, 12, 10, 'cach', 2) + Rr(290, 118, 12, 10, 'cach', 2);
+  [[150, 160], [180, 160], [220, 160], [250, 160]].forEach(([x, y]) => { o += Rr(x - 5, y - 8, 10, 14, s >= 3 ? 'rec on' : 'rec', 2); });
+  o += Rr(320, 116, 14, 12, 'trans', 3) + T(345, 112, '輸送体', 'at sm', 'start');
+  const k = ease(u);
+  if (s === 0) o += T(200, 54, '活動電位が終末に届く', 'at') + A(40, 20, 40, lerp(20, 80, k), 'aa on');
+  if (s >= 1) { for (let j = 0; j < 3; j++) o += op(s === 1 ? k : 1, ion(106 + (j - 1) * 12, s === 1 ? lerp(140, 100, k) : 100, 'ca')); }
+  ves.forEach(([x, y], j) => {
+    if (j === 0 && s >= 2) {
+      const yy = s === 2 ? lerp(y, 120, k) : 120;
+      o += P(`M${x - 12} ${yy}a12 10 0 0 0 24 0`, 'ves');
+      return;
+    }
+    o += Cc(x, y, 11, 'ves') + Cc(x - 3, y - 2, 2, 'nt') + Cc(x + 3, y + 3, 2, 'nt');
+  });
+  if (s >= 2) {
+    const sp = s === 2 ? k : 1;
+    for (let j = 0; j < 6; j++) {
+      let x = 150 + (j - 2.5) * 10 * sp, y = 124 + 30 * sp;
+      if (s >= 4) { const back = s === 4 ? k : 1; if (j >= 3) { x = lerp(x, 327, back); y = lerp(y, 122, back); } }
+      if (s === 5 && j < 3) { o += op(1 - k, Cc(x, y, 2.6, 'nt')) + op(k, Cc(x - 2, y, 1.6, 'nt') + Cc(x + 3, y + 1, 1.6, 'nt')); continue; }
+      o += Cc(x, y, 2.6, 'nt');
+    }
+  }
+  if (s === 1) o += T(200, 54, '電位依存性 Ca²⁺ チャネルが開き、Ca²⁺ が流入', 'at');
+  if (s === 2) o += T(200, 54, 'Ca²⁺ がシナプトタグミンに結合 → SNARE で開口放出', 'at');
+  if (s === 3) o += T(200, 54, '受容体に結合し、イオンが流れてシナプス後電位', 'at') + ion(180, lerp(150, 200, k), 'na');
+  if (s === 4) o += T(200, 54, '輸送体が伝達物質を回収（再取り込み）', 'at');
+  if (s === 5) o += T(200, 54, '酵素による分解（例：アセチルコリンエステラーゼ）', 'at');
+  return o;
+}
+// 段階ごとのグラフ（共通）
+function stepGraph(x0, y0, w, h, n, s, u, fn, ticks, label) {
+  const X = (t) => x0 + w * t / n, Y = (v) => y0 + h - h * (v - ticks[0]) / (ticks[ticks.length - 1] - ticks[0]);
+  let d = '';
+  for (let i = 0; i <= 120; i++) { const t = n * i / 120; d += (i ? 'L' : 'M') + f1(X(t)) + ' ' + f1(Y(fn(t))); }
+  const tc = s + u;
+  let o = Rr(x0, y0 - 4, w, h + 8, 'gbox', 4) + ticks.map(v => L(x0, Y(v), x0 + w, Y(v), 'ggrid') + T(x0 - 3, Y(v) + 3, v, 'at xs', 'end')).join('');
+  o += P(d, 'gline') + L(X(tc), y0 - 4, X(tc), y0 + h + 4, 'gcur') + Cc(X(tc), Y(fn(tc)), 3.5, 'gdot');
+  return o + T(x0, y0 - 10, label, 'at xs', 'start');
+}
+
+export const ANIMS = {
+  replication: { n: 6, draw: replication }, transcription: { n: 4, draw: transcription }, splicing: { n: 5, draw: splicing },
+  translation: { n: 6, draw: translation }, folding: { n: 4, draw: folding }, mitosis: { n: 7, draw: mitosis }, meiosis: { n: 7, draw: meiosis },
+  apoptosis: { n: 5, draw: apoptosis }, endoexo: { n: 6, draw: endoexo }, enzyme: { n: 4, draw: enzyme }, atpsynthase: { n: 4, draw: atpsynthase },
+  glycolysis: { n: GLY.rx.length, draw: pathway(GLY, false) }, tca: { n: TCA.rx.length, draw: pathway(TCA, true) }, etc: { n: 5, draw: etc },
+  resting: { n: 3, draw: resting }, action: { n: 5, draw: action }, synaptic: { n: 6, draw: synaptic },
+};
+export function frame(id, s, u) { return DEFS + ANIMS[id].draw(s, u); }

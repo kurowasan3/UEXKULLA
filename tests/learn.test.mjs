@@ -55,6 +55,19 @@ for (const d of L.diagrams) {
   for (const o of d.orders) ok(o.seq.every(id => d.parts.some(p => p.id === id)) && new Set(o.seq).size === o.seq.length, `図 ${d.id}：順序「${o.title}」の部位`);
 }
 
+// アニメーション：段階の数が描画と一致・すべての段階を NaN なしで描ける
+{
+  const { ANIMS, frame } = await import('../js/learn/animdraw.js');
+  for (const a of L.anims) {
+    ok(ANIMS[a.id] && ANIMS[a.id].n === a.stages.length, `アニメーション ${a.id}：段階の数（説明 ${a.stages.length}・描画 ${ANIMS[a.id]?.n}）`);
+    if (!ANIMS[a.id]) continue;
+    let bad = 0;
+    for (let s = 0; s < a.stages.length; s++) for (const u of [0, 0.25, 0.5, 0.75, 1]) if (/NaN|undefined|Infinity/.test(frame(a.id, s, u))) bad++;
+    ok(!bad, `アニメーション ${a.id}：NaN なしで描ける`);
+    ok(a.stages.every(s => s.name && s.text), `アニメーション ${a.id}：段階の名前と説明`);
+  }
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');
