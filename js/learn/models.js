@@ -191,10 +191,11 @@ export function ct(curve, thr) {
 // ΔΔCt 法：相対発現量 = 2^−ΔΔCt（効率 100% を仮定）
 export const ddct = ({ tgtT, refT, tgtC, refC }) => 2 ** -((tgtT - refT) - (tgtC - refC));
 // アガロースゲル電気泳動：移動距離（mm）≈ a − b log10(長さ)（範囲内でほぼ直線）。濃度が高いほど b が大きく小さい断片を分けやすい
-export function gelDistance(bp, { pct = 1.0, V = 100, minutes = 40, lenCm = 10 } = {}) {
-  const speed = V / lenCm * minutes / 40;     // 電場 × 時間の相対値
-  const a = 62 * speed, b = 22 * pct * speed;
-  return Math.max(2, a - b * Math.log10(bp) * (0.85 + 0.15 / pct));
+export function gelDistance(bp, { pct = 1.0, V = 100, minutes = 40 } = {}) {
+  // 半経験的：距離 ∝ (L0 − log10 bp)。濃度が高いほど傾きが大きく（小さい断片の分離がよく）、全体は遅くなる
+  const speed = (V / 100) * (minutes / 40) / pct ** 0.7;
+  const B = 18 * pct, L0 = 4.3 + 0.5 / pct;
+  return Math.min(110, Math.max(1, speed * B * (L0 - Math.log10(bp))));
 }
 
 // ---------------------------------------------------------------- 回帰とパラメータ推定
@@ -270,7 +271,12 @@ export function guess(kind, xs, ys) {
     case 'linear': { const r = linreg(xs, ys); return [r.a, r.b]; }
     case 'exp': return [Math.exp(lr.a), lr.b];
     case 'decay': return [Math.exp(lr.a), -lr.b];
-    case 'logistic': return [ymax * 1.05, Math.max(ys[0], ymax / 100), 4 / (Math.max(...xs) - Math.min(...xs) || 1)];
+    case 'logistic': {
+      // 早い時期（K/2 未満）の対数の傾きを r の初期値に
+      const early = xs.map((x, i) => [x, ys[i]]).filter(([, y]) => y > 0 && y < ymax / 2);
+      const r0 = early.length >= 2 ? linreg(early.map(p => p[0]), early.map(p => Math.log(p[1]))).b : 4 / (Math.max(...xs) - Math.min(...xs) || 1);
+      return [ymax * 1.05, Math.max(ys[0] > 0 ? ys[0] : ymax / 100, 1e-9), Math.max(1e-3, r0)];
+    }
     case 'mm': return [ymax * 1.2, xmid || 1];
     case 'hill': return [ymax * 1.05, xmid || 1, 2];
     default: return [1, 1];

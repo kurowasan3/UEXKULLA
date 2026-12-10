@@ -96,6 +96,44 @@ for (const d of L.diagrams) {
   }
 }
 
+// 実験：既定の条件で結果と解析が有限の値になる。予測の正解・考察の正解が選択肢の中
+{
+  const { LABS, rng } = await import('../js/learn/labs.js');
+  for (const lab of L.labs) {
+    const S = LABS[lab.sim];
+    ok(S, `実験 ${lab.id}：模型 ${lab.sim} がある`);
+    if (!S) continue;
+    const P = { ...Object.fromEntries(S.params.map(p => [p.k, p.v])), ...(lab.preset || {}) };
+    const d = S.run(P, rng(7));
+    ok(d.length >= 5 && d.every(r => r.slice(0, 2).every(v => v === null || typeof v === 'string' || Number.isFinite(v))), `実験 ${lab.id}：結果が有限の値`);
+    const a = S.analyze(d, P);
+    ok(a.rows.length && a.rows.every(r => r[1] !== undefined), `実験 ${lab.id}：解析`);
+    const pq = S.predict(P);
+    ok(pq.ans >= 0 && pq.ans < pq.opts.length && S.discuss.every(q => q.ans >= 0 && q.ans < q.opts.length), `実験 ${lab.id}：予測と考察の正解`);
+    ok(S.note && S.note.real, `実験 ${lab.id}：実際の実験との違いを書いている`);
+  }
+  // 解析が真の値を回復する（ばらつき 0）
+  const K = LABS.kinetics, d0 = K.run({ E: 5, inh: 0, I: 0, noise: 0 }, rng(1)), a0 = K.analyze(d0);
+  near(a0.fit.p[0], 10, 1e-3, '実験（酵素）：ばらつき 0 で Vmax = kcat·E を回復'); near(a0.fit.p[1], 1.5, 1e-3, '実験（酵素）：Km を回復');
+  const Q = LABS.pcr, dq = Q.run({ E: 100, thr: 10, noise: 0 }, rng(1)), slope = (dq[4][1] - dq[0][1]) / (2 - 6);
+  near(slope, -3.32, 0.05, '実験（qPCR）：効率 100% で傾き −3.32');
+  const G = LABS.gel, dg = G.run({ pct: 1, V: 100, min: 40 }, rng(3)), ag = G.analyze(dg);
+  ok(ag.est.every((v, i) => Math.abs(v / G.unknown[i] - 1) < 0.15), `実験（電気泳動）：検量線で試料の大きさを 15% 以内で推定（${ag.est.map(v => v.toFixed(0))}）`);
+}
+// データ解析：既定の模型で当てはめると、問いの正解と合う値になる
+{
+  const M = await import('../js/learn/models.js');
+  const D = Object.fromEntries(L.datasets.map(d => [d.id, d]));
+  const fitOf = (d, i, kind = d.fit, lx = false) => { const xs = d.series[i].pts.map(p => (lx ? Math.log10(p[0]) : p[0])), ys = d.series[i].pts.map(p => p[1]); return M.fitLM(M.FITS[kind].f, xs, ys, M.guess(kind, xs, ys)); };
+  const e0 = fitOf(D.enzyme, 0), e1 = fitOf(D.enzyme, 1);
+  ok(Math.abs(e1.p[0] / e0.p[0] - 1) < 0.1 && e1.p[1] > 2 * e0.p[1], `データ（酵素）：阻害剤で Km だけ大きい（競合阻害）Vmax ${e0.p[0].toFixed(2)}/${e1.p[0].toFixed(2)} Km ${e0.p[1].toFixed(2)}/${e1.p[1].toFixed(2)}`);
+  const gr = fitOf(D.growth, 0); ok(Math.abs(Math.LN2 / gr.p[2] * 60 - 60) < 15, `データ（増殖）：倍加時間が約 60 分（${(Math.LN2 / gr.p[2] * 60).toFixed(0)} 分）`);
+  const qp = fitOf(D.qpcr, 0); near((10 ** (-1 / qp.p[1]) - 1) * 100, 97, 2, 'データ（qPCR）：効率 約 97%');
+  const hi = D.membrane.series[0].pts.filter(p => p[0] >= 20), lr = M.linreg(hi.map(p => Math.log10(p[0])), hi.map(p => p[1]));
+  near(lr.b, 60, 5, 'データ（膜電位）：高 K⁺ 側の傾き 約 60 mV/10 倍');
+  const po = fitOf(D.population, 0); near(po.p[0], 385, 15, 'データ（個体群）：K ≈ 385');
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');

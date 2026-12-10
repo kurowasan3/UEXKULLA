@@ -1,0 +1,16 @@
+{"schema": "uexkulla.labs/1", "note": "実験シミュレーター。sim は js/learn/labs.js の模型。preset は条件の初期値", "labs": [
+ {"id": "enzyme-kinetics", "title": "酵素反応速度の測定（基質濃度と初速度）", "sim": "kinetics", "concepts": ["enzyme-kinetics", "enzyme-inhibition"], "sources": ["mm1913", "openstax-bio2e"],
+  "purpose": "基質濃度を変えて初速度を測り、Vmax と Km を求める。阻害剤を加えて阻害の型を見分ける。", "method": "一定量の酵素に 7 段階の基質濃度を加え、生成物の吸光度の初めの傾きから初速度 v₀ を求める。非線形回帰と両逆数プロットで Vmax・Km を推定して比べる。"},
+ {"id": "enzyme-ph", "title": "pH と酵素活性", "sim": "ph", "concepts": ["enzyme-env", "acid-base"], "sources": ["openstax-bio2e"],
+  "purpose": "pH を変えて酵素活性を測り、最適 pH と、活性に関わる残基の電離の関係を考える。", "method": "同じイオン強度の緩衝液で pH 3〜11 をつくり、基質を飽和させた条件で活性を測る。"},
+ {"id": "enzyme-temp", "title": "温度と酵素活性", "sim": "temp", "concepts": ["enzyme-env", "free-energy"], "sources": ["daniel2010", "openstax-bio2e"],
+  "purpose": "温度を変えて活性を測り、反応の加速（アレニウスの式）と熱変性の兼ね合いで最適温度が決まることを確かめる。", "method": "5〜80 ℃ で一定時間反応させて生成物を測る。低温側のアレニウスプロットから活性化エネルギーを求める。"},
+ {"id": "gel", "title": "アガロースゲル電気泳動", "sim": "gel", "concepts": ["electrophoresis"], "sources": ["openstax-bio2e"],
+  "purpose": "大きさのわかった DNA マーカーで検量線をつくり、試料の DNA 断片の大きさを推定する。", "method": "マーカーと試料を泳動し、ウェルからバンドまでの距離を測る。log₁₀(大きさ) と距離の直線回帰を検量線にする。"},
+ {"id": "qpcr", "title": "定量 PCR の検量線と増幅効率", "sim": "pcr", "concepts": ["pcr"], "sources": ["pcr-livak", "openstax-bio2e"],
+  "purpose": "10 倍ずつ薄めた鋳型の Ct から検量線をつくり、増幅効率を求める。", "method": "10⁶〜10² コピーの鋳型を 45 サイクル増幅し、蛍光が閾値を超えるサイクル Ct を読む。Ct と log₁₀(コピー数) の直線の傾きから効率 E = 10^(−1/傾き) − 1。"},
+ {"id": "patch-clamp", "title": "パッチクランプ（電位固定）", "sim": "patch", "concepts": ["ion-channel", "action-potential"], "sources": ["hh1952", "openstax-bio2e"], "preset": {"mode": 0},
+  "purpose": "膜電位を段階的に固定してイオン電流を測り、Na⁺ 電流と K⁺ 電流を阻害剤で見分け、電流–電位（I–V）関係を描く。", "method": "保持電位 −65 mV から −80〜+60 mV に跳ばし、電流を記録する。TTX（Na⁺ チャネル阻害）と TEA（K⁺ チャネル阻害）を加えて比べる。"},
+ {"id": "resting-potential", "title": "静止膜電位と細胞外 K⁺", "sim": "patch", "concepts": ["resting-potential", "transport"], "sources": ["ghk", "openstax-bio2e"], "preset": {"mode": 1},
+  "purpose": "細胞外の K⁺ 濃度を変えて静止膜電位を測り、ネルンストの式・GHK の式と比べる。", "method": "微小電極（または全細胞記録の電流固定）で、細胞外 K⁺ を 2〜100 mM に変えたときの静止膜電位を測る。"}
+]}

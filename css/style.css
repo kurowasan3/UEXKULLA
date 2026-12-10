@@ -1271,3 +1271,10 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .law-mini { display: block; margin-top: 4px; overflow: hidden; color: var(--ink-2); }
 .lr-slider .katex { font-size: 1em; }
 .law-vars th:nth-child(2), .law-vars td:nth-child(2) { text-align: left; }
+/* 学ぶの実験・データ解析 */
+.gelbox { max-width: 220px; margin: 6px auto; } .gelsvg { display: block; width: 100%; height: auto; }
+.gelsvg .gbg { fill: #1d2a33; } .gelsvg .well { fill: #0d151b; } .gelsvg .band { fill: #f6f0a8; } .gelsvg .gl { fill: var(--ink-2); font-size: 10px; text-anchor: middle; }
+.dg-fopt.on { border-color: var(--key); background: var(--key-soft); } .dg-fopt.okb { border-color: var(--good); background: var(--good-soft); } .dg-fopt.ngb { border-color: var(--bad); background: var(--bad-soft); }
+.lab-q { margin: 10px 0 14px; } .lab-q p { margin: 4px 0; }
+.dshort { width: 120px; min-height: 36px; padding: 4px 8px; }
+.lr-card + .lr-card { margin-top: 10px; }
