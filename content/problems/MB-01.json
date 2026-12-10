@@ -1,5 +1,61 @@
 [
  {
+  "id": "MB-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "核酸の塩基の構造",
+  "topic": "核酸の塩基の構造",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 次のうちプリン塩基をすべて選べ．\n\\item チミン（図）の分子式を答えよ．[[図:st-thymine-q]]\n\\item グアニンとシトシンの塩基対の間の水素結合の数を答えよ．\n\\item RNA でチミンの代わりに使われる塩基を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) アデニン，グアニン (2) $\\mathrm{C_5H_6N_2O_2}$ (3) $3$ (4) ウラシル"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 六員環と五員環が縮合した 2 環の\\textbf{アデニンとグアニン}がプリン塩基．1 環のシトシン・チミン・ウラシルはピリミジン塩基．\n\n(2) $\\boldsymbol{\\mathrm{C_5H_6N_2O_2}}$．\n\n(3) G–C は \\textbf{3 本}，A–T は 2 本．GC 含量の高い DNA ほど融解温度が高い．\n\n(4) \\textbf{ウラシル}．チミンはウラシルの 5 位にメチル基が付いたもの．シトシンの脱アミノでできるウラシルを DNA の中で見つけて直せるのは，DNA が T を使っているおかげと考えられている．"
+   }
+  ],
+  "idea": {
+   "tex": "プリンは 2 環，ピリミジンは 1 環．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 複数選択{ [[図:st-adenine]] | [[図:st-guanine]] | [[図:st-cytosine]] | [[図:st-uracil]] }=1,2\n(2) 化学式{ C5H6N2O2 }\n(3) 3\n(4) 語句{ ウラシル / U }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "塩基",
+   "プリン",
+   "ピリミジン",
+   "水素結合",
+   "構造式",
+   "一問一答",
+   "選択",
+   "化学式",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "MB-01-001",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -37,6 +93,58 @@
   ],
   "provenance": {
    "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "MB-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-01",
+  "level": 1,
+  "minutes": 12,
+  "theme": "DNA 合成とピロリン酸",
+  "topic": "DNA 合成とピロリン酸",
+  "statement": {
+   "tex": "DNA ポリメラーゼは，伸びている鎖の 3′ 末端に dNTP を付け加え，ピロリン酸（PPi）を放出する．\n\\begin{enumerate}\n\\item ピロリン酸 $\\mathrm{H_4P_2O_7}$ が加水分解されて 2 分子のリン酸 $\\mathrm{H_3PO_4}$ になる反応式を書け．\n\\item 放出された PPi がすぐに加水分解されることの意味を選べ．\n\\item DNA 鎖が 5′→3′ の向きにしか伸びない理由を選べ．\n\\item 大腸菌のゲノム（$4.6\\times10^6$ 塩基対）は 1 か所の複製起点から両方向に複製される．フォーク 1 つの速さを 1000 塩基/秒とすると，複製にかかる時間（分）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{H_4P_2O_7+H_2O\\to2H_3PO_4}$ (2) 逆反応を防ぎ重合を不可逆にする (3) 伸びる鎖の 3′-OH が，入ってくる dNTP の α リン酸を攻撃するから (4) $38$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\mathrm{H_4P_2O_7+H_2O\\longrightarrow2H_3PO_4}}$．\n\n(2) 重合の反応だけでは自由エネルギー変化が小さく，PPi が溜まると逆反応（ピロリン酸分解）も起こる．PPi を加水分解して取り除くと，\\textbf{全体が大きく負の $\\Delta G$ になり，重合が事実上不可逆}になる．\n\n(3) 結合をつくるエネルギーは\\textbf{入ってくる dNTP の三リン酸}がもつ．鎖の 3′-OH がその α リン酸を攻撃するので，鎖は 3′ 側にしか伸びない．逆向きに伸びる仕組みだと，校正で末端を切り取ったあとに伸ばすエネルギーが残らない．\n\n(4) 片方のフォークが $2.3\\times10^6$ 塩基を担当するので，$2.3\\times10^6/1000=2300$ 秒 $\\approx\\boldsymbol{38}$ 分．"
+   }
+  ],
+  "idea": {
+   "tex": "重合のエネルギーは「入ってくる側」がもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式{ H4P2O7 + H2O -> 2H3PO4 / PPi + H2O -> 2Pi }\n(2) 選択{ 逆反応を防ぎ，重合を不可逆にする | DNA ポリメラーゼを活性化する | 新しい dNTP の原料になる | 細胞内の pH を保つ }\n(3) 選択{ 伸びる鎖の 3′-OH が，入ってくる dNTP の α リン酸を攻撃するから | 鋳型鎖が 3′→5′ にしか読めないから | プライマーが 5′ 末端にしか付かないから | ヘリカーゼが一方向にしか進まないから }\n(4) ≈38 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "DNA複製",
+   "DNAポリメラーゼ",
+   "ピロリン酸",
+   "反応式",
+   "選択",
+   "化学式",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
   },
   "quality": {
    "status": "published",

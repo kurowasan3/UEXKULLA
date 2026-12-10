@@ -1,5 +1,60 @@
 [
  {
+  "id": "MI-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MI-01",
+  "level": 0,
+  "minutes": 12,
+  "theme": "増殖曲線とアルコール発酵",
+  "topic": "増殖曲線とアルコール発酵",
+  "statement": {
+   "tex": "図は，酵母を新しい培地に移してからの生菌数の変化である．\n[[図:growth-curve]]\n\\begin{enumerate}\n\\item 細胞が一定の速さで分裂している時期（対数増殖期）を A〜D から選べ．\n\\item B の時期の世代時間（分）を有効数字2桁で求めよ．\n\\item 酸素がないとき，酵母はアルコール発酵を行う．アルコール発酵の反応式を書け．\n\\item グルコース 1.0 mol から，エタノールは何 g できるか．有効数字2桁で答えよ（エタノールの分子量 46）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) B (2) $30$ (3) $\\mathrm{C_6H_{12}O_6\\to2C_2H_5OH+2CO_2}$ (4) $92$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 縦軸が対数なので，一定の速さで増える時期は\\textbf{直線（B）}．A は誘導期，C は定常期，D は死滅期．\n\n(2) 200 分間で $10^6\\to10^8$（100 倍）．$\\log_2100=6.64$ 世代なので，$200/6.64=\\boldsymbol{30}$ 分．\n\n(3) $\\boldsymbol{\\mathrm{C_6H_{12}O_6\\longrightarrow2C_2H_5OH+2CO_2}}$．ピルビン酸を脱炭酸してできたアセトアルデヒドを NADH で還元し，$\\mathrm{NAD^+}$ を再生する．\n\n(4) $2\\times46=\\boldsymbol{92}$ g．"
+   }
+  ],
+  "idea": {
+   "tex": "対数目盛のグラフでは，指数関数的な増加が直線になる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ B | A | C | D }\n(2) ≈30 (3%)\n(3) 反応式{ C6H12O6 -> 2C2H5OH + 2CO2 / C6H12O6 -> 2C2H6O + 2CO2 }\n(4) ≈92 (2%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "増殖曲線",
+   "世代時間",
+   "アルコール発酵",
+   "反応式",
+   "グラフの読み取り",
+   "選択",
+   "化学式",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "MI-01-001",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -1,5 +1,58 @@
 [
  {
+  "id": "IM-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "IM-02",
+  "level": 0,
+  "minutes": 8,
+  "theme": "抗体の構造",
+  "topic": "抗体の構造",
+  "statement": {
+   "tex": "図は IgG 抗体の模式図である（太い線が重鎖，細い線が軽鎖）．\n[[図:antibody-igg]]\n\\begin{enumerate}\n\\item 抗原と結合する部位を A〜D から選べ．\n\\item マクロファージなどの受容体に結合し，抗体のはたらき方（エフェクター機能）を決める部分を A〜D から選べ．\n\\item IgG 1 分子がもつ抗原結合部位の数を答えよ．\n\\item IgG と同じ単位が 5 つ集まった IgM 1 分子がもつ抗原結合部位の数を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) A (2) C (3) $2$ (4) $10$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 重鎖と軽鎖の先端の\\textbf{可変部（A）}が抗原と結合する．アミノ酸配列が抗体ごとに大きく異なる部分．\n\n(2) 幹の部分の\\textbf{Fc 領域（C）}．Fc 受容体への結合や補体の活性化を担い，クラス（IgG・IgE など）で異なる．D はヒンジ部で，腕の向きを柔軟に変えられる．B は軽鎖．\n\n(3) 腕が 2 本で \\textbf{2}．2 価なので抗原どうしを架橋できる（凝集・沈降）．\n\n(4) $5\\times2=\\boldsymbol{10}$．親和性が低くても，結合部位が多いので全体として強く結合できる（結合活性が高い）．"
+   }
+  ],
+  "idea": {
+   "tex": "抗原を「見分ける」のは先端，抗体の「使い方」を決めるのは幹．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ A | B | C | D }\n(2) 選択{ C | A | B | D }\n(3) 2\n(4) 10"
+  },
+  "methods": [],
+  "tags": [
+   "抗体",
+   "IgG",
+   "Fc領域",
+   "可変部",
+   "図の読み取り",
+   "選択",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "IM-02-001",
   "schema": "lemma.problem/1",
   "kind": "written",

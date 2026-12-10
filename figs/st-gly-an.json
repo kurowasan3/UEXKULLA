@@ -1,0 +1,7 @@
+{
+ "name": "st-gly-an",
+ "kind": "structure",
+ "alt": "グリシンの陰イオン（NH2 と COO-）",
+ "smiles": "NCC(=O)[O-]",
+ "scale": 1.0
+}

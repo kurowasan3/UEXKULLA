@@ -1,0 +1,7 @@
+{
+ "name": "st-cytosine",
+ "kind": "structure",
+ "alt": "シトシンの構造式",
+ "smiles": "Nc1cc[nH]c(=O)n1",
+ "scale": 1.0
+}

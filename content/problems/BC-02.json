@@ -97,6 +97,60 @@
   }
  },
  {
+  "id": "BC-02-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 1,
+  "minutes": 15,
+  "theme": "ラインウィーバー＝バークプロットから阻害の型を読む",
+  "topic": "ラインウィーバー＝バークプロットから阻害の型を読む",
+  "statement": {
+   "tex": "ある酵素の初速度 $v$ を，基質濃度 $[\\mathrm{S}]$ を変えて測った．図は阻害剤なし（A）と，阻害剤 1.0 mM の存在下（B）の両逆数プロットである．\n[[図:lb-competitive]]\n\\begin{enumerate}\n\\item この阻害剤による阻害の型を選べ．\n\\item $V_{\\max}$（µM/s）を求めよ．\n\\item 阻害剤なしの $K_m$（mM）を求めよ．\n\\item 阻害定数 $K_i$（mM）を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 競合阻害 (2) $10$ (3) $2.0$ (4) $1.0$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "$\\dfrac1v=\\dfrac{K_m}{V_{\\max}}\\dfrac1{[\\mathrm{S}]}+\\dfrac1{V_{\\max}}$ なので，y 切片が $1/V_{\\max}$，x 切片が $-1/K_m$．\n\n(1) y 切片（$V_{\\max}$）が同じで傾きだけが大きくなるので\\textbf{競合阻害}．基質を十分増やせば阻害に打ち勝てる．\n\n(2) y 切片 0.1 → $V_{\\max}=\\boldsymbol{10}$ µM/s．\n\n(3) A の x 切片 $-0.5$ → $K_m=\\boldsymbol{2.0}$ mM．\n\n(4) B の x 切片 $-0.25$ → 見かけの $K_m=4.0$ mM．競合阻害では $K_m^{\\mathrm{app}}=K_m(1+[\\mathrm{I}]/K_i)$ なので $4.0=2.0(1+1.0/K_i)$，$K_i=\\boldsymbol{1.0}$ mM．"
+   }
+  ],
+  "idea": {
+   "tex": "両逆数プロットでは，切片が $V_{\\max}$ と $K_m$ を表す．どちらの切片が動いたかで阻害の型がわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 競合阻害 | 非競合阻害 | 不競合阻害 | 阻害されていない }\n(2) 10\n(3) 2.0\n(4) 1.0"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ミカエリス＝メンテンの式",
+   "ラインウィーバー＝バークプロット",
+   "酵素阻害",
+   "グラフの読み取り",
+   "選択",
+   "計算",
+   "実験考察",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-02-003",
   "schema": "lemma.problem/1",
   "kind": "written",

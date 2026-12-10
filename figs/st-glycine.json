@@ -1,0 +1,7 @@
+{
+ "name": "st-glycine",
+ "kind": "structure",
+ "alt": "グリシンの構造式（電荷をもたない形で書いたもの）",
+ "smiles": "NCC(=O)O",
+ "scale": 1.0
+}

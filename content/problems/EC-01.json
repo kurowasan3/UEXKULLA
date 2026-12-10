@@ -50,6 +50,58 @@
   }
  },
  {
+  "id": "EC-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-01",
+  "level": 1,
+  "minutes": 15,
+  "theme": "ロジスティック成長",
+  "topic": "ロジスティック成長",
+  "statement": {
+   "tex": "図はある個体群の個体数の変化で，$\\dfrac{dN}{dt}=rN\\left(1-\\dfrac NK\\right)$（$r=0.50/\\text{日}$）に従う．\n[[図:logistic-growth]]\n\\begin{enumerate}\n\\item 環境収容力 $K$ を図から読み取れ．\n\\item 個体数の増える速さ $dN/dt$ が最大になるときの個体数を答えよ．\n\\item $dN/dt$ の最大値（個体/日）を求めよ．\n\\item 初めの個体数が 10 のとき，$K/2$ に達するまでの日数を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1000$ (2) $500$ (3) $125$ (4) $9.2$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 個体数が近づいていく上限 $K=\\boldsymbol{1000}$．\n\n(2) $rN(1-N/K)$ は $N$ の 2 次関数で，$N=K/2=\\boldsymbol{500}$ で最大（曲線の変曲点）．\n\n(3) $rK/4=0.50\\times1000/4=\\boldsymbol{125}$ 個体/日．漁業などで「最大持続生産量」を考えるときの値．\n\n(4) 解は $N=\\dfrac{K}{1+\\frac{K-N_0}{N_0}e^{-rt}}$．$N=K/2$ となるのは $e^{rt}=99$，$t=\\ln99/0.50=\\boldsymbol{9.2}$ 日．"
+   }
+  ],
+  "idea": {
+   "tex": "$dN/dt$ を $N$ の関数として見る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1000\n(2) 500\n(3) 125\n(4) ≈9.2 (2%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ロジスティック式",
+   "環境収容力",
+   "個体群動態",
+   "グラフの読み取り",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EC-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",

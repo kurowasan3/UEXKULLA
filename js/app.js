@@ -15,7 +15,7 @@ import * as M_UI from './ui.js';
 import * as M_DRILL from './drill.js';
 import * as M_STORE from './store.js';
 import { freshState, createStore, audit, repair, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
-import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
+import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX, formulaTeX, equationTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, BIRD_SVG, BIRD_NAME, birdMessage } from './ui.js';
 import { renderDrillHome } from './drill.js';
 import { CARDS, cardById, problemById, unitById, subjectById } from './content.js';
@@ -216,6 +216,25 @@ function drawAccount() {
 // ---------- 表示ユーティリティ ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// UEXKULLA：選択肢の [[図:名前]]（構造式など）を図に置き換える。図は b.figs（tools/build_app_data.py が入れる）
+const FIG_RE = /\[\[図:([a-z0-9][a-z0-9-]*)\]\]/g;
+function richFig(s, figs) {
+  return rich(s).replace(FIG_RE, (m, n) => figs && figs[n] ? `<span class="ofig" role="img" aria-label="${esc(figs[n].alt)}">${sanitizeSVG(figs[n].svg)}</span>` : m);
+}
+// 念のための無害化（データは検査済みだが、表示側でも script・イベント属性・外部参照を落とす）
+function sanitizeSVG(text) {
+  const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+  const svg = doc.documentElement;
+  if (!svg || svg.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) return '';
+  svg.querySelectorAll('script, foreignObject, iframe, object, embed, image').forEach(n => n.remove());
+  for (const el of [svg, ...svg.querySelectorAll('*')]) {
+    for (const at of [...el.attributes]) {
+      const n = at.name.toLowerCase();
+      if (n.startsWith('on') || ((n === 'href' || n === 'xlink:href') && !at.value.startsWith('#'))) el.removeAttribute(at.name);
+    }
+  }
+  return new XMLSerializer().serializeToString(svg);
+}
 function math(el) {
   if (!window.renderMathInElement) { setTimeout(() => math(el), 60); return; }
   window.renderMathInElement(el, {
@@ -1820,7 +1839,7 @@ function renderWritten(step, e) {
             badge = pos >= 0 ? `<span class="obadge">${pos + 1}</span>` : '';
             if (done && pos !== i) badge += `<span class="obadge ok">正しくは ${i + 1}</span>`;
           } else cls = done ? (i === 0 ? 'right' : i === x.pick ? 'wrong' : '') : (i === x.pick ? 'on' : '');
-          return `<button class="choice ${cls}${x.textOpts ? ' text' : ''}" data-k="${k}" data-i="${i}" ${done ? 'disabled' : ''}>${badge}${x.textOpts ? rich(x.opts[i]) : `$\\displaystyle ${esc(x.opts[i])}$`}</button>`;
+          return `<button class="choice ${cls}${x.textOpts ? ' text' : ''}" data-k="${k}" data-i="${i}" ${done ? 'disabled' : ''}>${badge}${x.textOpts ? richFig(x.opts[i], b.figs) : `$\\displaystyle ${esc(x.opts[i])}$`}</button>`;
         }).join('')}</div>
       </div>`;
     }
@@ -1856,9 +1875,9 @@ function renderWritten(step, e) {
     const x = fields[k], pv = $(`[data-pv="${k}"]`);
     if (!pv) return;
     const v = x.text.trim();
-    if (!v || /^-?\d+(\.\d+)?$/.test(v)) { pv.textContent = ''; return; }
+    if (!v || (/^-?\d+(\.\d+)?$/.test(v) && x.f.kind !== 'formula')) { pv.textContent = ''; return; }
     try {
-      const t = x.f.kind === 'range' ? condTeX(v) : x.f.kind === 'set' ? v.split(/[,，、]/).map(s => exprTeX(s.trim()) ?? s).join(',\\ ') : (exprTeX(v.replace(/^[^=<>]*=(?!=)/, '').replace(/^(≈|~|約)\s*/, '').replace(/\s+[A-Za-zμΩ°/]+$/, '')) ?? null);
+      const t = x.f.kind === 'formula' ? formulaTeX(v) : x.f.kind === 'equation' ? equationTeX(v) : x.f.kind === 'range' ? condTeX(v) : x.f.kind === 'set' ? v.split(/[,，、]/).map(s => exprTeX(s.trim()) ?? s).join(',\\ ') : (exprTeX(v.replace(/^[^=<>]*=(?!=)/, '').replace(/^(≈|~|約)\s*/, '').replace(/\s+[A-Za-zμΩ°/]+$/, '')) ?? null);
       if (t == null) throw new Error();
       tex(pv, t); pv.className = 'preview';
     } catch { pv.textContent = '…'; pv.className = 'preview err'; }
@@ -2028,9 +2047,9 @@ function renderWritten(step, e) {
     return `<div class="anskey">${spec.parts.map(p => `<div class="akrow">${p.n ? `<span class="pn">(${esc(p.n)})</span>` : ''}<span>${p.fields.map(f => {
       if (f.kind === 'self') return `<span class="muted">${esc(f.sub)}${f.text ? '：' + esc(f.text) : '（解説を参照）'}</span>`;
       const lab = f.label ? `${labelHTML(f.label)} ＝ ` : '';
-      if (f.kind === 'select' || f.kind === 'word') return `<span class="akf">${lab}${rich(f.kind === 'select' ? f.opts[0] : f.alts.join('／'))}</span>`;
-      if (f.kind === 'multi') return `<span class="akf">${lab}${f.ans.map(i => rich(f.opts[i])).join('，')}</span>`;
-      if (f.kind === 'order') return `<span class="akf">${lab}${f.opts.map(o => rich(o)).join(' → ')}</span>`;
+      if (f.kind === 'select' || f.kind === 'word') return `<span class="akf">${lab}${richFig(f.kind === 'select' ? f.opts[0] : f.alts.join('／'), b.figs)}</span>`;
+      if (f.kind === 'multi') return `<span class="akf">${lab}${f.ans.map(i => richFig(f.opts[i], b.figs)).join('，')}</span>`;
+      if (f.kind === 'order') return `<span class="akf">${lab}${f.opts.map(o => richFig(o, b.figs)).join(' → ')}</span>`;
       return `<span class="akf">${lab}$\\displaystyle ${esc(fieldTeX(f))}$</span>`;
     }).join('')}</span></div>`).join('')}</div>`;
   }
@@ -2792,7 +2811,7 @@ function renderSettings() {
   const newCount = state.log.filter(l => l.t > since).length;
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">UEXKULLA v0.2（エンジン v${VERSION}）</div>
+      <div class="kicker">UEXKULLA v0.3（エンジン v${VERSION}）</div>
       <h1>設定</h1>
       ${sync ? '<h2>アカウントと同期</h2><div class="panel" id="acct"></div>' : ''}
       <h2>解答の形式</h2>

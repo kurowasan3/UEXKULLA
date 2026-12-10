@@ -1,0 +1,7 @@
+{
+ "name": "st-gly-cat",
+ "kind": "structure",
+ "alt": "グリシンの陽イオン（NH3+ と COOH）",
+ "smiles": "[NH3+]CC(=O)O",
+ "scale": 1.0
+}

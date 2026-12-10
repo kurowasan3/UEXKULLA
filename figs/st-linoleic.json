@@ -1,0 +1,7 @@
+{
+ "name": "st-linoleic",
+ "kind": "structure",
+ "alt": "リノール酸（シス型の二重結合を2つもつ炭素18の脂肪酸）",
+ "smiles": "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O",
+ "scale": 0.7
+}

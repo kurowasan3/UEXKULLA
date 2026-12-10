@@ -1,0 +1,7 @@
+{
+ "name": "st-pyruvate",
+ "kind": "structure",
+ "alt": "ピルビン酸イオンの構造式",
+ "smiles": "CC(=O)C(=O)[O-]",
+ "scale": 1.0
+}

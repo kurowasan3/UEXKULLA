@@ -103,6 +103,57 @@
   }
  },
  {
+  "id": "BC-05-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-05",
+  "level": 1,
+  "minutes": 15,
+  "theme": "NADH の酸化の自由エネルギーと効率",
+  "topic": "NADH の酸化の自由エネルギーと効率",
+  "statement": {
+   "tex": "呼吸鎖では NADH の電子が最終的に $\\mathrm{O_2}$ に渡される．標準還元電位は $\\mathrm{NAD^+/NADH}$ が $-0.32\\,\\mathrm{V}$，$\\mathrm{\\tfrac12O_2/H_2O}$ が $+0.815\\,\\mathrm{V}$ とする．\n\\begin{enumerate}\n\\item NADH 1 分子が $\\mathrm{O_2}$ で酸化される全体の反応式を書け（$\\mathrm{H^+}$ を含める）．\n\\item この反応の $\\Delta G^{\\circ\\prime}$（kJ/mol）を有効数字3桁で求めよ（$F=96.485\\,\\mathrm{kJ/(V\\,mol)}$）．\n\\item NADH 1 つから ATP が 2.5 できるとき，エネルギー変換の効率（%）を有効数字2桁で求めよ（ATP 合成に 30.5 kJ/mol 必要とする）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{NADH+H^++\\tfrac12O_2\\to NAD^++H_2O}$ (2) $-219$ (3) $35$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\mathrm{NADH+H^++\\tfrac12O_2\\longrightarrow NAD^++H_2O}}$．\n\n(2) $\\Delta E^{\\circ\\prime}=0.815-(-0.32)=1.135\\,\\mathrm{V}$，電子 2 個なので $\\Delta G^{\\circ\\prime}=-nF\\Delta E^{\\circ\\prime}=-2\\times96.485\\times1.135=\\boldsymbol{-219\\,\\mathrm{kJ/mol}}$．\n\n(3) $2.5\\times30.5/219=0.348$ → \\textbf{約 35%}．残りは熱になる．"
+   }
+  ],
+  "idea": {
+   "tex": "電子の移動のエネルギーは $-nF\\Delta E$．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式{ NADH + H^+ + 1/2O2 -> NAD^+ + H2O }\n(2) ≈-219 (1%)\n(3) ≈35 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "電子伝達系",
+   "還元電位",
+   "自由エネルギー",
+   "反応式",
+   "化学式",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-05-003",
   "schema": "lemma.problem/1",
   "kind": "written",

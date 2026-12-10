@@ -1024,3 +1024,18 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 
 /* 吹き出しが長い文で伸びすぎて、ホームの操作に重ならないようにする（高さの上限と中のスクロール） */
 #bird .bubble { max-height: 132px; overflow-y: auto; overscroll-behavior: contain; }
+
+/* UEXKULLA：問題の図（tools/make_figs.py。色は currentColor と acc・accf・mut だけ） */
+.pfig { margin: 12px auto; max-width: min(100%, var(--fig-w, 420px)); text-align: center; line-height: 1.5; }
+.pfig .fig-body { color: var(--ink); }
+.pfig svg, .ofig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pfig figcaption { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.pfig .acc, .ofig .acc { stroke: var(--accent); color: var(--accent); }
+.pfig text.acc, .ofig text.acc { stroke: none; }
+.pfig .accf, .ofig .accf { fill: var(--accent); fill-opacity: .25; }
+.pfig .mut, .ofig .mut { stroke: var(--ink-3); }
+.ofig { display: block; margin: 2px auto; max-width: 150px; color: inherit; }
+.choices.opts:has(.choice.text .ofig) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.anskey .ofig { display: inline-block; vertical-align: middle; max-width: 120px; width: 120px; }
+.choices.opts .choice.text:has(.ofig) { text-align: center; }
+.qhtml li .pfig { margin-left: 0; }

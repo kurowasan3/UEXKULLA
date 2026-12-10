@@ -1,5 +1,59 @@
 [
  {
+  "id": "PL-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PL-01",
+  "level": 0,
+  "minutes": 8,
+  "theme": "光合成の全体の反応式",
+  "topic": "光合成の全体の反応式",
+  "statement": {
+   "tex": "\\begin{enumerate}\n\\item 光合成でグルコースができるときの全体の反応式を書け．\n\\item 光合成で発生する $\\mathrm{O_2}$ の酸素原子はどの物質に由来するか．\n\\item 88 g の $\\mathrm{CO_2}$ がすべてグルコースに固定されたとき，できるグルコースは何 g か（原子量 H 1.0，C 12，O 16）．\n\\item カルビン回路で $\\mathrm{CO_2}$ を受け取る炭素数 5 の化合物を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{6CO_2+12H_2O\\to C_6H_{12}O_6+6O_2+6H_2O}$ (2) 水 (3) $60$ (4) リブロース 1,5-ビスリン酸（RuBP）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\mathrm{6CO_2+12H_2O\\longrightarrow C_6H_{12}O_6+6O_2+6H_2O}}$．両辺の水を差し引いた $\\mathrm{6CO_2+6H_2O\\to C_6H_{12}O_6+6O_2}$ でもよい．\n\n(2) \\textbf{水}．$\\mathrm{H_2{}^{18}O}$ を与えると $^{18}\\mathrm{O_2}$ が出る（ルーベンの実験）．左辺に 12 分子の水を書くのは，発生する 6 分子の $\\mathrm{O_2}$ の O がすべて水から来ることを表すため．\n\n(3) $\\mathrm{CO_2}$ 88 g ＝ 2 mol．グルコースは $2/6$ mol で $180\\times2/6=\\boldsymbol{60}$ g．\n\n(4) \\textbf{リブロース 1,5-ビスリン酸（RuBP）}．RuBisCO が $\\mathrm{CO_2}$ を付け，3-ホスホグリセリン酸 2 分子ができる．"
+   }
+  ],
+  "idea": {
+   "tex": "O の行き先をたどると，水を両辺に書く理由がわかる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式{ 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O / 6CO2 + 6H2O -> C6H12O6 + 6O2 }\n(2) 選択{ 水 | 二酸化炭素 | 水と二酸化炭素の両方 | グルコース }\n(3) 60\n(4) 語句{ リブロース1,5-ビスリン酸 / リブロースビスリン酸 / RuBP }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "光合成",
+   "反応式",
+   "カルビン回路",
+   "RuBisCO",
+   "一問一答",
+   "選択",
+   "化学式",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PL-01-001",
   "schema": "lemma.problem/1",
   "kind": "written",

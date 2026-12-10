@@ -148,6 +148,59 @@
   }
  },
  {
+  "id": "MB-06-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "MB-06",
+  "level": 2,
+  "minutes": 20,
+  "theme": "制限酵素地図をつくる",
+  "topic": "制限酵素地図をつくる",
+  "statement": {
+   "tex": "環状のプラスミドを制限酵素で切断し，電気泳動した結果が図である（M は大きさの目印）．両方の酵素で切ったレーンの 2.0 kb のバンドは，ほかのバンドの約 2 倍濃かった．\n[[図:gel-plasmid-map]]\n\\begin{enumerate}\n\\item プラスミドの大きさ（kb）を答えよ．\n\\item BamHI の切断部位の数を答えよ．\n\\item EcoRI の切断部位から，近いほうの BamHI の切断部位までの距離（kb）を答えよ．\n\\item 両方の酵素で切ったとき 2.0 kb のバンドが濃くなった理由を選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $5.0$ (2) $2$ (3) $1.0$ (4) 同じ長さの断片が 2 種類あり，同じ位置に重なったから"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) EcoRI で 1 本（環状を 1 か所で切ると直線になる）なので\\textbf{ 5.0 kb}．BamHI の $3.0+2.0$ とも合う．\n\n(2) 環状 DNA を $n$ か所で切ると $n$ 本の断片になる．2 本なので\\textbf{ 2 か所}．\n\n(3) 二重消化の断片は 2.0，2.0，1.0 kb．EcoRI は BamHI の断片のどちらかを 2 つに分ける．3.0 kb の断片が $2.0+1.0$ に分かれると考えると合う（2.0 kb の断片を分けると 3.0 kb が残ってしまう）．よって EcoRI の部位は一方の BamHI 部位から \\textbf{1.0 kb}，もう一方から 2.0 kb．\n\n(4) 長さの同じ断片が 2 種類あり，同じ位置に重なってバンドが濃くなった．"
+   }
+  ],
+  "idea": {
+   "tex": "環状なら「切断部位の数＝断片の数」．二重消化で消えた断片に，新しい部位がある．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 5.0\n(2) 2\n(3) 1.0\n(4) 選択{ 同じ長さの断片が 2 種類あり，同じ位置に重なったから | 2.0 kb の断片が切れにくかったから | プラスミドが二量体になったから | 2.0 kb の断片だけが染色されやすいから }"
+  },
+  "methods": [],
+  "tags": [
+   "制限酵素地図",
+   "電気泳動",
+   "プラスミド",
+   "図の読み取り",
+   "選択",
+   "計算",
+   "実験考察",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "MB-06-004",
   "schema": "lemma.problem/1",
   "kind": "written",

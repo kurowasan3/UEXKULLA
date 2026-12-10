@@ -1,0 +1,7 @@
+{
+ "name": "st-gly-zw",
+ "kind": "structure",
+ "alt": "グリシンの両性イオン（NH3+ と COO-）",
+ "smiles": "[NH3+]CC(=O)[O-]",
+ "scale": 1.0
+}

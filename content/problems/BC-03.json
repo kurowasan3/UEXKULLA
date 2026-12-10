@@ -100,6 +100,61 @@
   }
  },
  {
+  "id": "BC-03-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 1,
+  "minutes": 15,
+  "theme": "ATP の加水分解と細胞内の自由エネルギー",
+  "topic": "ATP の加水分解と細胞内の自由エネルギー",
+  "statement": {
+   "tex": "図は ATP の構造式である．\n[[図:st-atp]]\n\\begin{enumerate}\n\\item ATP が加水分解されて ADP と無機リン酸（Pi）ができる反応式を書け（ATP・ADP・Pi の略号を使ってよい）．\n\\item 加水分解される結合を選べ．\n\\item $\\Delta G^{\\circ\\prime}=-30.5\\,\\mathrm{kJ/mol}$ とする．細胞内で $[\\mathrm{ATP}]=3.0\\,\\mathrm{mM}$，$[\\mathrm{ADP}]=0.30\\,\\mathrm{mM}$，$[\\mathrm{Pi}]=3.0\\,\\mathrm{mM}$，$T=310\\,\\mathrm{K}$ のとき，$\\Delta G$（kJ/mol）を有効数字3桁で求めよ（$R=8.314\\,\\mathrm{J/(mol\\,K)}$，濃度は M 単位で入れる）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{ATP+H_2O\\to ADP+Pi}$ (2) β リン酸と γ リン酸の間のリン酸無水結合 (3) $-51.4$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\mathrm{ATP+H_2O\\longrightarrow ADP+Pi}}$．\n\n(2) 末端の \\textbf{γ リン酸と β リン酸の間のリン酸無水結合}．負電荷どうしの反発の解消，生成物の共鳴安定化・水和で，加水分解の自由エネルギー変化が大きい．\n\n(3) $\\Delta G=\\Delta G^{\\circ\\prime}+RT\\ln\\dfrac{[\\mathrm{ADP}][\\mathrm{Pi}]}{[\\mathrm{ATP}]}$．\n$\\dfrac{(3.0\\times10^{-4})(3.0\\times10^{-3})}{3.0\\times10^{-3}}=3.0\\times10^{-4}$，$RT\\ln(3.0\\times10^{-4})=2.577\\times(-8.11)=-20.9\\,\\mathrm{kJ/mol}$．\n$\\Delta G=-30.5-20.9=\\boldsymbol{-51.4\\,\\mathrm{kJ/mol}}$．細胞は ATP を平衡から大きく離れた濃度に保っているので，標準状態より多くのエネルギーを取り出せる．"
+   }
+  ],
+  "idea": {
+   "tex": "$\\Delta G$ は標準値と，平衡からのずれ（濃度の項）の和．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式{ ATP + H2O -> ADP + Pi }\n(2) 選択{ β リン酸と γ リン酸の間のリン酸無水結合 | リボースとアデニンの間の N-グリコシド結合 | リボースと α リン酸の間のリン酸エステル結合 | アデニンの環の C–N 結合 }\n(3) ≈-51.4 (1%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "ATP",
+   "自由エネルギー",
+   "加水分解",
+   "反応式",
+   "構造式",
+   "選択",
+   "化学式",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-03-003",
   "schema": "lemma.problem/1",
   "kind": "written",

@@ -240,7 +240,7 @@ def plain_to_sympy(s):
 
 def atoms_of_field(f):
     """フィールドの書式から、照合する値（文字列）を取り出す"""
-    if re.search(r'(^|：)\s*(選択|語句|複数選択|順序)\s*\{', f):   # 文章の答え（選択肢・語句）は数式で照合しない
+    if re.search(r'(^|：)\s*(選択|語句|複数選択|順序|化学式|反応式)\s*\{', f):   # 文章の答え（選択肢・語句）は数式で照合しない
         return None
     if re.match(r'^\s*(証明|図示|記述|略|解答参照)', f) or re.search(r'：\s*(証明|図示|記述|略|解答参照)', f):
         return None

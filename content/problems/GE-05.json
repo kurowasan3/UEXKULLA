@@ -49,6 +49,59 @@
   }
  },
  {
+  "id": "GE-05-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-05",
+  "level": 1,
+  "minutes": 15,
+  "theme": "常染色体潜性の家系と再発率",
+  "topic": "常染色体潜性の家系と再発率",
+  "statement": {
+   "tex": "図はある遺伝性疾患の家系図である．この疾患は浸透率 100% で，新しい変異は考えなくてよい．\n[[図:ped-ar]]\n\\begin{enumerate}\n\\item この疾患の遺伝様式として最も適切なものを選べ．\n\\item II-2 が保因者である確率を答えよ．\n\\item II-3 は家系外の人で，集団の保因者の頻度は $1/50$ である．III-1 が発症する確率を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 常染色体潜性 (2) $2/3$ (3) $1/300$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 発症していない両親から\\textbf{発症した娘}が生まれているので潜性．X 連鎖潜性なら娘が発症するには父親も発症しているはずなので，\\textbf{常染色体潜性}．\n\n(2) 両親はともに保因者（Aa）．II-2 は発症していないので AA か Aa で，その比は $1:2$．保因者である確率は $\\boldsymbol{2/3}$（$1/2$ ではない）．\n\n(3) $\\dfrac23\\times\\dfrac1{50}\\times\\dfrac14=\\boldsymbol{\\dfrac1{300}}$．"
+   }
+  ],
+  "idea": {
+   "tex": "「発症していない」とわかっている人は，aa を除いた条件つきの確率で考える．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ 常染色体潜性 | 常染色体顕性 | X 連鎖潜性 | X 連鎖顕性 }\n(2) 2/3\n(3) 1/300"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "家系図",
+   "常染色体潜性遺伝",
+   "条件つき確率",
+   "図の読み取り",
+   "選択",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GE-05-002",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -86,6 +139,60 @@
   ],
   "provenance": {
    "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-05-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-05",
+  "level": 2,
+  "minutes": 15,
+  "theme": "X 連鎖潜性の家系",
+  "topic": "X 連鎖潜性の家系",
+  "statement": {
+   "tex": "図は血友病 A の家系図である．血友病 A は X 連鎖潜性の遺伝をする．浸透率は 100% で，新しい変異は考えなくてよい．\n[[図:ped-xr]]\n\\begin{enumerate}\n\\item II-1 が保因者である確率を答えよ．\n\\item III-2 が保因者である確率を答えよ．\n\\item III-2 が発症していない男性と結婚したとき，生まれる男の子が発症する確率を答えよ．\n\\item この家系から読み取れる，X 連鎖潜性の遺伝の特徴を選べ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $1$ (2) $1/2$ (3) $1/4$ (4) 発症した男性の娘を通じて孫の男性に伝わる"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) II-1 は発症した父 I-1 から必ず変異のある X を受け取るので，保因者である確率は $\\boldsymbol{1}$（義務保因者）．\n\n(2) II-1（$X^HX^h$）と正常な II-2（$X^HY$）の娘は，母から $X^h$ を $1/2$ の確率で受け取る．$\\boldsymbol{1/2}$．\n\n(3) 男の子は母の X の一方を受け取る．$\\dfrac12\\times\\dfrac12=\\boldsymbol{\\dfrac14}$．\n\n(4) 父から息子へは X が伝わらないので，\\textbf{発症した男性の娘（保因者）を通じて孫の男性に現れる}（いわゆる「隔世遺伝」に見える）．"
+   }
+  ],
+  "idea": {
+   "tex": "男性は X を母からだけ受け取る．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 1\n(2) 1/2\n(3) 1/4\n(4) 選択{ 発症した男性の娘を通じて孫の男性に伝わる | 父から息子へ直接伝わる | 男女が同じ割合で発症する | 発症者の両親の一方は必ず発症している }"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "家系図",
+   "X連鎖潜性遺伝",
+   "血友病",
+   "伴性遺伝",
+   "図の読み取り",
+   "選択",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
   },
   "quality": {
    "status": "published",

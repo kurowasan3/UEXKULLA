@@ -134,7 +134,7 @@ function reparse(f, text) {
 function same(a, b) { const r = checkField(a, asInput(b)); return r.ok === true; }
 
 function choicesFor(f, seed) {
-  if (f.kind === 'self' || f.kind === 'select' || f.kind === 'word' || f.kind === 'multi' || f.kind === 'order') return null;   // 選択{…} は自前の選択肢、語句{…} は入力
+  if (f.kind === 'self' || f.kind === 'select' || f.kind === 'word' || f.kind === 'formula' || f.kind === 'equation' || f.kind === 'multi' || f.kind === 'order') return null;   // 選択{…} は自前の選択肢、語句{…} は入力
   const base = fieldToText({ ...f, label: null });
   const correctTeX = fieldTeX(f);
   let cands = [];

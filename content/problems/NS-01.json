@@ -51,6 +51,59 @@
   }
  },
  {
+  "id": "NS-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "NS-01",
+  "level": 1,
+  "minutes": 15,
+  "theme": "活動電位の各相とイオン",
+  "topic": "活動電位の各相とイオン",
+  "statement": {
+   "tex": "図はニューロンの活動電位である．細胞外の濃度は $\\mathrm{Na^+}$ 145 mM・$\\mathrm{K^+}$ 4 mM，細胞内は $\\mathrm{Na^+}$ 12 mM・$\\mathrm{K^+}$ 140 mM とし，ネルンストの式は 37℃ で $E=\\dfrac{61.5}{z}\\log_{10}\\dfrac{[\\mathrm{X}]_{\\text{外}}}{[\\mathrm{X}]_{\\text{内}}}$（mV）とする．\n[[図:action-potential]]\n\\begin{enumerate}\n\\item 電位依存性 $\\mathrm{Na^+}$ チャネルが一斉に開いている相を A〜D から選べ．\n\\item $\\mathrm{Na^+}$ の平衡電位（mV）を有効数字2桁で求めよ．\n\\item D で膜電位が静止電位より低くなる理由を選べ．\n\\item $\\mathrm{K^+}$ の平衡電位（mV）を有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) B (2) $67$ (3) 電位依存性 K⁺ チャネルが閉じるのが遅く，K⁺ の透過性が静止時より高いから (4) $-95$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 閾値を超えると電位依存性 $\\mathrm{Na^+}$ チャネルが開き，$\\mathrm{Na^+}$ が流れ込んで急に脱分極する（\\textbf{B}）．C では $\\mathrm{Na^+}$ チャネルが不活性化し，$\\mathrm{K^+}$ チャネルが開いて再分極する．\n\n(2) $61.5\\log_{10}(145/12)=61.5\\times1.082=\\boldsymbol{67}$ mV．頂点（約 +40 mV）はこれに近づくが，$\\mathrm{K^+}$ の透過性も残るので届かない．\n\n(3) 電位依存性 $\\mathrm{K^+}$ チャネルが\\textbf{閉じるのが遅く}，$\\mathrm{K^+}$ の透過性が静止時より高いため，膜電位が $E_{\\mathrm{K}}$ に近づく（過分極）．\n\n(4) $61.5\\log_{10}(4/140)=61.5\\times(-1.544)=\\boldsymbol{-95}$ mV．D の底（−80 mV）はこれより上にとどまる．"
+   }
+  ],
+  "idea": {
+   "tex": "膜電位は，その時点で透過性の高いイオンの平衡電位に引き寄せられる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ B | A | C | D }\n(2) ≈67 (2%)\n(3) 選択{ 電位依存性 K⁺ チャネルが閉じるのが遅く，K⁺ の透過性が静止時より高いから | Na⁺ が細胞外へ流れ出すから | Na⁺/K⁺ ポンプが止まるから | Cl⁻ チャネルが開くから }\n(4) ≈-95 (2%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "活動電位",
+   "ネルンストの式",
+   "イオンチャネル",
+   "グラフの読み取り",
+   "選択",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "NS-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",

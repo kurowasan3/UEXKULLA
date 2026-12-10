@@ -1,0 +1,7 @@
+{
+ "name": "st-l-lac",
+ "kind": "structure",
+ "alt": "乳酸",
+ "smiles": "C[C@H](O)C(=O)O",
+ "scale": 1.0
+}

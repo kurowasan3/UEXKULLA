@@ -51,6 +51,58 @@
   }
  },
  {
+  "id": "EC-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EC-03",
+  "level": 1,
+  "minutes": 15,
+  "theme": "窒素の循環と化学反応",
+  "topic": "窒素の循環と化学反応",
+  "statement": {
+   "tex": "生態系の窒素は，微生物のはたらく化学反応で形を変えながら循環する．\n\\begin{enumerate}\n\\item 硝化細菌は，アンモニウムイオンを酸素で酸化して硝酸イオンにする．全体の反応式を書け（生成物は硝酸イオン・水素イオン・水）．\n\\item 硝酸イオンの化学式を答えよ．\n\\item 窒素固定の反応は $\\mathrm{N_2+8H^++8e^-+16ATP\\longrightarrow2NH_3+H_2+16ADP+16Pi}$ である．この反応を触媒する酵素を答えよ．\n\\item $\\mathrm{NH_3}$ を 1.0 g つくるのに使う ATP は何 mol か．有効数字2桁で答えよ（$\\mathrm{NH_3}$ の分子量 17）．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{NH_4^++2O_2\\to NO_3^-+2H^++H_2O}$ (2) $\\mathrm{NO_3^-}$ (3) ニトロゲナーゼ (4) $0.47$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\mathrm{NH_4^++2O_2\\longrightarrow NO_3^-+2H^++H_2O}}$．N の酸化数は $-3\\to+5$ で 8 電子の酸化．実際には亜硝酸菌（$\\mathrm{NH_4^+\\to NO_2^-}$）と硝酸菌（$\\mathrm{NO_2^-\\to NO_3^-}$）の 2 段階．$\\mathrm{H^+}$ ができるので土壌は酸性になりやすい．\n\n(2) $\\boldsymbol{\\mathrm{NO_3^-}}$．\n\n(3) \\textbf{ニトロゲナーゼ}．$\\mathrm{O_2}$ で失活するので，根粒ではレグヘモグロビンが $\\mathrm{O_2}$ の濃度を低く保つ．\n\n(4) $\\mathrm{NH_3}$ 1 分子あたり ATP 8 分子．$1.0/17\\times8=\\boldsymbol{0.47}$ mol．窒素固定はとてもエネルギーのかかる反応．"
+   }
+  ],
+  "idea": {
+   "tex": "反応式は，元素の数と電荷の両方を両辺でそろえる．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式{ NH4^+ + 2O2 -> NO3^- + 2H^+ + H2O }\n(2) 化学式{ NO3^- }\n(3) 語句{ ニトロゲナーゼ }\n(4) ≈0.47 (3%)"
+  },
+  "methods": [],
+  "tags": [
+   "窒素循環",
+   "硝化",
+   "窒素固定",
+   "反応式",
+   "一問一答",
+   "化学式",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EC-03-002",
   "schema": "lemma.problem/1",
   "kind": "written",

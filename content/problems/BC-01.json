@@ -50,6 +50,61 @@
   }
  },
  {
+  "id": "BC-01-006",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 0,
+  "minutes": 10,
+  "theme": "グリシンの電離とペプチド結合",
+  "topic": "グリシンの電離とペプチド結合",
+  "statement": {
+   "tex": "図はグリシン（分子式 $\\mathrm{C_2H_5NO_2}$）を電荷をもたない形で書いたものである．カルボキシ基の $\\mathrm{p}K_a$ は 2.34，アミノ基の $\\mathrm{p}K_a$ は 9.60 とする．\n[[図:st-glycine]]\n\\begin{enumerate}\n\\item pH 7 の水溶液中で最も多いグリシンの形を選べ．\n\\item 2 分子のグリシンからジペプチド（グリシルグリシン）と水ができる反応式を，分子式で書け．\n\\item グリシンの等電点を求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 両性イオン（$\\mathrm{H_3N^+CH_2COO^-}$） (2) $\\mathrm{2C_2H_5NO_2\\to C_4H_8N_2O_3+H_2O}$ (3) $5.97$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) pH 7 は 2.34 より十分高いのでカルボキシ基は電離して $\\mathrm{COO^-}$，9.60 より十分低いのでアミノ基は $\\mathrm{NH_3^+}$．全体の電荷が 0 の\\textbf{両性イオン}が最も多い．\n\n(2) ペプチド結合ができるとき水が 1 分子とれる：$\\boldsymbol{\\mathrm{2C_2H_5NO_2\\longrightarrow C_4H_8N_2O_3+H_2O}}$．\n\n(3) 正味の電荷が 0 の形をはさむ 2 つの $\\mathrm{p}K_a$ の平均：$(2.34+9.60)/2=\\boldsymbol{5.97}$．"
+   }
+  ],
+  "idea": {
+   "tex": "pH が $\\mathrm{p}K_a$ より高ければ電離した形，低ければ H が付いた形．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ [[図:st-gly-zw]] | [[図:st-gly-cat]] | [[図:st-gly-an]] | [[図:st-gly-neu2]] }\n(2) 反応式{ 2C2H5NO2 -> C4H8N2O3 + H2O }\n(3) ≈5.97 (1%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "アミノ酸",
+   "両性イオン",
+   "等電点",
+   "ペプチド結合",
+   "構造式",
+   "選択",
+   "化学式",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-01-002",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -88,6 +143,59 @@
   ],
   "provenance": {
    "created": "2026-12-09"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "BC-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "L-アミノ酸の立体配置",
+  "topic": "L-アミノ酸の立体配置",
+  "statement": {
+   "tex": "タンパク質をつくるアミノ酸は，グリシンを除いて L 型である．\n\\begin{enumerate}\n\\item L-アラニンの構造式を選べ（くさび形の線は紙面の手前，破線は奥に向かう結合を表す）．\n\\item アラニンの分子式を答えよ．\n\\item タンパク質をつくるアミノ酸のうち，不斉炭素をもたないものを答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 図 (2) $\\mathrm{C_3H_7NO_2}$ (3) グリシン"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) α 炭素の H を奥に向けて見たとき，$\\mathrm{COOH}\\to\\mathrm{R}\\to\\mathrm{NH_2}$（CORN）が時計回りに並ぶのが L 型．L-アラニンは CIP 表記で $S$ 配置．もう一方の鏡像体が D-アラニン．β-アラニンは α 炭素に不斉がなく，乳酸はアミノ酸ではない．\n\n(2) $\\mathrm{CH_3CH(NH_2)COOH}$ なので $\\boldsymbol{\\mathrm{C_3H_7NO_2}}$．\n\n(3) 側鎖が H の\\textbf{グリシン}は α 炭素に H が 2 つ付き，不斉炭素をもたない．"
+   }
+  ],
+  "idea": {
+   "tex": "鏡像体は，H を奥に向けたときの 3 つの置換基の回る向きで見分ける．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ [[図:st-l-ala]] | [[図:st-d-ala]] | [[図:st-b-ala]] | [[図:st-l-lac]] }\n(2) 化学式{ C3H7NO2 }\n(3) 語句{ グリシン / Gly / G }"
+  },
+  "methods": [],
+  "tags": [
+   "アミノ酸",
+   "鏡像異性体",
+   "L型",
+   "構造式",
+   "一問一答",
+   "選択",
+   "化学式",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
   },
   "quality": {
    "status": "published",

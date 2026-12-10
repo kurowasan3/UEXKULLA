@@ -52,6 +52,58 @@
   }
  },
  {
+  "id": "EV-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "EV-03",
+  "level": 1,
+  "minutes": 10,
+  "theme": "系統樹を読む",
+  "topic": "系統樹を読む",
+  "statement": {
+   "tex": "図は 5 種の哺乳類の分子系統樹（根あり）である．\n[[図:tree-mammals]]\n\\begin{enumerate}\n\\item ヒトの姉妹群を選べ．\n\\item 単系統群（共通祖先とその子孫のすべてからなる群）をすべて選べ．\n\\item 5 種の根あり二分岐系統樹は，全部で何通り考えられるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) チンパンジー (2) ヒト・チンパンジー・ゴリラ，マウス・ラット (3) $105$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) ヒトと最も近い共通祖先を共有するのは\\textbf{チンパンジー}．\n\n(2) 「ヒト・チンパンジー・ゴリラ」と「マウス・ラット」はそれぞれ 1 つの共通祖先の子孫をすべて含むので単系統群．「ヒト・ゴリラ」はチンパンジーを除いているので側系統群，「ゴリラ・マウス」は多系統群．\n\n(3) 根あり二分岐系統樹の数は $(2n-3)!!=1\\times3\\times5\\times7=\\boldsymbol{105}$．種数が増えると爆発的に増えるので，系統推定では全部を調べない探索法を使う．"
+   }
+  ],
+  "idea": {
+   "tex": "枝の上下の入れ替えは系統樹を変えない．つながり方（分岐の順）だけが意味をもつ．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ チンパンジー | ゴリラ | マウス | ラット }\n(2) 複数選択{ ヒト・チンパンジー・ゴリラ | マウス・ラット | ヒト・ゴリラ | ゴリラ・マウス }=1,2\n(3) 105"
+  },
+  "methods": [],
+  "tags": [
+   "系統樹",
+   "単系統群",
+   "姉妹群",
+   "図の読み取り",
+   "選択",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "EV-03-002",
   "schema": "lemma.problem/1",
   "kind": "written",

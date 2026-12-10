@@ -1,0 +1,57 @@
+// 図・構造式の選択肢・化学式と反応式の入力を確かめる（Playwright・Chromium）
+//   node tests/e2e_chem.mjs      SHOTS=フォルダ を付けるとスクリーンショット（明・暗）を保存
+import http from 'http'; import fs from 'fs'; import path from 'path';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const out = process.env.SHOTS || null;
+const SHOT = !!out;
+let failed = 0;
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webmanifest':'application/manifest+json', '.png':'image/png' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(root, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+await new Promise(r => srv.listen(0, r));
+const U = `http://localhost:${srv.address().port}/`;
+const b = await chromium.launch(); const scheme = process.env.SCHEME || "light"; const page = await b.newPage({ colorScheme: scheme, ...({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }) });
+const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
+const ok = (c, m) => { if (!c) { failed++; console.log('✗', m); } };
+await page.goto(U + '#settings'); await page.waitForTimeout(1200);
+await page.goto(U + '#today'); await page.waitForTimeout(1200);
+// グリシンの問題：問題文の図・構造式の選択肢・反応式の入力
+const ID = 'BC-01-006';
+await page.goto(U + '#ids=' + ID); await page.waitForTimeout(1500);
+ok(await page.locator('.question .pfig svg').count() === 1, '問題文に図（SVG）が1つ');
+ok(await page.locator('#inputs .choice .ofig svg').count() === 4, '構造式の選択肢が4つ');
+const label = await page.locator('.question .pfig .fig-body').getAttribute('aria-label');
+ok(!!label && label.includes('グリシン'), '図に代替テキスト');
+await page.click('#inputs .choice[data-k="0"][data-i="0"]');
+const inputs = page.locator('#inputs input.answer-input');
+ok(await inputs.count() === 2, `入力欄が2つ（反応式・数値）：${await inputs.count()}`);
+await inputs.nth(0).fill('2C2H5NO2 → C4H8N2O3 + H2O');
+await page.waitForTimeout(300);
+ok(await page.locator('[data-pv="1"] .katex').count() === 1, '反応式の入力を数式で表示');
+await inputs.nth(1).fill('5.97');
+SHOT && await page.screenshot({ path: out + `/chem-1-${scheme}.png`, fullPage: true });
+await page.locator('#conf button').nth(1).click();
+await page.click('#judge'); await page.waitForTimeout(600);
+ok(await page.locator('#inputs .choice.right').count() === 1, '構造式の選択肢：正解');
+ok(await page.locator('#inputs .field.is-ok').count() === 3, `3つの欄がすべて正解：${await page.locator('#inputs .field.is-ok').count()}`);
+SHOT && await page.screenshot({ path: out + `/chem-2-${scheme}.png`, fullPage: true });
+if (await page.locator('#self button').count()) await page.locator('#self button[data-g="full"]').click();
+// 化学式の入力：電荷の書き方（HCO3- など）と誤答の案内
+await page.goto(U + '#ids=PH-02-007'); await page.waitForTimeout(1500);
+ok(await page.locator('.question .pfig svg path').count() >= 2, 'グラフの図');
+const inp2 = page.locator('#inputs input.answer-input');
+await inp2.nth(0).fill('CO2+H2O->H++HCO3-');
+await page.click('#inputs .choice[data-k="1"][data-i="0"]');
+await inp2.nth(1).fill('21'); await inp2.nth(2).fill('30');
+await page.locator('#conf button').nth(1).click();
+await page.click('#judge'); await page.waitForTimeout(600);
+ok(await page.locator('#inputs .field[data-k="0"].is-ok').count() === 1, '反応式（空白なし・順不同）：正解');
+ok(await page.locator('#inputs .field[data-k="3"].is-ng').count() === 1, '数値の誤答：不正解');
+SHOT && await page.screenshot({ path: out + `/chem-3-${scheme}.png`, fullPage: true });
+ok(!errs.length, 'エラーなし ' + errs.join(' / '));
+await b.close(); srv.close();
+console.log(failed ? `図と化学式：${failed} 件失敗` : '図と化学式：OK');
+process.exit(failed ? 1 : 0);

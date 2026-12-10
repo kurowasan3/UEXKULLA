@@ -43,5 +43,32 @@ const one = (spec, inp, want) => { const f = parseSpec(spec).parts[0].fields[0];
 one('(1) 30<=θ<=150', '30°<=θ<=150°', true);
 one('(1) {60°, 180°}', '60, 180', true);
 one('4^(1/3)-2', '2^(2/3)-2', true);
+// UEXKULLA：化学式・反応式
+one('(1) 化学式{ C6H12O6 }', 'C6H12O6', true);
+one('(1) 化学式{ C6H12O6 }', 'H12C6O6', true);
+one('(1) 化学式{ C6H12O6 }', 'C₆H₁₂O₆', true);
+one('(1) 化学式{ C6H12O6 }', 'C6H12O5', false);
+one('(1) 化学式{ C6H12O6 }', 'c6h12o6', false);
+one('(1) 化学式{ HCO3^- }', 'HCO3-', true);
+one('(1) 化学式{ HCO3^- }', 'HCO3', false);
+one('(1) 化学式{ Ca^2+ }', 'Ca2+', true);
+one('(1) 化学式{ Ca^2+ }', 'Ca++', true);
+one('(1) 化学式{ Ca^2+ }', 'Ca+', false);
+one('(1) 化学式{ SO4^2- }', 'SO42-', true);
+one('(1) 化学式{ NH4^+ }', 'NH4+', true);
+one('(1) 化学式{ Ca(OH)2 }', 'CaO2H2', true);
+one('(1) 化学式{ NAD^+ }', 'NAD+', true);
+one('(1) 化学式{ CO }', 'Co', false);
+one('(1) 反応式{ C6H12O6 + 6O2 -> 6CO2 + 6H2O }', '6O2+C6H12O6→6H2O+6CO2', true);
+one('(1) 反応式{ C6H12O6 + 6O2 -> 6CO2 + 6H2O }', '2C6H12O6 + 12O2 = 12CO2 + 12H2O', true);
+one('(1) 反応式{ C6H12O6 + 6O2 -> 6CO2 + 6H2O }', 'C6H12O6 + O2 -> CO2 + H2O', false);
+one('(1) 反応式{ C6H12O6 + 6O2 -> 6CO2 + 6H2O }', '6CO2 + 6H2O -> C6H12O6 + 6O2', false);
+one('(1) 反応式{ NADH + H^+ + 1/2O2 -> NAD^+ + H2O }', 'NADH+H++1/2O2->NAD++H2O', true);
+one('(1) 反応式{ ATP + H2O -> ADP + Pi }', 'ATP + H2O → ADP + Pi', true);
+one('(1) 反応式{ CO2 + H2O <=> HCO3^- + H^+ }', 'CO2 + H2O ⇌ H+ + HCO3-', true);
+one('(1) 反応式{ 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O / 6CO2 + 6H2O -> C6H12O6 + 6O2 }', '6CO2+6H2O->C6H12O6+6O2', true);
+one('(1) 反応式{ 6CO2 + 12H2O -> C6H12O6 + 6O2 + 6H2O / 6CO2 + 6H2O -> C6H12O6 + 6O2 }', '6CO2+12H2O->C6H12O6+6O2+6H2O', true);
+one('(1) 反応式{ N2 + 8H^+ + 8e^- + 16ATP -> 2NH3 + H2 + 16ADP + 16Pi }', 'N2 + 8H+ + 8e- + 16ATP → 2NH3 + H2 + 16ADP + 16Pi', true);
+if (!fieldTeX(parseSpec('化学式{ Fe^3+ }').parts[0].fields[0]).includes('Fe^{3+}')) { console.log('FAIL formula TeX'); process.exitCode = 1; }
 if (!fieldTeX(P(7)[0]).includes('cases')) { console.log('FAIL fieldTeX'); process.exitCode = 1; }
 console.log(`answer.test: ${passed} 件 OK${process.exitCode ? '（失敗あり）' : ''}`);

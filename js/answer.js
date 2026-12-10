@@ -24,6 +24,8 @@
 //     (15) 順序{ A | B | C | D }                … 正しい順に並べる（書いた順が正解。画面では混ぜて出し，タップした順に並ぶ）
 
 import { parse, compile, freeVars, toTeX, toPlain } from './parser.js';
+import { formulaReadings, parseEquation, checkFormula, checkEquation, formulaTeX, equationTeX } from './chem.js';
+export { formulaTeX, equationTeX };
 
 export const FILE_VERSION = '0.34.0';
 
@@ -101,6 +103,19 @@ function parseField(src) {
     const alts = wd[1].split(/\s+\/\s+|／/).map(x => x.trim()).filter(Boolean);
     if (!alts.length) throw new Error(`語句がありません：${body}`);
     return { ...f, kind: 'word', alts };
+  }
+  // 化学式{ C6H12O6 / … }：組成と電荷で照合。反応式{ A + B -> C }：物質と係数の比で照合（js/chem.js）
+  const fm = body.match(/^化学式\s*\{([\s\S]*)\}$/);
+  if (fm) {
+    const alts = fm[1].split(/\s+\/\s+|／/).map(x => x.trim()).filter(Boolean);
+    if (!alts.length || alts.some(a => !formulaReadings(a).length)) throw new Error(`化学式として読めません：${body}`);
+    return { ...f, kind: 'formula', alts };
+  }
+  const em = body.match(/^反応式\s*\{([\s\S]*)\}$/);
+  if (em) {
+    const eqs = em[1].split(/\s+\/\s+|／/).map(x => x.trim()).filter(Boolean);   // 「 / 」で別の書き方（1/2O2 の分数は空白なし）
+    if (!eqs.length || eqs.some(x => !parseEquation(x))) throw new Error(`反応式として読めません：${body}`);
+    return { ...f, kind: 'equation', eq: eqs[0], eqs };
   }
   if (SELF_WORDS.test(body)) {
     const sm = body.match(/^(証明|図示|記述|略|解答参照)\s*[:：]?\s*(.*)$/);
@@ -415,6 +430,13 @@ function checkField0(field, input) {
       const cands = [t, t.replace(/^[^：:]{1,40}[：:]\s*/, '')].map(normWord);   // 「ラベル：語句」と書いても読む
       return { ok: field.alts.some(a => cands.includes(normWord(a))) };
     }
+    if (field.kind === 'formula' || field.kind === 'equation') {
+      const t = String(input.text || '').trim().replace(/^[^：:]{1,40}[：:]\s*/, '');
+      if (!t) return { ok: false, error: '答えが空です', syntax: true };
+      if (field.kind === 'formula') return checkFormula(t, field.alts);
+      const rs = field.eqs.map(q => checkEquation(t, q));
+      return rs.find(r => r.ok) || rs.find(r => r.error) || rs[0];
+    }
     if (input.mode === 'cases') {
       const rows = input.rows.filter(r => r.cond.trim() || r.val.trim());
       if (!rows.length) return { ok: false, error: '答えが空です', syntax: true };
@@ -471,6 +493,8 @@ export function fieldHint(f) {
     case 'ratio': return `${f.items.map((_, i) => 'abcde'[i]).join(':')} の形で`;
     case 'range': return '例：a<-3 または 3<a、-1<=x<2、なし';
     case 'word': return '語句で答える';
+    case 'formula': return '化学式で（例：C6H12O6、HCO3-、Fe^3+）';
+    case 'equation': return '反応式で（例：2H2 + O2 -> 2H2O）';
     default: return '';
   }
 }
@@ -491,6 +515,8 @@ export function fieldTeX(f) {
     case 'range': return condTeX(f.src);
     case 'select': return `\\text{${texText(f.opts[0])}}`;
     case 'word': return `\\text{${texText(f.alts[0])}}`;
+    case 'formula': return formulaTeX(f.alts[0]) ?? `\\text{${texText(f.alts[0])}}`;
+    case 'equation': return equationTeX(f.eq) ?? `\\text{${texText(f.eq)}}`;
     case 'multi': return `\\text{${texText(f.ans.map(i => f.opts[i]).join('，'))}}`;
     case 'order': return `\\text{${texText(f.opts.join(' → '))}}`;
     case 'cases': return `\\begin{cases}${f.cases.map(c => `${t(c.valSrc)} & (${condTeX(c.condSrc)})`).join('\\\\')}\\end{cases}`;
@@ -527,6 +553,8 @@ export function fieldToText(f) {
     case 'self': return lab + f.sub + (f.text ? `：${f.text}` : '');
     case 'select': return lab + `選択{ ${f.opts.join(' | ')} }`;
     case 'word': return lab + `語句{ ${f.alts.join(' / ')} }`;
+    case 'formula': return lab + `化学式{ ${f.alts.join(' / ')} }`;
+    case 'equation': return lab + `反応式{ ${f.eqs.join(' / ')} }`;
     case 'multi': return lab + `複数選択{ ${f.opts.join(' | ')} }=${f.ans.map(i => i + 1).join(',')}`;
     case 'order': return lab + `順序{ ${f.opts.join(' | ')} }`;
     case 'expr': return lab + valText(f.value);

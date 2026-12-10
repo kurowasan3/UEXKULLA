@@ -1,0 +1,7 @@
+{
+ "name": "st-stearic",
+ "kind": "structure",
+ "alt": "ステアリン酸（炭素18の飽和脂肪酸）",
+ "smiles": "CCCCCCCCCCCCCCCCCC(=O)O",
+ "scale": 0.7
+}

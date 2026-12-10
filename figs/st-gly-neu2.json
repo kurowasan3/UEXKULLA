@@ -1,0 +1,7 @@
+{
+ "name": "st-gly-neu2",
+ "kind": "structure",
+ "alt": "グリシンの電荷をもたない形（NH2 と COOH）",
+ "smiles": "NCC(=O)O",
+ "scale": 1.0
+}

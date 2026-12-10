@@ -1,0 +1,7 @@
+{
+ "name": "st-guanine",
+ "kind": "structure",
+ "alt": "グアニンの構造式",
+ "smiles": "Nc1nc2[nH]cnc2c(=O)[nH]1",
+ "scale": 1.0
+}

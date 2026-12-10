@@ -1,0 +1,7 @@
+{
+ "name": "st-thymine-q",
+ "kind": "structure",
+ "alt": "チミンの構造式",
+ "smiles": "Cc1c[nH]c(=O)[nH]c1=O",
+ "scale": 1.0
+}

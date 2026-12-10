@@ -120,6 +120,7 @@ def load_content(content):
 def data_version(files, tax_path):
     h = hashlib.sha256()
     extra = [tax_path.parent / 'tags.json', tax_path.parent / 'choices.json', tax_path.parent / 'figures.json', tax_path.parent / 'values.json', tax_path.parent / 'techniques.json'] + sorted((tax_path.parent / 'collections').glob('*.json'))
+    extra += sorted((tax_path.parent / 'figs').glob('*'))   # UEXKULLA：問題の図（SVG と index.json）
     for p in [tax_path] + list(files) + [x for x in extra if x.exists()]:
         h.update(p.name.encode())
         h.update(p.read_bytes())
@@ -141,7 +142,42 @@ def plain(tex):
 AFTER = re.compile(r'図示|概形|グラフを(?:かけ|描け|書け|かき|描き)|図に(?:示|かけ)|領域を(?:求め|図)|軌跡|どのような(?:図形|曲線|直線|円|線|領域)|どんな(?:図形|曲線|直線)|表す図形|描く図形|えがく図形')   # figure_candidates.py と同じ
 
 
-def entry_and_body(p, unknown):
+# UEXKULLA：問題の図。本文・解説・選択肢の [[図:名前]] を content/figs/<名前>.svg に置き換える（tools/make_figs.py が作る）
+FIGRE = re.compile(r'\[\[図:([a-z0-9][a-z0-9-]*)\]\]')
+_FIGS = {}
+
+
+def load_figs(content):
+    d = Path(content) / 'figs'
+    ip = d / 'index.json'
+    idx = json.loads(ip.read_text(encoding='utf-8')) if ip.exists() else {}
+    _FIGS.clear()
+    for name, info in idx.items():
+        sp = d / f'{name}.svg'
+        if sp.exists():
+            svg = sp.read_text(encoding='utf-8').strip()
+            m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+            w = info.get('w') or (round(float(m.group(1)) * 1.7) if m and 'stroke-width:' in svg else round(float(m.group(1)) * 1.15) if m else 360)
+            _FIGS[name] = {'svg': svg, 'alt': info['alt'], 'cap': info.get('cap', ''), 'w': w}
+
+
+def fig_html(name):
+    f = _FIGS[name]
+    cap = f'<figcaption>{f["cap"]}</figcaption>' if f['cap'] else ''
+    alt = f['alt'].replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+    return f'<figure class="pfig" style="--fig-w:{f["w"]}px"><div class="fig-body" role="img" aria-label="{alt}">{f["svg"]}</div>{cap}</figure>'
+
+
+def put_figs(html, pid, missing):
+    def rep(m):
+        if m.group(1) not in _FIGS:
+            missing.append(f'{pid}: 図 {m.group(1)} が content/figs/ に無い')
+            return m.group(0)
+        return fig_html(m.group(1))
+    return FIGRE.sub(rep, html)
+
+
+def entry_and_body(p, unknown, missing=None):
     ctx = {'id': p['id'], 'unknown': unknown}
     e = {'id': p['id'], 'f': p['field'], 'lv': p['level']}
     if p.get('minutes'):
@@ -158,6 +194,17 @@ def entry_and_body(p, unknown):
     if p.get('grading', {}).get('format') == 'lemma-input/1':
         b['in'] = p['grading']['spec']
         e['in'] = 1
+    if missing is None:
+        missing = []
+    for k in ('q', 'a', 's', 'k'):
+        if '[[図:' in b[k]:
+            b[k] = put_figs(b[k], p['id'], missing)
+    names = FIGRE.findall(b.get('in', ''))
+    for n in names:
+        if n not in _FIGS:
+            missing.append(f'{p["id"]}: 選択肢の図 {n} が content/figs/ に無い')
+    if any(n in _FIGS for n in names):
+        b['figs'] = {n: {'svg': _FIGS[n]['svg'], 'alt': _FIGS[n]['alt']} for n in dict.fromkeys(names) if n in _FIGS}
     return e, b
 
 
@@ -237,6 +284,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
     tax, meta, problems, files = load_content(content)
     version = data_version(files, content / 'taxonomy.json')
     unknown = set()
+    load_figs(content)
+    missing_figs = []
     tagdict = TG.load(content)
     cmap = TG.canonical_map(tagdict) if tagdict else {}
     alias = {t['name']: t.get('aliases', []) for t in tagdict['tags']} if tagdict else {}
@@ -268,11 +317,11 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
         if p['quality']['status'] != 'published':
             hidden += 1
             continue
-        e, b = entry_and_body(p, unknown)
+        e, b = entry_and_body(p, unknown, missing_figs)
         if e.get('tg'):
             e['tg'] = list(dict.fromkeys(TG.to_canonical(t, cmap) for t in e['tg']))
         words = [p.get('theme', ''), fname.get(p['field'], '')] + e.get('tg', []) + [a for t in e.get('tg', []) for a in alias.get(t, [])]
-        search.append([p['id'], TG.norm(plain(' '.join(words)) + ' ' + plain(p['statement']['tex']))])
+        search.append([p['id'], TG.norm(plain(' '.join(words)) + ' ' + plain(FIGRE.sub(' ', p['statement']['tex'])))])
         # 問題の図：管理表の「図の式」（手書き）があればそれ、なければ問題文から自動で取り出したもの（問題文が同じときだけ）
         fg = p.get('figure')
         if fg:
@@ -318,6 +367,8 @@ def build(content=ROOT / 'content', out=ROOT / 'data'):
             e['ch'] = 1
         index.append(e)
         bodies.setdefault(chunk_of(p['id'], p['field']), {})[p['id']] = b
+    if missing_figs:
+        sys.exit('図が見つからない：\n  ' + '\n  '.join(missing_figs))
     used = {e['f'] for e in index}
     fields = [{'key': f['key'], 'subject': f['subject'], 'name': f['name']}
               for f in sorted(tax['fields'], key=lambda f: f['order']) if f['key'] in used]

@@ -71,6 +71,10 @@ def main():
         if unknown:
             errs.append(f'{tid}: 未対応の命令 {sorted(unknown)}')
         html[tid] = h
+        # UEXKULLA：[[図:名前]] の作図仕様（figs/名前.json）があるか
+        for fn in re.findall(r'\[\[図:([^\]]*)\]\]', ' '.join(str(it.get(k, '')) for k in ('q', 'answer', 'solution', 'idea', 'input'))):
+            if not (HERE.parent / 'figs' / f'{fn}.json').exists():
+                errs.append(f'{tid}: 図 {fn} の作図仕様（figs/{fn}.json）が無い')
         key = re.sub(r'\s+', '', h['q'])
         if key in existing_q:
             errs.append(f'{tid}: 既存の問題と問題文が同じ')

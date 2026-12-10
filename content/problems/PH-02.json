@@ -49,6 +49,61 @@
   }
  },
  {
+  "id": "PH-02-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "PH-02",
+  "level": 1,
+  "minutes": 15,
+  "theme": "酸素解離曲線とボーア効果",
+  "topic": "酸素解離曲線とボーア効果",
+  "statement": {
+   "tex": "図はヘモグロビンの酸素解離曲線である．実線は pH 7.4，破線は pH 7.2 のときで，どちらも $S=\\dfrac{P^n}{P_{50}^n+P^n}$（$n=2.7$，$P_{50}$ は実線 26 mmHg・破線 32 mmHg）で表せるとする．\n[[図:o2-dissociation]]\n\\begin{enumerate}\n\\item 赤血球の中で炭酸脱水酵素が触媒する，$\\mathrm{CO_2}$ と水から炭酸水素イオンと水素イオンができる反応式を書け．\n\\item 激しく運動している筋肉の毛細血管の中に近いのはどちらの曲線か．\n\\item 肺（100 mmHg）から筋肉（40 mmHg）へ移る間に放出される酸素は，飽和度にして何 % 分か．pH が 7.4 のままの場合（実線だけ）について，有効数字2桁で求めよ．\n\\item 筋肉では破線の曲線に移るとすると（肺では実線），放出される酸素は飽和度にして何 % 分か．有効数字2桁で求めよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{CO_2+H_2O\\rightleftharpoons HCO_3^-+H^+}$ (2) 破線 (3) $21$ (4) $33$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $\\boldsymbol{\\mathrm{CO_2+H_2O\\rightleftharpoons HCO_3^-+H^+}}$（炭酸 $\\mathrm{H_2CO_3}$ を経る）．\n\n(2) 運動中の筋肉では $\\mathrm{CO_2}$ と $\\mathrm{H^+}$ が多く pH が下がり，温度も高い．曲線は右にずれるので\\textbf{破線}．\n\n(3) 実線で $S(100)=97.4\\%$，$S(40)=76.2\\%$ なので $\\boldsymbol{21}$ %．\n\n(4) 肺では実線で 97.4%，筋肉では破線で $S(40)=64.6\\%$．$97.4-64.6=\\boldsymbol{33}$ %．pH が下がるだけで放出量は約 1.5 倍になる（\\textbf{ボーア効果}）．"
+   }
+  ],
+  "idea": {
+   "tex": "曲線が右にずれる＝同じ分圧で酸素を手放しやすい．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 反応式{ CO2 + H2O <=> HCO3^- + H^+ / CO2 + H2O -> HCO3^- + H^+ }\n(2) 選択{ 破線 | 実線 }\n(3) ≈21 (5%)\n(4) ≈33 (4%)"
+  },
+  "value": 3,
+  "methods": [],
+  "tags": [
+   "酸素解離曲線",
+   "ボーア効果",
+   "ヘモグロビン",
+   "反応式",
+   "グラフの読み取り",
+   "選択",
+   "化学式",
+   "計算",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "PH-02-002",
   "schema": "lemma.problem/1",
   "kind": "written",

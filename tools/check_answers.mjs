@@ -51,6 +51,13 @@ function selfCheck(f) {
     if (checkField(f, { choice: 1 }).ok !== false) throw new Error(`誤答の選択肢が正解になる（${f.src}）`);
     input = { choice: 0 };
   } else if (f.kind === 'word') input = { mode: 'plain', text: f.alts[0] };
+  else if (f.kind === 'formula') {
+    for (const a of f.alts) if (!checkField(f, { mode: 'plain', text: a }).ok) throw new Error(`別解の化学式が正解にならない（${a}）`);
+    input = { mode: 'plain', text: f.alts[0] };
+  } else if (f.kind === 'equation') {
+    for (const q of f.eqs) if (!checkField(f, { mode: 'plain', text: q }).ok) throw new Error(`別の書き方の反応式が正解にならない（${q}）`);
+    input = { mode: 'plain', text: f.eq };
+  }
   else if (f.kind === 'multi') {
     if (new Set(f.opts.map(o => o.trim())).size !== f.opts.length) throw new Error(`選択肢が重複している（${f.src}）`);
     input = { picks: f.ans };

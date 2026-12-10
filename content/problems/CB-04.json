@@ -148,6 +148,59 @@
   }
  },
  {
+  "id": "CB-04-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "CB-04",
+  "level": 1,
+  "minutes": 15,
+  "theme": "DNA 量の分布から細胞周期を読む",
+  "topic": "DNA 量の分布から細胞周期を読む",
+  "statement": {
+   "tex": "ふえている培養細胞の DNA を蛍光色素で染め，細胞ごとの DNA 量を測った結果が図である．\n[[図:dna-histogram]]\n\\begin{enumerate}\n\\item G2 期と M 期の細胞が含まれるのは A〜C のどれか．\n\\item A・B・C の細胞の割合はそれぞれ 60%・15%・25% だった．細胞周期の長さが 20 時間のとき，G1 期の長さ（時間）を求めよ（割合が時間に比例するとしてよい）．\n\\item 微小管の重合を妨げる薬剤（ノコダゾールなど）を加えて数時間おくと，どの部分の細胞が増えるか．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) C (2) $12$ (3) C"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) DNA 量が 2 倍（4）の\\textbf{C}．G2 期と，分裂を終えていない M 期の細胞．A は G1 期，B は DNA を合成中の S 期．\n\n(2) $20\\times0.60=\\boldsymbol{12}$ 時間．厳密には，ふえている集団では若い細胞が多い（G1 期の割合が時間の比より少し大きく出る）ので補正が要る．\n\n(3) 紡錘体ができず M 期で止まる（紡錘体チェックポイント）ので，\\textbf{C} の細胞が増える．"
+   }
+  ],
+  "idea": {
+   "tex": "DNA 量が 2 から 4 に増えるのが S 期．"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 選択{ C | A | B }\n(2) 12\n(3) 選択{ C | A | B }"
+  },
+  "methods": [],
+  "tags": [
+   "細胞周期",
+   "フローサイトメトリー",
+   "DNA量",
+   "グラフの読み取り",
+   "選択",
+   "計算",
+   "実験考察",
+   "図"
+  ],
+  "provenance": {
+   "created": "2026-12-10"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "CB-04-004",
   "schema": "lemma.problem/1",
   "kind": "written",
