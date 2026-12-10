@@ -35,6 +35,7 @@ jobs:
         run: |
           pip install openpyxl jsonschema sympy antlr4-python3-runtime==4.11 rdkit==2026.9.3
           npm install --no-save --no-package-lock playwright @electric-sql/pglite
+          sudo apt-get update -q   # 実行環境のパッケージ一覧が古いと、ブラウザの依存（フォントなど）が見つからず失敗する
           npx playwright install --with-deps chromium
       - name: 検査（node tests/run.mjs --e2e）
         run: node tests/run.mjs --e2e
