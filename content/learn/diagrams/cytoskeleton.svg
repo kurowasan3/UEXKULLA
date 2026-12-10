@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<path d="M40 150C40 70 120 30 210 34C300 38 366 80 362 156C358 238 290 272 200 268C110 264 40 232 40 150Z" class="fcell"/>
+<path d="M50 150C50 78 124 42 210 44C296 48 354 88 352 156C348 232 286 260 200 258C114 254 50 224 50 150Z" class="actin"/>
+<path d="M70 210L170 230M80 96L170 70" class="actin"/>
+<ellipse cx="150" cy="150" rx="46" ry="38" class="fn"/>
+<path d="M104 150c0-26 20-46 46-48M196 150c0 26-20 46-46 48M110 128c12-14 30-20 44-18M190 172c-12 14-30 20-44 18" class="go"/>
+<circle cx="228" cy="140" r="6" class="dot"/><circle cx="236" cy="146" r="6" class="dot"/>
+<path d="M232 143L340 90M232 143L350 160M232 143L320 238M232 143L250 50M232 143L200 252M232 143L330 200" class="er"/>
+<circle cx="300" cy="104" r="12" class="fv"/><path d="M291 113l-6 8M298 116l-2 9" class="head"/>
+<path d="M44 186l-12 8M44 116l-12-8" class="valve"/>
+</svg>

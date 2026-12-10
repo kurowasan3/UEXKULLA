@@ -78,3 +78,11 @@ export function modelNote(note) {
   if (!note) return '';
   return `<details class="lr-model" open><summary>このモデルの仮定と限界</summary>${note.assume ? `<p><b>仮定</b>：${e(note.assume)}</p>` : ''}${note.range ? `<p><b>適用範囲</b>：${e(note.range)}</p>` : ''}${note.real ? `<p><b>実際との違い</b>：${e(note.real)}</p>` : ''}</details>`;
 }
+// 画面の好み（タブ・表示の切替など）は端末だけに置く（同期する記録には入れない）
+export function pref(k, v) {
+  try {
+    if (v === undefined) { const s = localStorage.getItem('uexkulla-learn-' + k); return s == null ? null : JSON.parse(s); }
+    localStorage.setItem('uexkulla-learn-' + k, JSON.stringify(v));
+  } catch { /* 保存できない環境では覚えない */ }
+  return v;
+}

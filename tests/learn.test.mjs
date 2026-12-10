@@ -37,6 +37,24 @@ ok(m.a.best === 0.8 && m.a.last === 0.2 && m.a.n === 3 && m.a.t === 90 && m.b, '
 const merged = mergeState({ schema: 1, log: [], lrec: { x: { best: 1, last: 1, n: 1, t: 5 } } }, { schema: 1, log: [], lrec: { y: { best: 0.5, last: 0.5, n: 1, t: 6 } } });
 ok(merged.lrec.x && merged.lrec.y, '同期（mergeState）で学ぶの記録を両方残す');
 
+// 図：部位の説明・ピンの位置（図の中・近すぎない）・順序の参照
+for (const d of L.diagrams) {
+  const vb = (d.svg.match(/viewBox="([^"]+)"/) || [])[1].split(/\s+/).map(Number);
+  ok(d.parts.length >= 4, `図 ${d.id}：部位が4つ以上`);
+  for (const p of d.parts) {
+    ok(p.label && p.struct && p.func, `図 ${d.id}/${p.label}：名前・構造・機能`);
+    ok(p.x >= vb[0] + 8 && p.x <= vb[0] + vb[2] - 8 && p.y >= vb[1] + 8 && p.y <= vb[1] + vb[3] - 8, `図 ${d.id}/${p.label}：ピンが図の中`);
+    ok(!p.concept || L.cById[p.concept], `図 ${d.id}/${p.label}：概念 ${p.concept} がある`);
+  }
+  for (let i = 0; i < d.parts.length; i++) for (let j = i + 1; j < d.parts.length; j++) {
+    const a = d.parts[i], b = d.parts[j];
+    ok(Math.hypot(a.x - b.x, a.y - b.y) >= 22, `図 ${d.id}：ピン ${a.label} と ${b.label} が近すぎて押し分けられない`);
+  }
+  ok(new Set(d.parts.map(p => p.label)).size === d.parts.length, `図 ${d.id}：部位の名前が重複`);
+  ok(new Set(d.parts.map(p => p.func)).size === d.parts.length, `図 ${d.id}：機能の説明が重複（機能の問題が成り立たない）`);
+  for (const o of d.orders) ok(o.seq.every(id => d.parts.some(p => p.id === id)) && new Set(o.seq).size === o.seq.length, `図 ${d.id}：順序「${o.title}」の部位`);
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');

@@ -1121,3 +1121,86 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .lr-pred { border: 1.5px dashed var(--key); border-radius: 10px; padding: 8px 12px; background: var(--key-soft); }
 .lr-ok { color: var(--ok-ink); font-weight: 700; } .lr-ng { color: var(--bad-ink); font-weight: 700; }
 .lr-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .02em; word-break: break-all; }
+
+/* 学ぶの図（FLORA の図の塗り分けを引き継ぐ。色はテーマに合わせて変わる） */
+.dg svg { display: block; width: 100%; height: auto; }
+.dg svg *, svg.dg * { fill: none; stroke: var(--dg-line); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.dg .thin, .dg .t { stroke-width: .9; }
+.dg .dot { fill: var(--dg-line); stroke: none; }
+.dg .fcell { fill: var(--gg-white); }
+.dg .fn { fill: var(--gg-purple); } .dg .fnl { fill: var(--gg-purple); stroke-width: 1; filter: brightness(.88); }
+.dg .er { stroke: #7a8fb8; stroke-width: 2.2; }
+.dg .go { stroke: #c08a3e; stroke-width: 3; }
+.dg .fv, .dg .fly { fill: var(--gg-pink); }
+.dg .fc2 { fill: var(--gg-teal); }
+.dg .fb { fill: var(--gg-orange); } .dg .fmat { fill: var(--gg-yellow); } .dg .cris { fill: var(--gg-orange); stroke-width: 1.2; }
+.dg .fdna { fill: var(--gg-purple); }
+.dg .fwall { fill: var(--gg-green2); stroke-width: 1.2; }
+.dg .fvac { fill: var(--gg-blue); }
+.dg .fch { fill: var(--gg-green); } .dg .fstr { fill: var(--gg-green); stroke-dasharray: 2 2; } .dg .fgr { fill: var(--gg-green2); stroke-width: .8; }
+.dg .fven { fill: var(--gg-blue); } .dg .fart { fill: var(--gg-red); }
+.dg .valve { stroke-width: 3; stroke: var(--dg-ink); }
+.dg .fsa { fill: #e8a33d; stroke: none; }
+.dg .vessel { stroke-width: 9; } .dg .vessel.art { stroke: #d26b5d; } .dg .vessel.art2 { stroke: #d98d81; stroke-width: 6; }
+.dg .fbow { fill: var(--gg-yellow); } .dg .fglo { fill: var(--gg-red); }
+.dg .tub { stroke: #c9a24a; stroke-width: 10; } .dg .duct { stroke: #b0864a; stroke-width: 14; }
+.dg .fsoma { fill: var(--gg-yellow); } .dg .den { stroke-width: 3; stroke: #b99a3c; } .dg .axon { stroke-width: 4; stroke: #b99a3c; }
+.dg .fmy { fill: var(--gg-white); } .dg .fknob { fill: var(--gg-yellow); } .dg .fdot { fill: var(--gg-purple); stroke-width: .8; }
+.dg .fnerve { fill: var(--gg-yellow); } .dg .fscl { fill: var(--gg-white); } .dg .fcho { fill: #7b5c4a; } .dg .fret { fill: var(--gg-pink); }
+.dg .fvit { fill: var(--gg-blue); stroke-width: .8; } .dg .fcor { fill: var(--gg-blue); } .dg .iris { stroke-width: 5; stroke: #6b4b8f; }
+.dg .flens { fill: var(--gg-teal); } .dg .fcil { fill: var(--gg-red); } .dg .zon { stroke-dasharray: 2 2; stroke-width: 1; } .dg .fmac { fill: #e0b23a; stroke: none; }
+.dg .fskin { fill: var(--gg-orange); } .dg .fcanal { fill: var(--gg-white); stroke: none; } .dg .drum { stroke-width: 3; stroke: #b8574a; }
+.dg .ossi { stroke-width: 3; } .dg .fos { fill: var(--gg-brown); } .dg .fcoch { fill: var(--gg-yellow); } .dg .coch { stroke-width: 2; }
+.dg .fsc { fill: var(--gg-teal); } .dg .nerve2 { stroke-width: 6; stroke: #c9a63e; } .dg .tube { stroke-width: 7; stroke: #d6a08c; }
+.dg .fmusc { fill: var(--gg-gray); stroke: none; } .dg .actin { stroke: #3d8b5c; stroke-width: 2.4; } .dg .myosin { stroke: #b0473a; stroke-width: 5; }
+.dg .head { stroke: #b0473a; stroke-width: 1.6; } .dg .zline { stroke-width: 4; stroke: var(--dg-ink); } .dg .mline { stroke-width: 1; stroke-dasharray: 3 3; }
+.dg .brk { stroke-width: 1.2; }
+.dg .finteg { fill: var(--gg-green2); } .dg .fnuc { fill: var(--gg-green); } .dg .fsac { fill: var(--gg-white); }
+.dg .fanti { fill: var(--gg-gray); } .dg .fpn { fill: var(--gg-purple); } .dg .fegg { fill: var(--gg-pink); } .dg .fsyn { fill: var(--gg-orange); }
+.dg .ptube { stroke: #c08a3e; stroke-width: 5; }
+.dg .cut { stroke-width: 3; stroke: #d0b24e; } .dg .fep { fill: var(--gg-white); } .dg .fpal { fill: var(--gg-green2); } .dg .fspo { fill: var(--gg-green); }
+.dg .fbun { fill: var(--gg-yellow); stroke-dasharray: 3 2; } .dg .fxy { fill: var(--gg-blue); } .dg .fph { fill: var(--gg-orange); } .dg .fguard { fill: var(--gg-green2); }
+.dg .fphos { fill: var(--gg-yellow); } .dg .fsug { fill: var(--gg-pink); } .dg .bond { stroke-width: 2; }
+.dg .fbaseA { fill: #f1a99b; } .dg .fbaseT { fill: #f6d27a; } .dg .fbaseG { fill: #9dcf8f; } .dg .fbaseC { fill: #9cc1ec; }
+.dg .hb { stroke-dasharray: 2 2; stroke-width: 1.2; }
+.dg text, .dg text.lt { fill: #1c1d21; stroke: none; font-size: 13px; font-weight: 700; text-anchor: middle; font-family: var(--sans); }
+.dg text.sm { fill: var(--dg-ink); font-size: 12px; }
+.dg .fcer { fill: var(--gg-pink); } .dg .gyr { stroke-width: 1; } .dg .fdien { fill: var(--gg-orange); } .dg .fmid { fill: var(--gg-yellow); }
+.dg .fmed { fill: var(--gg-green); } .dg .fspin { fill: var(--gg-teal); } .dg .fcbl { fill: var(--gg-purple); } .dg .fpit { fill: var(--gg-red); }
+.dg .fecto { fill: var(--gg-blue); } .dg .fmeso { fill: var(--gg-red); } .dg .fendo { fill: var(--gg-yellow); } .dg .farch { fill: var(--gg-white); } .dg .fblas { fill: var(--gg-white); }
+.dg .lip { stroke-width: 4; stroke: var(--dg-ink); }
+.dg .fhead { fill: var(--gg-yellow); } .dg .tail { stroke-width: 1.2; } .dg .fprot { fill: var(--gg-purple); } .dg .pore { stroke-width: 6; stroke: var(--gg-blue); }
+.dg .fhead { fill: var(--gg-yellow); } .dg .tail { stroke-width: 1.2; } .dg .fprot { fill: var(--gg-purple); } .dg .pore { stroke-width: 6; stroke: var(--gg-blue); }
+.dg .sugar { stroke-width: 1.4; } .dg .fsugc { fill: var(--gg-green2); }
+.dg .arw { stroke: var(--dg-line); stroke-width: 1.8; }
+/* 学ぶの図：ピン・ラベル・操作 */
+.dgv { position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; touch-action: none; }
+.dgv svg { max-height: 62vh; }
+.dg .pin circle { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+.dg .pin text { fill: var(--accent); font-size: 12px; font-weight: 800; text-anchor: middle; stroke: none; }
+.dg .pin .lead { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 2 2; fill: none; }
+.dg .pin .tip { fill: var(--accent); stroke: none; }
+.dg .pin { cursor: pointer; } .dg .pin:focus { outline: none; } .dg .pin:focus circle { stroke-width: 4; }
+.dg .pin.sel circle { fill: var(--accent); } .dg .pin.sel text { fill: var(--on-accent); }
+.dg .pin.ok circle { fill: var(--good); stroke: var(--good); } .dg .pin.ok text { fill: #fff; }
+.dg .pin.ng circle { stroke: var(--bad); stroke-width: 3; }
+.dg .plab text { fill: var(--dg-ink); font-size: 11.5px; font-weight: 700; stroke: var(--card); stroke-width: 3.5px; paint-order: stroke; font-family: var(--sans); }
+.dg-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.dg-tools .btn.small { min-width: 44px; min-height: 36px; padding: 4px 10px; }
+.dg-lbl { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; margin-left: auto; min-height: 36px; }
+.dg-hint { margin: 4px 0 0; }
+.dg-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.dg-legend button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 7px 10px; font: inherit; color: var(--ink); cursor: pointer; min-height: 40px; }
+.dg-legend b { color: var(--accent); margin-right: 4px; }
+.dg-opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.dg-fopts { display: grid; gap: 6px; } .dg-fopt { text-align: left; white-space: normal; line-height: 1.5; height: auto; padding: 8px 12px; }
+.dg-fopt.ng { border-color: var(--bad); } .dg-fopt.used { opacity: .7; }
+.dg-fb { min-height: 1.6em; margin-top: 6px; font-size: 14px; }
+.dg-flash { color: var(--ok-ink); background: var(--ok-soft); border-radius: 8px; padding: 6px 10px; }
+.dg-seq { margin: 6px 0; padding-left: 22px; } .dg-seq li { margin: 2px 0; }
+.dg-match { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 8px; }
+.dg-match > div { display: grid; gap: 6px; align-content: start; }
+.chipbtn { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.chipbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chipbtn.used { opacity: .65; } .chipbtn.okc { border-color: var(--good); background: var(--good-soft); } .chipbtn.ngc { border-color: var(--bad); background: var(--bad-soft); }
+.btn.small { font-size: 13px; }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<g><circle cx="22" cy="40" r="11" class="fv"/><circle cx="48" cy="40" r="11" class="fxy"/><circle cx="74" cy="40" r="11" class="fmat"/><circle cx="100" cy="40" r="11" class="fv"/><circle cx="126" cy="40" r="11" class="fch"/><circle cx="152" cy="40" r="11" class="fxy"/><circle cx="178" cy="40" r="11" class="fmat"/></g>
+<path d="M33 40h4M59 40h4M85 40h4M111 40h4M137 40h4M163 40h4" class="bond"/>
+<path d="M210 30c10-24 26-24 30 0s20 24 30 0s20-24 30 0s20 24 30 0s20-24 30 0" class="axon"/>
+<path d="M230 48h16M262 48h16M294 48h16" class="hb"/>
+<path d="M216 66h150M216 82h150" class="thin"/>
+<path d="M350 60l16 6-16 6M350 76l16 6-16 6" class="thin"/>
+<path d="M60 130c40-30 90-10 80 30s-60 40-80 10s30-50 50-30s-10 50-40 40" class="axon"/>
+<path d="M150 150c18 10 18 40 0 48" class="den"/>
+<circle cx="96" cy="196" r="8" class="fb"/>
+<g><circle cx="270" cy="156" r="24" class="fv"/><circle cx="318" cy="156" r="24" class="fxy"/><circle cx="270" cy="204" r="24" class="fch"/><circle cx="318" cy="204" r="24" class="fmat"/></g>
+<circle cx="294" cy="180" r="7" class="fn"/>
+</svg>

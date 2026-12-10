@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<path d="M40 30H180V76H40Z" class="fdien"/>
+<path d="M100 76V98" class="tube"/>
+<path d="M66 98C66 98 76 140 110 140C140 140 146 98 146 98Z" class="fpit"/>
+<path d="M120 98C126 112 132 124 140 128" class="thin"/>
+<path d="M150 230c-20-6-30 20-10 30c10 6 24 0 30-10c6 10 20 16 30 10c20-10 10-36-10-30c-10 2-16 10-20 10s-10-8-20-10z" class="fsa"/>
+<path d="M300 100h70v60h-70z" class="fcell"/><circle cx="335" cy="130" r="12" class="fn"/>
+<path d="M110 140V214" class="arw" marker-end="url(#ah)"/>
+<path d="M190 236C250 236 300 200 318 162" class="arw" marker-end="url(#ah)"/>
+<path d="M150 214C210 170 200 70 184 56" class="hb" marker-end="url(#ah)"/>
+<path d="M134 214C170 180 160 130 146 120" class="hb" marker-end="url(#ah)"/>
+<path d="M100 76V98" class="thin"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dot"/></marker></defs>
+</svg>

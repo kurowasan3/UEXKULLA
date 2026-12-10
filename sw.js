@@ -29,6 +29,7 @@ const FILES = [
   "js/learn/core.js",
   "js/learn/kit.js",
   "js/learn/index.js",
+  "js/learn/diagrams.js",
   "privacy.html",
   "terms.html",
   "vendor/katex.min.js",

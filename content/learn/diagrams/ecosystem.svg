@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<circle cx="50" cy="40" r="22" class="fmat"/><path d="M50 8V2M50 78V72M18 40H12M88 40H82M27 17l-4-4M73 63l4 4M73 17l4-4M27 63l-4 4" class="thin"/>
+<path d="M0 230H400V300H0Z" class="fos"/>
+<path d="M110 230V160" class="stem"/><path d="M110 170c-30-10-40-40-20-50c20 6 24 30 20 50zM110 184c30-10 44-36 26-48c-20 4-28 26-26 48z" class="fch"/>
+<ellipse cx="210" cy="190" rx="26" ry="14" class="fmat"/><circle cx="236" cy="184" r="8" class="fmat"/>
+<path d="M300 200c0-30 40-40 60-20c10 10 6 30-10 34h-40c-6 0-10-6-10-14z" class="fb"/><circle cx="352" cy="176" r="4" class="dot"/>
+<path d="M60 250c10-10 20 0 16 6M90 262c6-10 16-6 14 2M150 256c6-8 14-2 12 4" class="thin"/>
+<path d="M200 262h20v14h-20zM240 266c0-6 8-8 10 0z" class="fv"/>
+<path d="M70 62L100 120" class="arw" marker-end="url(#ah)"/>
+<path d="M134 168L180 186" class="arw" marker-end="url(#ah)"/>
+<path d="M238 192L296 198" class="arw" marker-end="url(#ah)"/>
+<path d="M110 232L200 262M210 204L214 256M320 214L240 262" class="hb" marker-end="url(#ah)"/>
+<path d="M230 262C300 250 200 120 130 140" class="hb" marker-end="url(#ah)"/>
+<path d="M210 176c0-20 10-30 20-36M320 182c0-22 10-36 20-40" class="hb"/>
+<path d="M290 40h80v36h-80z" class="fcell"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dot"/></marker></defs>
+</svg>
