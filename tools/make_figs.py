@@ -333,7 +333,40 @@ def draw(sp):
     return svg(W, H, ''.join(out))
 
 
-KINDS = {'structure': structure, 'pedigree': pedigree, 'gel': gel, 'plot': plot, 'tree': tree, 'draw': draw}
+def bars(sp):
+    """棒グラフ（平均 ± 誤差棒、個々の点、有意差の印）"""
+    G = sp['groups']
+    W, H = sp.get('size', [360, 230])
+    L, R, T, B = 56, 12, 20, 46
+    ymax = sp.get('ymax') or max(g['value'] + g.get('err', 0) for g in G) * 1.3
+    ty = lambda v: H - B - v / ymax * (H - T - B)
+    bw = (W - L - R) / len(G)
+    out = [line(L, H - B, W - R, H - B), line(L, H - B, L, T - 6)]
+    for v in sp.get('ticks', []):
+        out.append(line(L - 4, ty(v), L, ty(v)))
+        out.append(text(L - 7, ty(v), f'{v:g}', anchor='end', size=11))
+    out.append(f'<text x="14" y="{f1((T + H - B) / 2)}" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" transform="rotate(-90 14 {f1((T + H - B) / 2)})" dominant-baseline="middle">{esc(sp.get("ylabel", ""))}</text>')
+    for i, g in enumerate(G):
+        x = L + bw * (i + 0.5)
+        cls = ' class="accf"' if g.get('acc') else ''
+        out.append(f'<rect x="{f1(x - bw * 0.3)}" y="{f1(ty(g["value"]))}" width="{f1(bw * 0.6)}" height="{f1(ty(0) - ty(g["value"]))}" fill="currentColor" fill-opacity="0.15"{cls}/>')
+        if g.get('err'):
+            out.append(line(x, ty(g['value'] - g['err']), x, ty(g['value'] + g['err'])))
+            out.append(line(x - 6, ty(g['value'] + g['err']), x + 6, ty(g['value'] + g['err'])))
+            out.append(line(x - 6, ty(g['value'] - g['err']), x + 6, ty(g['value'] - g['err'])))
+        for k, v in enumerate(g.get('pts', [])):
+            out.append(f'<circle cx="{f1(x - 8 + 8 * k)}" cy="{f1(ty(v))}" r="2.6" fill="currentColor" stroke="none"/>')
+        for j, lab in enumerate(g['label'].split('\n')):
+            out.append(text(x, H - B + 14 + j * 13, lab, size=11))
+    for a, b2, mark in sp.get('sig', []):
+        xa, xb = L + bw * (a + 0.5), L + bw * (b2 + 0.5)
+        top = max(G[a]['value'] + G[a].get('err', 0), G[b2]['value'] + G[b2].get('err', 0)) * 1.08 + ymax * 0.03 * (b2 - a)
+        out.append(f'<path d="M{f1(xa)} {f1(ty(top) + 5)}V{f1(ty(top))}H{f1(xb)}V{f1(ty(top) + 5)}"/>')
+        out.append(text((xa + xb) / 2, ty(top) - 8, mark, size=12, bold=True))
+    return svg(W, H, ''.join(out))
+
+
+KINDS = {'bars': bars, 'structure': structure, 'pedigree': pedigree, 'gel': gel, 'plot': plot, 'tree': tree, 'draw': draw}
 BAD = re.compile(r'<script|foreignObject|\son\w+=|href=|<image|<iframe|<object|<embed|url\(', re.I)
 
 

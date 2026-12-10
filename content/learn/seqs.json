@@ -1,0 +1,88 @@
+{
+ "schema": "uexkulla.seqs/1",
+ "note": "配列解析の教材。実在の配列は UniProt / NCBI の公開配列の抜粋（ID を付記）。phylo は教材用の仮想配列（実在の生物ではない）",
+ "seqs": [
+  {
+   "id": "seq",
+   "title": "配列の表示・翻訳・ORF",
+   "concepts": [
+    "translation",
+    "dna-structure"
+   ],
+   "sources": [
+    "ncbi-bookshelf"
+   ],
+   "dna": [
+    {
+     "name": "ヒト β グロビン（HBB）コード配列の先頭 93 塩基（NM_000518）",
+     "seq": "ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGG"
+    },
+    {
+     "name": "鎌状赤血球症の変異（β グロビンの 6 番目の Glu の GAG→GTG。開始コドンから数えて 7 番目のコドン）",
+     "seq": "ATGGTGCATCTGACTCCTGTGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGG"
+    }
+   ]
+  },
+  {
+   "id": "align",
+   "title": "配列アラインメント（グロビン）",
+   "concepts": [
+    "alignment",
+    "blast"
+   ],
+   "sources": [
+    "nw1970",
+    "sw1981"
+   ],
+   "protein": [
+    {
+     "name": "ヒト ヘモグロビン β（P68871）",
+     "seq": "MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH"
+    },
+    {
+     "name": "ヒト ヘモグロビン α（P69905）",
+     "seq": "MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR"
+    },
+    {
+     "name": "ヒト ミオグロビン（P02144）",
+     "seq": "MGLSDGEWQLVLNVWGKVEADIPGHGQEVLIRLFKGHPETLEKFDKFKHLKSEDEMKASEDLKKHGATVLTALGGILKKKGHHEAEIKPLAQSHATKHKIPVKYLEFISECIIQVLQSKHPGDFGADAQGAMNKALELFRKDMASNYKELGFQG"
+    }
+   ]
+  },
+  {
+   "id": "phylo",
+   "title": "系統樹の構築（仮想配列）",
+   "concepts": [
+    "phylogeny",
+    "alignment"
+   ],
+   "sources": [
+    "nj1987",
+    "jc1969"
+   ],
+   "aligned": [
+    {
+     "name": "種A",
+     "seq": "TTTCCACATGCAATTCAAAGCGATGTCCGTAATGTAGGCGAAATAGTACACCATTTTACA"
+    },
+    {
+     "name": "種B",
+     "seq": "TTTCCAGATGCAATTAAAAGCGATGTCCGTAATGTAGGCGAAATAATAAACCATTTTACG"
+    },
+    {
+     "name": "種C",
+     "seq": "TTTCCTCAAGCGGTTCAAAACCATGTCCGTACTGTAGGCGAAAGAGGAAGCTATTTTACG"
+    },
+    {
+     "name": "種D",
+     "seq": "TTTCCTCATGCGAGTCAAAACCATGAGCGTACTGTAGGCGAAAGAGTAAACTATTTTACG"
+    },
+    {
+     "name": "種E",
+     "seq": "TCACCTAATACTAATCAAACCCATGCCCGTAATGTAAGGGAGATAGTAAACCATTTCACG"
+    }
+   ],
+   "truth": "((種A,種B),(種C,種D),種E)"
+  }
+ ]
+}

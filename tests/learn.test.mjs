@@ -134,6 +134,18 @@ for (const d of L.diagrams) {
   const po = fitOf(D.population, 0); near(po.p[0], 385, 15, 'データ（個体群）：K ≈ 385');
 }
 
+// 配列：教材の DNA を翻訳すると、併記したタンパク質の先頭と一致（HBB）。仮想配列から近隣結合法で作った木の分かれ方
+{
+  const M = await import('../js/learn/models.js');
+  const sq = L.seqs.find(s => s.id === 'seq'), al = L.seqs.find(s => s.id === 'align'), ph = L.seqs.find(s => s.id === 'phylo');
+  ok(al.protein[0].seq.startsWith(M.translate(sq.dna[0].seq)), 'HBB のコード配列の翻訳が β グロビンの先頭と一致');
+  ok(M.translate(sq.dna[1].seq)[6] === 'V' && M.translate(sq.dna[0].seq)[6] === 'E', '鎌状赤血球症の変異：第 6 コドン（開始の Met を含めて 7 番目）E → V');
+  const names = ph.aligned.map(a => a.name), D = ph.aligned.map(a => ph.aligned.map(b => M.jc(M.pdist(a.seq, b.seq))));
+  const cl = M.clades(M.nj(names, D).tree);
+  ok(cl.includes('種A,種B') || cl.includes('種C,種D,種E'), `近隣結合法が仮想配列の木を回復（${cl}）`);
+  ok(cl.includes('種C,種D') || cl.includes('種A,種B,種E'), '近隣結合法：C と D がまとまる');
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');

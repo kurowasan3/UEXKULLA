@@ -1278,3 +1278,9 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .lab-q { margin: 10px 0 14px; } .lab-q p { margin: 4px 0; }
 .dshort { width: 120px; min-height: 36px; padding: 4px 8px; }
 .lr-card + .lr-card { margin-top: 10px; }
+/* 学ぶの配列解析 */
+.seqt th { white-space: nowrap; vertical-align: top; font-size: 12px; } .seqt td { text-align: left !important; }
+.seqt .cod.hl { background: var(--warn-soft); color: var(--warn-ink); border-radius: 3px; } .seqt .met { color: var(--ok-ink); font-weight: 800; } .seqt .stp { color: var(--bad-ink); font-weight: 800; }
+.alnpre { white-space: pre; overflow-x: auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.5; }
+.dp td, .dp th { text-align: center !important; padding: 3px 5px; } .dp td.on { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+textarea.explain.lr-mono { width: 100%; }

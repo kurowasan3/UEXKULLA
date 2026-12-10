@@ -1,0 +1,62 @@
+{
+ "name": "paper-sirna",
+ "kind": "bars",
+ "alt": "棒グラフ。細胞の移動距離（µm）。未処理 100、対照 siRNA 96、遺伝子 X の siRNA 41、X の siRNA と siRNA に耐性の X の発現 92。誤差棒は平均の標準誤差（n = 3 回の独立な実験）。X の siRNA だけが対照 siRNA に対して有意に低い（**）",
+ "groups": [
+  {
+   "label": "未処理",
+   "value": 100,
+   "err": 6,
+   "pts": [
+    94,
+    99,
+    107
+   ]
+  },
+  {
+   "label": "対照\nsiRNA",
+   "value": 96,
+   "err": 7,
+   "pts": [
+    88,
+    97,
+    103
+   ]
+  },
+  {
+   "label": "X の\nsiRNA",
+   "value": 41,
+   "err": 5,
+   "pts": [
+    36,
+    40,
+    47
+   ],
+   "acc": true
+  },
+  {
+   "label": "X の siRNA\n＋耐性 X",
+   "value": 92,
+   "err": 8,
+   "pts": [
+    84,
+    91,
+    101
+   ]
+  }
+ ],
+ "ylabel": "細胞の移動距離（µm）",
+ "ymax": 140,
+ "ticks": [
+  0,
+  50,
+  100
+ ],
+ "sig": [
+  [
+   1,
+   2,
+   "**"
+  ]
+ ]
+}

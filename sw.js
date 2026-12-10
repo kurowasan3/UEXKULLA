@@ -38,6 +38,7 @@ const FILES = [
   "js/learn/laws.js",
   "js/learn/labs.js",
   "js/learn/analysis.js",
+  "js/learn/bioinfo.js",
   "privacy.html",
   "terms.html",
   "vendor/katex.min.js",

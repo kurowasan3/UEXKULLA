@@ -41,7 +41,7 @@ def headers_text():
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:",
         "font-src 'self'",
-        f"connect-src 'self' {supa}".strip(),
+        f"connect-src 'self' {supa} https://eutils.ncbi.nlm.nih.gov".strip(),
         "manifest-src 'self'",
         "worker-src 'self'",
         "frame-ancestors 'none'",
