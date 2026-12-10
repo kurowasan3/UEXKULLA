@@ -1,0 +1,919 @@
+{
+ "schema": "uexkulla.laws/1",
+ "note": "法則・原理。計算とグラフは js/learn/laws.js（id ごと）。params はスライダー",
+ "laws": [
+  {
+   "id": "michaelis-menten",
+   "title": "ミカエリス＝メンテンの式",
+   "concepts": [
+    "enzyme-kinetics",
+    "enzyme-inhibition"
+   ],
+   "tex": "v_0 = \\frac{V_{\\max}[\\mathrm{S}]}{K_m + [\\mathrm{S}]}",
+   "vars": [
+    {
+     "sym": "v_0",
+     "name": "初速度",
+     "unit": "µM/s"
+    },
+    {
+     "sym": "V_{\\max}",
+     "name": "最大速度（$=k_{\\mathrm{cat}}[\\mathrm{E}]_t$）",
+     "unit": "µM/s"
+    },
+    {
+     "sym": "[\\mathrm{S}]",
+     "name": "基質濃度",
+     "unit": "mM"
+    },
+    {
+     "sym": "K_m",
+     "name": "ミカエリス定数（$v_0 = V_{\\max}/2$ となる $[\\mathrm{S}]$）",
+     "unit": "mM"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "\\mathrm{E} + \\mathrm{S} \\underset{k_{-1}}{\\overset{k_1}{\\rightleftharpoons}} \\mathrm{ES} \\xrightarrow{k_{\\mathrm{cat}}} \\mathrm{E} + \\mathrm{P}",
+     "text": "2 段階の反応を考える（生成物から ES への逆反応は無視：初速度）"
+    },
+    {
+     "tex": "\\frac{d[\\mathrm{ES}]}{dt} = k_1[\\mathrm{E}][\\mathrm{S}] - (k_{-1} + k_{\\mathrm{cat}})[\\mathrm{ES}] \\approx 0",
+     "text": "定常状態近似（ブリッグス＝ホールデン）：ES はほぼ一定"
+    },
+    {
+     "tex": "[\\mathrm{E}] = [\\mathrm{E}]_t - [\\mathrm{ES}]",
+     "text": "酵素の保存"
+    },
+    {
+     "tex": "[\\mathrm{ES}] = \\frac{[\\mathrm{E}]_t[\\mathrm{S}]}{K_m + [\\mathrm{S}]},\\quad K_m = \\frac{k_{-1} + k_{\\mathrm{cat}}}{k_1}",
+     "text": "解いて ES を求める"
+    },
+    {
+     "tex": "v_0 = k_{\\mathrm{cat}}[\\mathrm{ES}] = \\frac{V_{\\max}[\\mathrm{S}]}{K_m + [\\mathrm{S}]}",
+     "text": "速度は ES の量に比例"
+    }
+   ],
+   "conditions": [
+    "$[\\mathrm{S}] \\gg [\\mathrm{E}]_t$（基質の消費が無視できる・定常状態が成り立つ）",
+    "初速度（生成物がほとんどない）を測る",
+    "1 つの基質・1 つの活性部位で、協同性がない（協同性があればヒルの式）",
+    "温度・pH は一定"
+   ],
+   "example": {
+    "q": "$V_{\\max} = 10$ µM/s、$K_m = 2$ mM のとき、$[\\mathrm{S}] = 6$ mM での初速度は？",
+    "a": "$v_0 = 10\\times 6/(2+6) = 7.5$ µM/s（$V_{\\max}$ の 75%）"
+   },
+   "sources": [
+    "mm1913",
+    "bh1925",
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "Vmax",
+     "label": "$V_{\\max}$（µM/s）",
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "v": 10
+    },
+    {
+     "k": "Km",
+     "label": "$K_m$（mM）",
+     "min": 0.1,
+     "max": 10,
+     "step": 0.1,
+     "v": 2
+    },
+    {
+     "k": "I",
+     "label": "阻害剤 $[\\mathrm{I}]$（mM）",
+     "min": 0,
+     "max": 5,
+     "step": 0.1,
+     "v": 0
+    },
+    {
+     "k": "Ki",
+     "label": "$K_i$（mM）",
+     "min": 0.1,
+     "max": 5,
+     "step": 0.1,
+     "v": 1
+    }
+   ]
+  },
+  {
+   "id": "lineweaver-burk",
+   "title": "ラインウィーバー＝バークプロット",
+   "concepts": [
+    "enzyme-kinetics",
+    "enzyme-inhibition"
+   ],
+   "tex": "\\frac{1}{v_0} = \\frac{K_m}{V_{\\max}}\\cdot\\frac{1}{[\\mathrm{S}]} + \\frac{1}{V_{\\max}}",
+   "vars": [
+    {
+     "sym": "1/v_0",
+     "name": "縦軸",
+     "unit": "s/µM"
+    },
+    {
+     "sym": "1/[\\mathrm{S}]",
+     "name": "横軸",
+     "unit": "mM⁻¹"
+    },
+    {
+     "sym": "K_m/V_{\\max}",
+     "name": "傾き",
+     "unit": "s·mM/µM"
+    },
+    {
+     "sym": "-1/K_m",
+     "name": "横軸の切片",
+     "unit": "mM⁻¹"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "v_0 = \\frac{V_{\\max}[\\mathrm{S}]}{K_m+[\\mathrm{S}]}",
+     "text": "ミカエリス＝メンテンの式から"
+    },
+    {
+     "tex": "\\frac{1}{v_0} = \\frac{K_m + [\\mathrm{S}]}{V_{\\max}[\\mathrm{S}]}",
+     "text": "両辺の逆数をとる"
+    },
+    {
+     "tex": "= \\frac{K_m}{V_{\\max}}\\frac{1}{[\\mathrm{S}]} + \\frac{1}{V_{\\max}}",
+     "text": "1/[S] の 1 次式になる"
+    }
+   ],
+   "conditions": [
+    "MM の式が成り立つこと",
+    "低い [S]（右側の点）は誤差が拡大されるので、パラメータの推定には非線形回帰のほうが正確（データ解析で比べられる）",
+    "阻害の型の見分け：競合は縦軸の切片が共通、非競合（純粋）は横軸の切片が共通、不競合は平行線"
+   ],
+   "example": {
+    "q": "縦軸の切片が 0.1 s/µM、横軸の切片が −0.5 mM⁻¹ のとき、$V_{\\max}$ と $K_m$ は？",
+    "a": "$V_{\\max} = 1/0.1 = 10$ µM/s、$K_m = 1/0.5 = 2$ mM"
+   },
+   "sources": [
+    "openstax-bio2e",
+    "libretexts-bio"
+   ],
+   "params": [
+    {
+     "k": "Vmax",
+     "label": "$V_{\\max}$（µM/s）",
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "v": 10
+    },
+    {
+     "k": "Km",
+     "label": "$K_m$（mM）",
+     "min": 0.2,
+     "max": 6,
+     "step": 0.1,
+     "v": 2
+    },
+    {
+     "k": "I",
+     "label": "阻害剤 $[\\mathrm{I}]$（mM）",
+     "min": 0,
+     "max": 5,
+     "step": 0.1,
+     "v": 1
+    },
+    {
+     "k": "type",
+     "label": "阻害の型（0 競合・1 非競合・2 不競合）",
+     "min": 0,
+     "max": 2,
+     "step": 1,
+     "v": 0
+    }
+   ]
+  },
+  {
+   "id": "henderson-hasselbalch",
+   "title": "ヘンダーソン＝ハッセルバルヒの式",
+   "concepts": [
+    "acid-base",
+    "amino-acid"
+   ],
+   "tex": "\\mathrm{pH} = \\mathrm{p}K_a + \\log_{10}\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}",
+   "vars": [
+    {
+     "sym": "\\mathrm{p}K_a",
+     "name": "酸解離定数の対数（$-\\log_{10}K_a$）",
+     "unit": "—"
+    },
+    {
+     "sym": "[\\mathrm{A^-}]/[\\mathrm{HA}]",
+     "name": "共役塩基と酸の濃度比",
+     "unit": "—"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "K_a = \\frac{[\\mathrm{H^+}][\\mathrm{A^-}]}{[\\mathrm{HA}]}",
+     "text": "電離平衡の定義（活量を濃度で近似）"
+    },
+    {
+     "tex": "-\\log_{10}[\\mathrm{H^+}] = -\\log_{10}K_a + \\log_{10}\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}",
+     "text": "両辺の対数をとって −1 をかける"
+    }
+   ],
+   "conditions": [
+    "希薄な溶液（活量係数 ≈ 1）",
+    "弱酸・弱塩基で、水の電離が無視できる範囲（およそ pH 3〜11）",
+    "緩衝作用は pH = pKa ± 1 の範囲で大きい"
+   ],
+   "example": {
+    "q": "血液の pH を、[HCO₃⁻] = 24 mM、溶けた CO₂ = 1.2 mM、pKa = 6.1 として求めよ。",
+    "a": "$6.1 + \\log_{10}(24/1.2) = 6.1 + 1.30 = 7.40$"
+   },
+   "sources": [
+    "openstax-bio2e",
+    "libretexts-bio"
+   ],
+   "params": [
+    {
+     "k": "pKa",
+     "label": "$\\mathrm{p}K_a$",
+     "min": 2,
+     "max": 12,
+     "step": 0.05,
+     "v": 6.1
+    },
+    {
+     "k": "pH",
+     "label": "pH",
+     "min": 0,
+     "max": 14,
+     "step": 0.05,
+     "v": 7.4
+    }
+   ]
+  },
+  {
+   "id": "nernst",
+   "title": "ネルンストの式",
+   "concepts": [
+    "resting-potential"
+   ],
+   "tex": "E_X = \\frac{RT}{zF}\\ln\\frac{[X]_{\\text{外}}}{[X]_{\\text{内}}}",
+   "vars": [
+    {
+     "sym": "E_X",
+     "name": "イオン X の平衡電位（内側を基準にした膜電位）",
+     "unit": "mV"
+    },
+    {
+     "sym": "R",
+     "name": "気体定数 8.314",
+     "unit": "J/(mol·K)"
+    },
+    {
+     "sym": "T",
+     "name": "絶対温度",
+     "unit": "K"
+    },
+    {
+     "sym": "z",
+     "name": "イオンの価数",
+     "unit": "—"
+    },
+    {
+     "sym": "F",
+     "name": "ファラデー定数 96485",
+     "unit": "C/mol"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "\\tilde\\mu = \\mu^\\circ + RT\\ln[X] + zF\\psi",
+     "text": "電気化学ポテンシャル"
+    },
+    {
+     "tex": "\\tilde\\mu_{\\text{内}} = \\tilde\\mu_{\\text{外}}",
+     "text": "平衡では内外で等しい（正味の流れがない）"
+    },
+    {
+     "tex": "zF(\\psi_{\\text{内}} - \\psi_{\\text{外}}) = RT\\ln\\frac{[X]_{\\text{外}}}{[X]_{\\text{内}}}",
+     "text": "整理する"
+    },
+    {
+     "tex": "E_X \\approx \\frac{61.5}{z}\\log_{10}\\frac{[X]_{\\text{外}}}{[X]_{\\text{内}}}\\ \\mathrm{mV}",
+     "text": "37 ℃ で常用対数に直す"
+    }
+   ],
+   "conditions": [
+    "そのイオンだけについての平衡（他のイオンの流れや能動輸送は考えない）",
+    "濃度の代わりに活量を使うのが正確",
+    "濃度差は流れでほとんど変わらない（電荷の分離に必要なイオンはごくわずか）"
+   ],
+   "example": {
+    "q": "[K⁺] が外 4 mM・内 140 mM のとき、37 ℃ での E_K は？",
+    "a": "$61.5\\log_{10}(4/140) = 61.5\\times(-1.544) = -95$ mV"
+   },
+   "sources": [
+    "ghk",
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "out",
+     "label": "外の濃度（mM）",
+     "min": 0.1,
+     "max": 200,
+     "step": 0.1,
+     "v": 4
+    },
+    {
+     "k": "in",
+     "label": "内の濃度（mM）",
+     "min": 0.1,
+     "max": 200,
+     "step": 0.1,
+     "v": 140
+    },
+    {
+     "k": "z",
+     "label": "価数 z",
+     "min": -2,
+     "max": 2,
+     "step": 1,
+     "v": 1
+    },
+    {
+     "k": "T",
+     "label": "温度（℃）",
+     "min": 0,
+     "max": 45,
+     "step": 1,
+     "v": 37
+    }
+   ]
+  },
+  {
+   "id": "ghk",
+   "title": "ゴールドマン＝ホジキン＝カッツの式",
+   "concepts": [
+    "resting-potential",
+    "action-potential"
+   ],
+   "tex": "V_m = \\frac{RT}{F}\\ln\\frac{P_\\mathrm{K}[\\mathrm{K}^+]_{\\text{外}} + P_\\mathrm{Na}[\\mathrm{Na}^+]_{\\text{外}} + P_\\mathrm{Cl}[\\mathrm{Cl}^-]_{\\text{内}}}{P_\\mathrm{K}[\\mathrm{K}^+]_{\\text{内}} + P_\\mathrm{Na}[\\mathrm{Na}^+]_{\\text{内}} + P_\\mathrm{Cl}[\\mathrm{Cl}^-]_{\\text{外}}}",
+   "vars": [
+    {
+     "sym": "V_m",
+     "name": "膜電位（正味の電流が 0 になる電位）",
+     "unit": "mV"
+    },
+    {
+     "sym": "P_X",
+     "name": "イオン X の膜透過性（相対値）",
+     "unit": "—"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "J_X = -P_X z u\\,\\frac{[X]_{\\text{内}} - [X]_{\\text{外}}e^{-zu}}{1 - e^{-zu}},\\ u = \\frac{FV}{RT}",
+     "text": "一定電場の仮定のもとでの各イオンの流束（ネルンスト＝プランクの式を積分）"
+    },
+    {
+     "tex": "\\sum_X zF J_X = 0",
+     "text": "定常状態では正味の電流が 0"
+    },
+    {
+     "tex": "V_m = \\frac{RT}{F}\\ln\\frac{\\sum P[\\text{陽}]_{\\text{外}} + \\sum P[\\text{陰}]_{\\text{内}}}{\\sum P[\\text{陽}]_{\\text{内}} + \\sum P[\\text{陰}]_{\\text{外}}}",
+     "text": "1 価のイオンについて解く"
+    }
+   ],
+   "conditions": [
+    "膜内の電場が一定（一定電場の仮定）",
+    "1 価のイオンだけ（Ca²⁺ などを含めるには別の形）",
+    "イオンは独立に動く・定常状態",
+    "ポンプの起電性（数 mV）は含まない"
+   ],
+   "example": {
+    "q": "P_K : P_Na : P_Cl = 1 : 0.04 : 0.45 で、K⁺ 4/140、Na⁺ 145/12、Cl⁻ 110/10（外/内, mM）のとき V_m は？",
+    "a": "約 −70 mV（K⁺ の平衡電位 −95 mV より Na⁺ の分だけ脱分極側）"
+   },
+   "sources": [
+    "ghk",
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "PNa",
+     "label": "$P_\\mathrm{Na}/P_\\mathrm{K}$",
+     "min": 0,
+     "max": 20,
+     "step": 0.01,
+     "v": 0.04
+    },
+    {
+     "k": "PCl",
+     "label": "$P_\\mathrm{Cl}/P_\\mathrm{K}$",
+     "min": 0,
+     "max": 2,
+     "step": 0.01,
+     "v": 0.45
+    },
+    {
+     "k": "Ko",
+     "label": "$[\\mathrm{K}^+]_{\\text{外}}$（mM）",
+     "min": 1,
+     "max": 100,
+     "step": 0.5,
+     "v": 4
+    },
+    {
+     "k": "Nao",
+     "label": "$[\\mathrm{Na}^+]_{\\text{外}}$（mM）",
+     "min": 10,
+     "max": 200,
+     "step": 1,
+     "v": 145
+    }
+   ]
+  },
+  {
+   "id": "hodgkin-huxley",
+   "title": "ホジキン＝ハクスリー方程式",
+   "concepts": [
+    "action-potential",
+    "ion-channel"
+   ],
+   "tex": "C_m\\frac{dV}{dt} = I - \\bar g_\\mathrm{Na}m^3h(V-E_\\mathrm{Na}) - \\bar g_\\mathrm{K}n^4(V-E_\\mathrm{K}) - g_L(V-E_L)",
+   "vars": [
+    {
+     "sym": "C_m",
+     "name": "膜容量 1",
+     "unit": "µF/cm²"
+    },
+    {
+     "sym": "I",
+     "name": "刺激電流",
+     "unit": "µA/cm²"
+    },
+    {
+     "sym": "\\bar g_\\mathrm{Na}, \\bar g_\\mathrm{K}",
+     "name": "最大コンダクタンス 120・36",
+     "unit": "mS/cm²"
+    },
+    {
+     "sym": "m, h, n",
+     "name": "ゲートの開いている確率（$dx/dt = \\alpha_x(1-x) - \\beta_x x$）",
+     "unit": "—"
+    },
+    {
+     "sym": "E_\\mathrm{Na}, E_\\mathrm{K}",
+     "name": "平衡電位 +50・−77",
+     "unit": "mV"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "I = C_m\\frac{dV}{dt} + I_{\\text{イオン}}",
+     "text": "膜はコンデンサーと抵抗の並列回路"
+    },
+    {
+     "tex": "I_\\mathrm{Na} = g_\\mathrm{Na}(V-E_\\mathrm{Na})",
+     "text": "各イオンの電流は、コンダクタンス × 駆動力"
+    },
+    {
+     "tex": "g_\\mathrm{Na} = \\bar g_\\mathrm{Na}m^3h,\\ g_\\mathrm{K} = \\bar g_\\mathrm{K}n^4",
+     "text": "電位固定実験で測ったコンダクタンスの時間変化を、独立なゲートの積で表した（ヤリイカ巨大軸索）"
+    }
+   ],
+   "conditions": [
+    "ヤリイカ巨大軸索（6.3 ℃）の実験にもとづく値（ここでは静止電位 −65 mV に合わせた現代の符号）",
+    "空間的に一様な膜（電位固定・空間固定）。伝導には軸索方向の電流の項を加える",
+    "チャネルは多数あり確率的なゆらぎは平均される"
+   ],
+   "example": {
+    "q": "刺激 10 µA/cm² を 1 ms 与えると何が起こるか。2 µA/cm² ではどうか。",
+    "a": "10 µA/cm² では閾値を超えて約 +40 mV の活動電位が出る。2 µA/cm² では閾値に届かず、小さな脱分極で終わる（全か無か）。"
+   },
+   "sources": [
+    "hh1952"
+   ],
+   "params": [
+    {
+     "k": "amp",
+     "label": "刺激の強さ（µA/cm²）",
+     "min": 0,
+     "max": 30,
+     "step": 0.5,
+     "v": 10
+    },
+    {
+     "k": "dur",
+     "label": "刺激の長さ（ms）",
+     "min": 0.1,
+     "max": 20,
+     "step": 0.1,
+     "v": 1
+    },
+    {
+     "k": "gNa",
+     "label": "$\\bar g_\\mathrm{Na}$ の割合（TTX で減る）",
+     "min": 0,
+     "max": 1.5,
+     "step": 0.05,
+     "v": 1
+    },
+    {
+     "k": "gK",
+     "label": "$\\bar g_\\mathrm{K}$ の割合（TEA で減る）",
+     "min": 0,
+     "max": 1.5,
+     "step": 0.05,
+     "v": 1
+    }
+   ]
+  },
+  {
+   "id": "hardy-weinberg",
+   "title": "ハーディー＝ワインベルグの法則",
+   "concepts": [
+    "hardy-weinberg"
+   ],
+   "tex": "p^2 + 2pq + q^2 = 1,\\quad p + q = 1",
+   "vars": [
+    {
+     "sym": "p, q",
+     "name": "対立遺伝子 A・a の頻度",
+     "unit": "—"
+    },
+    {
+     "sym": "p^2, 2pq, q^2",
+     "name": "遺伝子型 AA・Aa・aa の頻度",
+     "unit": "—"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "P(\\mathrm{AA}) = p\\cdot p",
+     "text": "無作為交配では、配偶子が独立に A を持つ確率の積"
+    },
+    {
+     "tex": "P(\\mathrm{Aa}) = 2pq",
+     "text": "A を父から・a を母からと、その逆の 2 通り"
+    },
+    {
+     "tex": "p\\' = p^2 + \\tfrac12\\cdot 2pq = p(p+q) = p",
+     "text": "次の世代の A の頻度は変わらない"
+    }
+   ],
+   "conditions": [
+    "無作為交配",
+    "集団が十分大きい（遺伝的浮動なし）",
+    "選択・突然変異・移入がない",
+    "世代が重ならない（1 世代で平衡に達する）"
+   ],
+   "example": {
+    "q": "劣性の病気の頻度が 1/10000 のとき、保因者（Aa）の頻度は？",
+    "a": "$q = 0.01$、$2pq \\approx 0.0198$（約 1/50）。病気の人 1 人あたり保因者は約 200 人"
+   },
+   "sources": [
+    "hardy1908",
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "p",
+     "label": "対立遺伝子 A の頻度 $p$",
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "id": "linkage-map",
+   "title": "組換え価と地図関数",
+   "concepts": [
+    "linkage"
+   ],
+   "tex": "d = -\\tfrac12\\ln(1-2r)\\quad\\text{（ホールデン）}",
+   "vars": [
+    {
+     "sym": "r",
+     "name": "組換え価（組換え型の配偶子の割合）",
+     "unit": "0〜0.5"
+    },
+    {
+     "sym": "d",
+     "name": "地図距離（1 減数分裂あたりの乗換えの期待数）",
+     "unit": "M（100 cM）"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "P(\\text{乗換え } k \\text{ 回}) = \\frac{e^{-d}d^k}{k!}",
+     "text": "乗換えが独立に起こる（ポアソン分布：干渉がない）"
+    },
+    {
+     "tex": "r = P(k\\ \\text{が奇数}) = \\tfrac12(1 - e^{-2d})",
+     "text": "奇数回の乗換えで組換え型になる"
+    },
+    {
+     "tex": "d = -\\tfrac12\\ln(1 - 2r)",
+     "text": "逆に解く"
+    }
+   ],
+   "conditions": [
+    "乗換えの干渉がない（ホールデン）。干渉を考えるとコサンビの式 $d = \\tfrac14\\ln\\frac{1+2r}{1-2r}$",
+    "短い距離では $d \\approx r$（1% の組換え ≈ 1 cM）",
+    "離れた遺伝子では r は 0.5 に近づき、連鎖していない場合と区別できない"
+   ],
+   "example": {
+    "q": "組換え価 20% の 2 遺伝子間の距離は（ホールデン）？",
+    "a": "$d = -\\tfrac12\\ln 0.6 = 0.255$ M = 25.5 cM（単純に 20 cM とすると二重乗換えの分だけ短く見積もる）"
+   },
+   "sources": [
+    "haldane1919",
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "r",
+     "label": "組換え価 $r$",
+     "min": 0,
+     "max": 0.49,
+     "step": 0.01,
+     "v": 0.2
+    }
+   ]
+  },
+  {
+   "id": "exponential",
+   "title": "指数増殖",
+   "concepts": [
+    "population-growth",
+    "microbial-growth"
+   ],
+   "tex": "\\frac{dN}{dt} = rN \\;\\Rightarrow\\; N(t) = N_0 e^{rt}",
+   "vars": [
+    {
+     "sym": "N",
+     "name": "個体数",
+     "unit": "個体"
+    },
+    {
+     "sym": "r",
+     "name": "内的自然増加率（出生率 − 死亡率）",
+     "unit": "1/時間"
+    },
+    {
+     "sym": "t_d = \\frac{\\ln 2}{r}",
+     "name": "倍加時間",
+     "unit": "時間"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "\\frac{dN}{N} = r\\,dt",
+     "text": "変数を分ける"
+    },
+    {
+     "tex": "\\ln N = rt + C",
+     "text": "積分する"
+    },
+    {
+     "tex": "N = N_0 e^{rt}",
+     "text": "初期値 $N(0) = N_0$"
+    }
+   ],
+   "conditions": [
+    "資源が無限（密度に依存しない）",
+    "世代が重なり、連続的に増える（離散世代なら $N_{t+1} = \\lambda N_t$）",
+    "個体の差・確率的なゆらぎを無視（個体数が多い）"
+   ],
+   "example": {
+    "q": "倍加時間 30 分の細菌が 1 個から 10 時間でいくつになるか。",
+    "a": "$2^{20} \\approx 1.0\\times10^6$ 個（実際には資源の枯渇で頭打ちになる）"
+   },
+   "sources": [
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "N0",
+     "label": "$N_0$",
+     "min": 1,
+     "max": 100,
+     "step": 1,
+     "v": 10
+    },
+    {
+     "k": "r",
+     "label": "$r$（/時間）",
+     "min": -0.5,
+     "max": 1.5,
+     "step": 0.01,
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "logistic",
+   "title": "ロジスティック増殖",
+   "concepts": [
+    "population-growth"
+   ],
+   "tex": "\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right) \\;\\Rightarrow\\; N(t) = \\frac{K}{1 + \\frac{K - N_0}{N_0}e^{-rt}}",
+   "vars": [
+    {
+     "sym": "K",
+     "name": "環境収容力",
+     "unit": "個体"
+    },
+    {
+     "sym": "r",
+     "name": "内的自然増加率",
+     "unit": "1/時間"
+    },
+    {
+     "sym": "rK/4",
+     "name": "増加速度の最大（$N = K/2$）",
+     "unit": "個体/時間"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "\\frac{1}{r}\\frac{dN}{dt} = N - \\frac{N^2}{K}",
+     "text": "1 個体あたりの増加率が N とともに直線的に下がる（密度効果）"
+    },
+    {
+     "tex": "\\frac{dN}{N(1-N/K)} = r\\,dt",
+     "text": "変数を分けて部分分数に分ける"
+    },
+    {
+     "tex": "\\ln\\frac{N}{K-N} = rt + C",
+     "text": "積分する"
+    },
+    {
+     "tex": "N(t) = \\frac{K}{1 + \\frac{K-N_0}{N_0}e^{-rt}}",
+     "text": "初期値で C を決める"
+    }
+   ],
+   "conditions": [
+    "密度効果が N に比例して即座に働く（時間遅れなし）",
+    "環境（K）が一定",
+    "年齢構成・確率性を無視"
+   ],
+   "example": {
+    "q": "$K = 1000$、$r = 0.5$/日、$N_0 = 10$ のとき、$K/2$ に達するのは何日後か。",
+    "a": "$t = \\ln 99 / 0.5 = 9.2$ 日"
+   },
+   "sources": [
+    "verhulst",
+    "openstax-bio2e"
+   ],
+   "params": [
+    {
+     "k": "N0",
+     "label": "$N_0$",
+     "min": 1,
+     "max": 500,
+     "step": 1,
+     "v": 10
+    },
+    {
+     "k": "r",
+     "label": "$r$（/日）",
+     "min": 0.05,
+     "max": 2,
+     "step": 0.01,
+     "v": 0.5
+    },
+    {
+     "k": "K",
+     "label": "$K$",
+     "min": 100,
+     "max": 2000,
+     "step": 10,
+     "v": 1000
+    }
+   ]
+  },
+  {
+   "id": "lotka-volterra",
+   "title": "ロトカ＝ヴォルテラ方程式（捕食者と被食者）",
+   "concepts": [
+    "species-interaction"
+   ],
+   "tex": "\\frac{dN}{dt} = aN - bNP,\\qquad \\frac{dP}{dt} = cNP - dP",
+   "vars": [
+    {
+     "sym": "N, P",
+     "name": "被食者・捕食者の個体数",
+     "unit": "個体"
+    },
+    {
+     "sym": "a",
+     "name": "被食者の増加率",
+     "unit": "1/時間"
+    },
+    {
+     "sym": "b",
+     "name": "捕食の効率",
+     "unit": "1/(個体·時間)"
+    },
+    {
+     "sym": "c",
+     "name": "捕食による捕食者の増殖",
+     "unit": "1/(個体·時間)"
+    },
+    {
+     "sym": "d",
+     "name": "捕食者の死亡率",
+     "unit": "1/時間"
+    }
+   ],
+   "derivation": [
+    {
+     "tex": "N^* = d/c,\\ P^* = a/b",
+     "text": "平衡点：両方の増加率が 0"
+    },
+    {
+     "tex": "V = cN - d\\ln N + bP - a\\ln P",
+     "text": "保存量（時間微分が 0）"
+    },
+    {
+     "tex": "\\text{解は } V = \\text{一定の閉曲線}",
+     "text": "ゆえに中立な周期解（振幅は初期値で決まる）"
+    }
+   ],
+   "conditions": [
+    "被食者は捕食者がいなければ指数増殖（密度効果なし）",
+    "捕食は出会いの数 NP に比例（機能の反応が線形）",
+    "時間遅れ・空間・確率性を無視。中立な周期は構造的に不安定で、現実の個体群ではほかの要因が振幅を決める"
+   ],
+   "example": {
+    "q": "$a = 1, b = 0.1, c = 0.075, d = 1.5$ の平衡点は？",
+    "a": "$N^* = 1.5/0.075 = 20$、$P^* = 1/0.1 = 10$"
+   },
+   "sources": [
+    "lotka-volterra"
+   ],
+   "params": [
+    {
+     "k": "a",
+     "label": "$a$",
+     "min": 0.2,
+     "max": 2,
+     "step": 0.05,
+     "v": 1
+    },
+    {
+     "k": "b",
+     "label": "$b$",
+     "min": 0.02,
+     "max": 0.3,
+     "step": 0.005,
+     "v": 0.1
+    },
+    {
+     "k": "c",
+     "label": "$c$",
+     "min": 0.02,
+     "max": 0.2,
+     "step": 0.005,
+     "v": 0.075
+    },
+    {
+     "k": "d",
+     "label": "$d$",
+     "min": 0.2,
+     "max": 3,
+     "step": 0.05,
+     "v": 1.5
+    },
+    {
+     "k": "N0",
+     "label": "$N_0$",
+     "min": 1,
+     "max": 60,
+     "step": 1,
+     "v": 10
+    },
+    {
+     "k": "P0",
+     "label": "$P_0$",
+     "min": 1,
+     "max": 40,
+     "step": 1,
+     "v": 5
+    }
+   ]
+  }
+ ]
+}

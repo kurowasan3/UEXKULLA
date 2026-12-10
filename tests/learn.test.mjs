@@ -81,6 +81,21 @@ for (const d of L.diagrams) {
   }
 }
 
+// 法則：計算があり、初期値で有限の値とグラフを返す。式・変数・導出・条件・例がそろう
+{
+  const { LAW_CALC } = await import('../js/learn/laws.js').catch(() => ({ LAW_CALC: null }));
+  if (LAW_CALC) for (const law of L.laws) {
+    ok(LAW_CALC[law.id], `法則 ${law.id}：計算がある`);
+    if (!LAW_CALC[law.id]) continue;
+    const P = Object.fromEntries(law.params.map(p => [p.k, p.v]));
+    const r = LAW_CALC[law.id](P);
+    ok(r.out.length && r.plot.series.every(s => s.pts.some(([x, y]) => Number.isFinite(x) && Number.isFinite(y))), `法則 ${law.id}：初期値で計算とグラフ`);
+    ok(law.tex && law.vars.length && law.derivation.length && law.conditions.length && law.example.q && law.example.a, `法則 ${law.id}：式・変数・導出・条件・例`);
+    // スライダーの端でも壊れない
+    for (const p of law.params) for (const v of [p.min, p.max]) { const Q = { ...P, [p.k]: v }; try { LAW_CALC[law.id](Q); } catch (err) { ok(false, `法則 ${law.id}：${p.k} = ${v} で例外 ${err.message}`); } }
+  }
+}
+
 // 数理モデル（あれば）
 if (fs.existsSync(new URL('../js/learn/models.js', import.meta.url))) {
   const T = await import('./learn_models.test.mjs');

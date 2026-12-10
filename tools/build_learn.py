@@ -138,6 +138,17 @@ def build(content=ROOT / 'content', out=ROOT / 'data', write=True):
             for pid in it.get('problems', []):
                 if pid not in pids:
                     errs.append(f'{k}/{it["id"]} の問題 {pid} が無い')
+    # アニメーション ↔ 法則の参照
+    law_ids = {x['id'] for x in mats.get('laws', [])}
+    anim_ids = {x['id'] for x in mats.get('anims', [])}
+    for a in mats.get('anims', []):
+        for l in a.get('laws', []):
+            if law_ids and l not in law_ids:
+                errs.append(f'anims/{a["id"]} の法則 {l} が無い')
+    for l in mats.get('laws', []):
+        for a in l.get('anims', []):
+            if a not in anim_ids:
+                errs.append(f'laws/{l["id"]} のアニメーション {a} が無い')
     # 概念 → 教材（逆引き）
     uses = {c: {k: [] for k in KINDS} for c in cids}
     for k, items in mats.items():

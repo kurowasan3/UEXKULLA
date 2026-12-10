@@ -1263,3 +1263,11 @@ body.bird-talk.immersive .view { padding-bottom: calc(env(safe-area-inset-bottom
 .clist2 { padding-left: 18px; margin: 6px 0; } .clist2 li { margin: 6px 0; line-height: 1.6; } .clist2 li.okc b { color: var(--ok-ink); } .clist2 li.ngc b { color: var(--bad-ink); }
 .lr-ko summary { cursor: pointer; font-size: 14px; } .lr-ko .chipbtn input { margin-right: 4px; }
 .mono { font-family: ui-monospace, Menlo, monospace; }
+/* 学ぶの法則 */
+.law-eq { text-align: center; overflow-x: auto; font-size: 1.05em; }
+.law-vars td:first-child { white-space: nowrap; }
+.law-der { padding-left: 22px; } .law-der li { margin: 8px 0; } .law-der li.hid { display: none; } .law-der .katex-display { margin: 4px 0; overflow-x: auto; overflow-y: hidden; }
+.law-cond li { margin: 4px 0; line-height: 1.6; }
+.law-mini { display: block; margin-top: 4px; overflow: hidden; color: var(--ink-2); }
+.lr-slider .katex { font-size: 1em; }
+.law-vars th:nth-child(2), .law-vars td:nth-child(2) { text-align: left; }
