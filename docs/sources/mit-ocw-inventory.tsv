@@ -1,0 +1,325 @@
+src	url	q	core
+013S18-PS2	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/383272e8c5b12fa21206e479b05078c2_MIT7_013s18Pset2Q.pdf	1	一遺伝子雑種・F1全優性からP遺伝子型の推定・検定交雑
+013S18-PS2	〃	2	二遺伝子雑種＋不完全優性で9:3:3:1が崩れる
+013S18-PS2	〃	3	完全連鎖のF2比・4cMの検定交雑・3点で遺伝子順序を決める検定交雑の設計
+013S18-PS2	〃	4	体細胞分裂と減数分裂の染色分体の動き・減数分裂Iの不分離と18トリソミー・組換え配偶子
+013S18-PS2	〃	5	X連鎖劣性の家系図の判定
+013S18-PS3	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/ca56994c45b71aef24a23177ff4ac38d_MIT7_013s18Pset3Q.pdf	1	複製フォーク（鋳型の向き・リーディング/ラギング・プライマーの伸長）・ori はAT豊富・薬剤（テロメラーゼ活性化/超らせん/RNase阻害/ヘリカーゼ模倣）が複製に与える影響
+013S18-PS3	〃	2	チミン二量体とNER・複製と転写への影響・リガーゼが要らない過程
+013S18-PS3	〃	3	遺伝子構造（エキソン4・イントロン3）から選択的スプライシングの成熟mRNAの種類とサイズ・クロマチン/転写/スプライシングのどこに効くか
+013S18-PS3	〃	4	プロモーター配列から鋳型鎖を決め転写・翻訳・C末端の点変異の比較・mRNAの誤りは許容されやすい理由・リボソーム上のtRNAとアンチコドン
+013S18-PS3	〃	5	酵素–基質の相互作用の分類（イオン/水素/疎水）・ナンセンス/サイレント/ミスセンス/プロモーターのメチル化の表現型
+013S18-PS4	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/f6ab38eef6eaa85c985082f4904ea1ef_MIT7_013s18Pset4Q.pdf	1	セリンプロテアーゼの加水分解（発エルゴン・ペプチド結合）・細胞種特異的発現・細菌で発現させるならcDNA・オリゴdTプライマー
+013S18-PS4	〃	2	制限酵素の組でクローニング可否・AmpR選択・青白スクリーニング・発現の可否
+013S18-PS4	〃	3	融合遺伝子：GFPの終止コドンを除き読み枠を合わせる・挿入方向をゲルで判定
+013S18-PS4	〃	4	LDLと受容体介在性エンドサイトーシス・家族性高コレステロール血症の家系とSNP連鎖・DNA/mRNAマイクロアレイの使い分け・体細胞遺伝子治療は遺伝しない・CRISPRのガイドRNAとNHEJ
+013S18-PS4	〃	5	PCRプライマー設計・制限地図・塩基配列から翻訳・1bp挿入でフレームシフト
+013S18-PS4	〃	6	エストロゲンの膜受容体/核受容体の経路と二重変異体の表現型（エピスタシス）
+013S18-PS4	〃	7	シグナル配列の切断と膜タンパク質のトポロジー（N末端・C末端の向き）
+013S18-PS5	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/ee425623b7d733c90772dfce432a3f98_MIT7_013s18Pset5Q.pdf	1	DAPI蛍光のDNA量分布から周期の相を読む・サイクリンDとCdk4の発現パターン・Cdkのリン酸化モチーフ S/T-P
+013S18-PS5	〃	2	温度感受性変異の仕組み・レプリカ平板でcdc変異体を選ぶ・出芽の形で停止期を判定・ヒト遺伝子による相補・p53→PLK1→Wee1/CDC25→Cdk1の経路で停止期とDNA量を予測
+013S18-PS5	〃	3	がん原遺伝子/がん抑制遺伝子と優性/劣性・Ames試験の肝抽出物（代謝活性化）・接触阻止の喪失とフォーカス形成・RSVの逆転写酵素は校正しない・v-srcとc-src
+013S18-PS5	〃	4	pRBとE2F・HPV E7・DNA結合ドメインのArg→Asp・家族性網膜芽細胞腫のツーヒットとSNP連鎖の家系
+013S18-PS5	〃	5	抗がん剤（インターカレーター・微小管阻害・VEGF阻害）の機序・接着遺伝子の抑制の機能獲得で転移
+013S18-PS6	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/29eb71bacada07a5be1a18f179320e82_MIT7_013s18Pset6Q.pdf	1	外植片の時期から運命の決定（コミットメント）の時期・変異体のRNAから転写因子の階層・mRNAがあってもタンパク質ができない理由・BMP/pSmad1・Gremlin/BMP4/β-カテニンで筋の種類を予測
+013S18-PS6	〃	2	心臓の5細胞種の誘導の型（移動/同時誘導/順次誘導）・上皮の伸長の仕組み・細胞外ドメインを欠くカドヘリン・微小管阻害・EMT/MET・細胞質タンパク質が分泌される変異
+013S18-PS6	〃	3	幹細胞のFACS（生細胞なら表面マーカー）・半減期の測定・ESCとiPSCの由来・移植実験からEGF受容体の欠損を特定
+013S18-PS6	〃	4	iPS化・分化の順序（BMP4/Activin/WNT/DKK）・フィーダー細胞・機能の検証・体細胞核移植のドナーの順位と脱メチル化剤
+013S18-PS6	〃	5	PI3K/Akt/TSC/mTORC1とHippo/YAPのクロストーク・各変異ががん遺伝子/がん抑制遺伝子か・器官サイズ
+013S18-PS7	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/729c87df51ab84f8764025bc7cf051d9_MIT7_013s18Pset7Q.pdf	1	TCR・MHC I/II・CD4/CD8から細胞種を特定・対立遺伝子排除
+013S18-PS7	〃	2	一次応答と二次応答・ゲルでIgGとIgM（五量体）・同じエピトープの抗体の可変部と定常部・多様性の生成機構
+013S18-PS7	〃	3	自己寛容の破綻（多発性硬化症）・脱髄で伝導が遅くなる・電極刺激での双方向伝導と不応期
+013S18-PS7	〃	4	GABA-A（Cl⁻チャネル）とGABA-B（Gタンパク質）の時間経過・TEA/TTXで活動電位の形・SSRIと5-HT3
+013S18-PS7	〃	5	軸索誘導（基質結合と拡散勾配）・ストライプアッセイ・Robo3.1/3.2・微小管阻害
+013S18-PS7	〃	6	神経回路の閾値の論理・C. elegansの温度走性回路（AFD/AWC/AIY/AIZ/RIA）の破壊実験
+013S18-PS1	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/2ae26961446a9df8d7fed26dfdb28e26_MIT7_013s18Pset1Q.pdf	1	メラトニンの構造式（線結合式から分子式・非極性部分・水溶性）
+013S18-PS1	〃	2	合成経路の酵素欠損/亢進で中間体が溜まる・反応の向きと自由エネルギー・アロステリック阻害と不競合阻害・半減期の短さの意味
+013S18-PS1	〃	3	受容体の構造の階層・アミノ酸の性質・pH変性・ペプチド結合
+013S18-PS1	〃	4	非共有結合の強さ・点変異が折りたたみと結合に与える影響
+013S18-PS1	〃	5	GC含量と融解温度・合成の向き・タンパク質とDNAの再生の違い・ホスホジエステル結合
+013S18-PS1	〃	6	志賀毒素：糖脂質への結合・グリコシド結合・rRNAのN-グリコシド結合の加水分解（脱プリン）
+013S18-PS1	〃	7	細菌とウイルスの自己複製・ミトコンドリアの起源の証拠・細胞小器官と機能
+013S18-E1	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/d8379650a0555e457a5d520a80444506_MIT7_013s18_E1Q.pdf	1	クルクミンの構造（分子内水素結合・飽和/不飽和）
+013S18-E1	〃	2	家系図から遺伝様式・個体の遺伝子型・交配で子が発症する確率
+013S18-E1	〃	3	連鎖（10cM）と完全連鎖の遺伝子DでF2の分類
+013S18-E1	〃	4	ヘモグロビンの四次構造・2,3-DPGはアロステリック阻害剤・Asp変異の影響
+013S18-E1	〃	5	DNAの5'/3'・ヒストンと相互作用する基・DNAとRNAの糖
+013S18-E1	〃	6	ABO血液型抗原は糖鎖・ゴルジ体での糖鎖付加・修飾後の輸血の適合性
+013S18-E2	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/a6e6797cedcc07fbf5afba9a186c8704_MIT7_013s18_E2Q.pdf	1	JAK/STATと負のフィードバック（SOCS）の変異の効果・膜タンパク質のトポロジー（ER→小胞→細胞膜）
+013S18-E2	〃	2	プロモーター配列から鋳型鎖・mRNA・最初のアミノ酸・置換で短縮
+013S18-E2	〃	3	複製フォーク（プライマーの位置・誤った塩基）・超らせん/エキソヌクレアーゼ/SSB分解の影響
+013S18-E2	〃	4	家系図とSNP連鎖・スプライシング部位の変異でmRNAの長さ・CRISPRの切断
+013S18-E2	〃	5	エンハンサーのクローニング（ゲノムライブラリー）・配列が同じでも発現しない仕組み（メチル化など）
+013S18-E2	〃	6	C末端GFP融合・読み枠を保つ制限酵素の組・選択マーカー・方向の判定
+013S18-E3	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2018/6288f143e1e33c8a7708abe0c10437b7_MIT7_013s18_E3Q.pdf	1	M-Cdk/APC→セキュリン分解→セパラーゼ→コヒーシン切断の変異の予測
+013S18-E3	〃	2	Ames試験：His-変異の配列・コールタールが発がん性なのにAmes陰性の理由
+013S18-E3	〃	3	抗がん剤（タキソール・シクロヘキシミド）・EMT/METと転移・ALK機能獲得（常優性）の家系とSNP
+013S18-E3	〃	4	内胚葉からの肺と咽頭の運命決定（Osr1/Sox2/Nkx2.1・BMP4/Wnt2欠損）
+013S18-E3	〃	5	気道基底幹細胞（Trp63/K15・休止）・Notch・一過性増殖細胞・CFTRとiPS治療・足場
+016F18-PS1	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/e88b0fad70ee99941887d8fcdf101f14_MIT7_016F18PS1.pdf	1-5	（7.013 S18 PS1 とほぼ同じ核：構造式・経路の酵素欠損・ΔG -1.8 kcal/molと低活性の酵素でΔG/速度/平衡/活性化エネルギーの何が変わるか・受容体結合・7回膜貫通）
+016F18-PS2	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/bb292f96d9aa81ba971df92aea07be01_MIT7_016F18PS2.pdf	2	人工塩基対（d5SICS–dNaM）で6種の塩基ならコドンは何種類か
+016F18-PS2	〃	4	双方向複製の時間（10,000 bp/min・20分）・複製起点の数（3,000 bp/min・S期5時間・252 Mb）
+016F18-PS2	〃	1,3,5-7	（7.013 S18 PS3 と同じ核）
+016F18-PS3	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/5935e57c6234b265cbcc372431ee71a2_MIT7_016F18PS3.pdf	1-5	（7.013 S18 PS1 Q7・PS2 と同じ核。家系図は複数の様式があり得るものを選ぶ）
+016F18-PS4	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/83fc6e93516460a2d921156d7f65c117_MIT7_016F18PS4.pdf	2	三点交雑の交配の選び方（どの三重ヘテロとどの劣性を交配すれば地図が作れるか）・SCO/DCO/NCOの配偶子
+016F18-PS4	〃	3	酵母の四分子解析（PD=NPDなら非連鎖・TTの意味）
+016F18-PS4	〃	4	EMS突然変異誘発とX連鎖劣性の検出（付着X雌を使う交配図式）
+016F18-PS4	〃	5	フェニルアラニン合成経路の栄養要求性変異と相補・ライブラリーからの遺伝子クローニング（相補による選択）
+016F18-PS4	〃	6	PKU：PAHのPCR・プライマー・DNAポリメラーゼの性質・A挿入でフレームシフト
+016F18-PS5	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/aad6494ce4c532c50221988b7f468bc8_MIT7_016F18PS5.pdf	1	家系図とSNP連鎖で保因者確率
+016F18-PS5	〃	2	GPCR/アドレナリン：Gタンパク質のオン/オフ・cAMPの増幅・コレラ毒素（Gs常時活性）と百日咳毒素（Gi不活性）・受容体変異M1〜M4
+016F18-PS5	〃	3	タンパク質の輸送（ER/ゴルジ）・脂質修飾された低分子Gタンパク質・シグナル配列
+016F18-PS5	〃	4	ATP合成阻害で静止電位が崩れる・髄鞘と伝導速度
+016F18-PS5	〃	5	C. elegansのエタノール応答：slo（機能喪失で耐性）とnprのエピスタシス・チャネルロドプシンの光遺伝学・救済の設計
+016F18-PS5	〃	6-7	（7.013 S18 PS5・PS6 と同じ核）
+016F18-PS6	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/c396728a371ac2d607204c791588c538_MIT7_016F18PS6.pdf	1	GFPの発色団 Ser65-Tyr66-Gly67・点変異で発色が変わる・生細胞の融合タンパク質が抗体染色より優れる理由
+016F18-PS6	〃	2	ストークスシフト・生体染色・どのマイクロアレイ（ゲノム/コード領域/調節領域）なら1コドンの変異を検出できるか（Her-2 Ala593Thr）
+016F18-PS6	〃	5	ウイルスのゲノム：ssRNAでA=25%からは他の塩基は決まらない・(−)鎖/(+)鎖/dsDNAで侵入時に持ち込むタンパク質・分節ゲノムの再集合
+016F18-PS6	〃	6	HIV：gp120とCD4/補受容体・AZT（3'-アジド）の鎖終結・多剤併用で耐性が出にくい理由
+016F18-PS6	〃	3-4	（7.013 S18 PS7 と同じ核）
+016F18-E1	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/14cc555c496095bbcf946d50db54d3a2_MIT7_016F18exam1.pdf	2	トリグリセリドのエステル結合・共有結合する競合阻害剤は基質を増やしても外れない
+016F18-E1	〃	3	ヘパリン（多糖・グリコシド結合）・DNAとRNAの安定性
+016F18-E1	〃	4	テロメラーゼ活性化とトポイソメラーゼ阻害（シプロフロキサシン）が複製に与える影響
+016F18-E1	〃	6	プロテアーゼのペプチド加水分解（ΔG = −5 kcal/mol）のエネルギー図
+016F18-E1	〃	1,5	（構造式・転写翻訳：既出の核）
+016F18-E2	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/66547a56a116e8291a0234ce7439e6d5_MIT7_016F18exam2.pdf	1	核を除いてもBrdUで標識されたDNAが残る：核外DNA（ミトコンドリア/環状）
+016F18-E2	〃	3	三点検定交雑（1000匹・8クラス）から距離と二重交叉
+016F18-E2	〃	6	優性突然変異の順遺伝学スクリーニング（どの世代で表現型を見るか・必要な個体数）
+016F18-E2	〃	2,4,5	（既出の核）
+016F18-E3	https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/dd39dc457ddc119df0c9bb3e93c44543_MIT7_016F18exam3.pdf	1	FGFR→Ras→MAPK とPI3K→AKT→NF-κBの分岐で変異の効果・シグナルの種類（自己分泌など）
+016F18-E3	〃	2	E2FのLys→Glu（DNA結合の電荷）・E7・cdc変異体のスクリーニング・保存性の実験
+016F18-E3	〃	3	腸陰窩：細胞の移動が止まるとポリープ・幹細胞の変異が少ない理由（分裂が少ない・不死の鎖など）
+016F18-E3	〃	4	セロトニン→GABAのシナプスに3つの薬（再取り込み阻害/Naチャネル阻害/GABA受容体阻害）
+016F18-E3	〃	5	C. elegansの匂い回路と光遺伝学（ChR=Na⁺で興奮・NpHR=Cl⁻で抑制）で行動を予測
+012F04-PS1	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/745ced839b9c04ffb5534209af77d040_ps1q.pdf	2	セルロース結合ポケット：位置A〜Fにどのアミノ酸と結合の種類を当てるか
+012F04-PS1	〃	3	飽和/不飽和脂肪酸の融点・異星の生物の膜が成立する条件（溶媒が非極性なら脂質の向きが逆）
+012F04-PS1	〃	4	プリオン：正常型とプリオン型は一次構造が同じで高次構造が違う
+012F04-PS2	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/3ce896ea65a2d0c84087e0995a2119e4_ps2q.pdf	1	ロイシンジッパー（疎水性の面）とDNA結合残基・2本のDNAの先に分かれる方からGC含量を推定
+012F04-PS2	〃	2	クレアチンリン酸の合成：共役反応・ΔG°とΔG（濃度）で自発性が逆転
+012F04-PS2	〃	3	ミカエリス・メンテン曲線の読み取り・酵素量を2倍にするとVmaxは2倍・Kmは不変
+012F04-PS2	〃	4	線虫：劣性dpyと優性uncの交配でF2の比率
+012F04-PS1	〃	1	（原核/真核の区別：既出）
+012F04-PS3	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/a736f15a8187056a1c21c55717fe0cba_ps3q.pdf	1	マウスの毛色と尾：F1が中間（茶）なら不完全優性・F2比
+012F04-PS3	〃	2	Phe要求性変異：レプリカ平板・相補テストで群分け・蓄積する中間体から経路上の位置
+012F04-PS3	〃	3	レプリカ平板で突然変異は誘導ではなく前もって存在（Lederberg）
+012F04-PS3	〃	4	（複製：既出）
+012F04-PS4	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/fcf2bbd0c976be4d258718508bd1dbea_ps4q.pdf	1	RNAの向きからポリメラーゼの進む向きと鋳型鎖
+012F04-PS4	〃	2	アンチコドン（5'→3'表記）からアミノ酸・9bp欠失は活性が残り1bp欠失は失う理由
+012F04-PS4	〃	3	lacオペロンの変異（リプレッサーDNA結合不能・パーミアーゼ欠損・プロモーター強化・誘導物質を結合しないリプレッサー・オペレーター変異）と部分二倍体でのトランス/シス
+012F04-PS4	〃	4	λリプレッサー：プロモーターに重なって抑制・活性化にAsp/Gluが必須→RNAポリメラーゼの正電荷残基とイオン結合
+012F04-PS5	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/f52af2ff6c4acf5e290e8a388f079345_ps5q.pdf	1	BamHI（G^GATCC）とBclI（T^GATCA）は同じ突出末端・連結後の配列はどちらでも切れない
+012F04-PS5	〃	2-3	ゲノムライブラリーの作製（ベクター・宿主・選択）・単消化と二重消化から制限地図
+012F04-PS5	〃	4	マウスの配列からヒトのホモログを探す（cDNAライブラリーの組織の選び方・プローブ）
+012F04-PS6	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/2f4824aef47a8f55643f505b734e31bd_ps6.pdf	1	膜電位の時間経過（A〜D）のNa⁺/K⁺チャネルの状態・軸索小丘での統合
+012F04-PS6	〃	2	シナプス後応答のデータから薬がどの段階に効くか・Ca²⁺上昇後に静止状態に戻す仕組み・取り込み阻害薬の副作用
+012F04-PS6	〃	3	クローン：核移植でミトコンドリアDNAは卵の提供者由来・クローンが完全には同一でない理由
+012F04-PS6	〃	4	8細胞期胚の割球は全能・二重変異胚の救済（キメラ）
+012F04-PS7	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/7eda25d532b61126a6738321a125552e_ps7q.pdf	1	X連鎖劣性：男性の8%が色覚異常→アレル頻度・女性の発症率・保因者頻度（ハーディー・ワインベルク）
+012F04-PS7	〃	2	外液のNa⁺低下・K⁺低下・サソリ毒（不活性化の阻害）で活動電位がどう変わるか
+012F04-PS7	〃	3	反射回路で各シナプスが興奮性か抑制性か（拮抗筋の抑制）
+012F04-PS7	〃	4	シナプス前終末に小胞が溜まる変異マウス（放出の欠損）に再取り込み阻害薬は効くか
+012F04-PS8	https://ocw.mit.edu/courses/7-012-introduction-to-biology-fall-2004/8ccdb69f3431f153f02b772556164b65_ps8q.pdf	1	血清飢餓→PDGFで同調・放射標識の帯の周期からサイクリンを同定
+012F04-PS8	〃	2	PDGF受容体の切断型が細胞質に残る（シグナル配列/膜貫通の欠失）・分泌経路の欠損の型
+012F04-PS8	〃	3	がん細胞のmRNAの増減から遺伝子の機能を推定・Rasの過剰発現で増殖が止まる（がん遺伝子誘導性老化）
+012F04-PS8	〃	4	（抗体と免疫：既出）
+01SC-1.1	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/809cc567d9342d195b0dcda47fcd3a87_MIT7_01SCF11_1.1prob.pdf	1-2	（光学顕微鏡での細胞の区別・構造の階層：既出/基礎）
+01SC-1.2	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/7b1fe7c46ccbc104f8a3080310d14d5a_MIT7_01SCF11_1.2prob.pdf	1	（糖の重合体の結合と水溶性：既出）
+01SC-1.3	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/41d1c1f850caeebb8ba7e32830c9da55_MIT7_01SCF11_1.3prob.pdf	2	セルロースの微繊維で平行な鎖をつなぐのは水素結合
+01SC-1.3	〃	1,3	（リン脂質二重層とミセル・DNA/RNAの区別：既出）
+01SC-1.4	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/5e5e88adbc3c016d3f285f750b586537_MIT7_01SCF11_1.4prob.pdf	1	遺伝子産物50 kDなのに活性型250 kD（五量体）・DTTでジスルフィド還元すると活性は？
+01SC-1.4	〃	2-3	（側鎖の最強の相互作用・基質と残基の対応：既出）
+01SC-1.5	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/a61124da1927b71dc73326804a802b39_MIT7_01SCF11_1.5prob.pdf	2	ΔG=0で活性化エネルギーが小さい反応 X⇄Y が細胞内で正方向に進む理由（生成物が使われ続ける）・ΔGとKeq
+01SC-1.5	〃	1	（温度/pH/プロテアーゼで酵素の構造：既出）
+01SC-1.6	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/92e94b83a425a5a1ee88e3fe029a5807_MIT7_01SCF11_1.6prob.pdf	1	解糖・発酵・呼吸：トリオースリン酸イソメラーゼ阻害でATP収量は？・ATP合成酵素/電子伝達の阻害・NAD⁺の再生
+01SC-1.6	〃	2	パスツール効果：O₂を加えると乳酸が止まりグルコース消費が減るのに増殖は同じ（呼吸はATP収率が高い）
+01SC-1.7	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/25f6bf696b75c6ba3f96ad00dfed842b_MIT7_01SCF11_1.7prob.pdf	1-2	紅色硫黄細菌（循環的のみ）と植物（非循環的）の電子供与体/受容体・NADPHの源・非循環的光リン酸化が呼吸より先に進化した理由（O₂）
+01SC-2.1	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/20445ba44a664923fd74ae15e3133723_MIT7_01SCF11_2.1prob1.pdf	1	グリフィスの形質転換：試料A〜Cのマウスの生死と回収菌から各試料の正体
+01SC-2.1	〃	2	メセルソン・スタール：半保存的複製の密度バンド
+01SC-2.2	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/d2cdbbbd3edc74951a83787cbcc71f88_MIT7_01SCF11_2.2prob.pdf	1	ATPのどの部分が鎖に加わるか・2'-OHがRNAを不安定にする・3'-OHがない修飾で鎖が止まる
+01SC-2.2	〃	2-3	（複製起点・校正の喪失で誤り率10⁻⁶→10⁻³・フォーク：既出）
+01SC-2.3	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/901747a53de540ddeec4301678740aee_MIT7_01SCF11_2.3prob.pdf	4	アンチコドン変異tRNA（Gluを積んだままUAAを読む）＝ナンセンスサプレッサー：終止コドンの読み飛ばし
+01SC-2.3	〃	1-3	（転写と翻訳の比較・配列から鋳型と産物：既出）
+01SC-2.4	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/1e8ae573cb4f3035af555f9c200af5dd_MIT7_01SCF11_2.4prob.pdf	1	末端複製問題（ラギング鎖の最後のプライマー）・環状染色体では起きない・テロメア
+01SC-2.4	〃	2-3	遺伝子の位置（プロモーター・エキソン/イントロン・開始200・終止4800・全長5100 bp）から一次転写産物と成熟mRNAとタンパク質の長さ
+01SC-2.5	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/a909c3e9191e87b13b82f4797c3025b1_MIT7_01SCF11_2.5prob.pdf	2	X-galとIPTG（β-galの基質だが誘導しない／誘導するが分解されない）・非誘導変異と構成的変異・LacIを足しても救済されない＝シス（オペレーター）
+01SC-3.1	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/cce7348418390c92229fe8d718f5763d_MIT7_01SCF11_3.1prob1.pdf	1	利き手のモデル（rrは左右半々）は反証できるか
+01SC-3.1	〃	2	ニワトリのとさか：複対立遺伝子の優劣の順
+01SC-3.1	〃	3-4	（連鎖遺伝子の体細胞分裂/減数分裂・二遺伝子雑種：既出）
+01SC-3.2	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/22ac543d6d36a154b6bd6fbe7834f832_MIT7_01SCF11_3.2prob1.pdf	2	二組の二点検定交雑から3遺伝子の順序と距離（数）
+01SC-3.2	〃	1,3	（二点検定交雑：既出）
+01SC-3.3	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/aab2c35a40d37356fdadc9b9e5e23861_MIT7_01SCF11_3.3prob1.pdf	1-3	（家系図：既出。☆の人は疾患アレルを持たない→X連鎖の判定）
+01SC-3.4	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/dadce1d4aaafd7e04a2775c28362787b_MIT7_01SCF11_3.4prob1.pdf	1	アカパンカビのアルギニン経路：変異体1〜4がどの中間体で育つかから経路の順序・一倍体が変異体探しに向く理由
+01SC-3.4	〃	2	10×10の相補行列から相補群
+01SC-3.4R	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/c2b922885acce04edfaca18ba410f636_MIT_7_01SCF11_3.4recprob.pdf	4	相補しないのに別の遺伝子の場合（優性負・非対立遺伝子非相補）
+01SC-4.2	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/250d6996d43017c1f5047552b2d40f8c_MIT7_01SCF11_4.2prob.pdf	1-2	（ベクターと挿入断片の酵素の組・方向性クローニング：既出）
+01SC-4.2	〃	2	挿入で片方の耐性遺伝子が壊れる（AmpR/TetR挿入失活）で組換え体を選ぶ
+01SC-4.3	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/2fc4084167849d6d0ffb11312ffdb5c5_MIT7_01SCF11_4.3prob.pdf	a-g	酵母のリシン要求株を相補でクローニング（シャトルベクター・別の株を救済できるか・アルギニン要求株も同じライブラリーで）
+01SC-4.4	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/b18b00b52f02597142351020c248513b_MIT7_01SCF11_4.4prob.pdf	2	発現ベクター：細菌の遺伝子を入れる部位（BamHI/SacI）で読み枠とmRNA・機能タンパク質ができるか
+01SC-4.4	〃	1	（ゲノムとcDNAライブラリー：既出）
+01SC-4.5	https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/a174da59653849f9aee3896e7acdaaad_MIT7_01SCF11_4.5prob.pdf	2	ジデオキシ法：ddNTPが多すぎると短い断片ばかりになる
+01SC-4.5	〃	1	（制限地図：既出）
+03-PS1	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/f2728606d0b5bd8e3d36e7fa9b5c8154_pset1.pdf	1	一倍体の変異体を野生型と掛けて二倍体の表現型から優性/劣性
+03-PS1	〃	2	色素の2遺伝子：直列経路か並列経路かでF2比（9:7か15:1か）・χ²検定（24匹で白5赤19）
+03-PS1	〃	3	ハムスターのC座の複対立遺伝子：相補テストと連鎖テストで対立遺伝子かを判定
+03-PS1	〃	4	10 cMの2劣性遺伝子の家系での確率（常染色体の場合とX連鎖の場合）
+03-PS2	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/d40ae3f9cf729acf764c2186dca6b9da_pset2.pdf	1	三点検定交雑で両端の距離が2区間の和より小さい理由（二重交叉の見落とし）・期待される子の数（干渉）
+03-PS2	〃	2	酵母のarg変異の四分子（PD/TT/NPD）で同じ遺伝子内か・相補
+03-PS2	〃	3	λファージのts変異と組換え：許容温度と非許容温度のプラーク数から距離
+03-PS3	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/ccbf8ce6203a0f361aa50bd24e9a1e06_pset3.pdf	1	終止コドン（UAG/UAA/UGA）とC·G→T·A転位の変異原：どの終止コドンがどれに変わりうるか・サプレッサーtRNAのアンチコドン
+03-PS3	〃	2	F因子とIS配列の組換えでHfr：ISの向きで転移の向き・最初に入る遺伝子・F'の形成
+03-PS3	〃	3	P1共形質導入の頻度で遺伝子の順序・部分二倍体での相補
+03-PS3	〃	4	トランスポゾン挿入の共形質導入からゲノムサイズを推定（55 kbの断片）
+03-PS4	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/79d13f75cda2da9a89358297533eaf9c_pset4.pdf	1	lacの部分二倍体（F'）でシス/トランス・プロモーター変異とオペレーター構成的変異の区別・欠失
+03-PS4	〃	2	メリビオース分解の調節：構成的(MelA⁻)と非誘導(MelB⁻)の二重変異のエピスタシスでモデルを選ぶ・アンバーサプレッサーでナンセンス変異と判明
+03-PS5	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/2926327e62374bf0fb19bf5f5a841507_pset5.pdf	1	GLN1の調節：直列と並列モデル・プロモーターの欠失でシス配列の位置
+03-PS5	〃	2	BAC×STSの有無の表から順序（物理地図）・重複したSTS
+03-PS5	〃	3	トランスジェニック：ヘテロでは膵臓のみLacZ・ホモで心臓の異常＝挿入で内在遺伝子を壊した
+03-PS6	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/1c5829905bb8f2546fb80c6d6456f59a_pset6.pdf	1	ハーディー・ワインベルク：100万人中aa 500・Aa 9000で平衡の検定（近交）
+03-PS6	〃	2	突然変異と選択の平衡：頻度1/1000・適応度0.8から優性/劣性の場合に必要な突然変異率
+03-PS6	〃	3	選択と近交：μ=10⁻⁵・s=0.4で平衡の頻度・いとこ婚10%で発症率
+03-PS7	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/0ec4797beb7d4f59ac3508b4c81d24ce_pset7.pdf	1	LODスコア（θ=0.1）と遺伝子の順序
+03-PS7	〃	2	極体の遺伝子診断：交叉で第一極体が両方のアレルを持つ・トリソミーの由来をSNPで追う
+03-E1	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/261010b930ef036b904455a551be7515_exam1_2004.pdf	3	四分子で連鎖距離と物理距離の換算（3,500 bp/cM）
+03-E1	〃	1-2	（三点交雑・家系と連鎖：既出）
+03-E2	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/ea40ecd31386a01bf13c739b8d620689_exam2_2004.pdf	1	サプレッサーtRNA：塩基置換・フレームシフトと終止の読み飛ばし
+03-E2	〃	3	共形質導入でTnが2遺伝子の外側にあるときの順序（4回交叉が必要な組は稀）
+03-E2	〃	4	Hfr：ISで組み込むとゲノムとFの大きさ（4,639 kb＋95 kb）・転移の順
+03-E3	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/ac5400c30344d96ce7415590722c087e_exam3_2004.pdf	1	近交係数F（いとこ婚1/16など）とq²=10⁻⁶で発症のうち近親婚由来の割合
+03-E3	〃	2	近親婚が一定のとき致死劣性アレルの頻度は？・移住/超優性/突然変異
+03-E3	〃	5-6	連鎖の相（phase）・θ=0.2と0.5の尤度比からLOD
+03-E3	〃	7-8	ノックアウト/トランスジェニックマウスの作り方・ハエの遺伝子でマウスの欠損を救済する実験
+03-1993	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/a016e0dcaeac238c8e10bdf41f9fb13e_ps_1993.pdf	S1Q2	マウスの指の数：単一遺伝子と2遺伝子・不完全浸透
+03-1993	〃	S1Q3	ベイズで保因者確率（健康な子の数で更新）
+03-1993	〃	S2Q1	ヒトの遺伝地図（2500 cM・女性3900と男性2000）から1染色体あたりのキアズマ数とマーカー間隔
+03-1993	〃	S2Q4	ファージの三因子交雑で8種の子の頻度（1 cMと10 cM）
+03-1993	〃	S3Q4	プラスミドライブラリーから多コピーで抑圧するクローン
+03-1993	〃	S4Q1	2つの研究室の致死変異の相補表で同じ遺伝子を探す
+03-1993	〃	S4Q6	両親の色覚正常でXXYの色覚異常の男子：どちらの親のどの減数分裂で不分離か
+03-1994	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/6b05fd459dd2b9d6a4c46460ac04cdbc_ps_1994.pdf	P1Q2	短尾マウス：ホモ致死で2:1
+03-1994	〃	P2Q4	X連鎖の三点地図で距離が加算的でない（二重交叉）
+03-1994	〃	P5Q1	タマネギの色：9:7・12:3:1・9:3:4と給餌による相補で経路の順
+03-1994	〃	P5Q2	復帰変異体が真の復帰かサプレッサーか（四分子で分離するか）
+03-1994	〃	P6Q1	サザンのバンドの濃さからトリソミー・相互転座の保因者の子
+03-1995	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/8a3e0dc0e5c74a2bb8b4cce0318059d5_ps_1995.pdf	PS1Q2	9:3:4 と 10:3:3 をχ²で比べる（160株：93/29/38）
+03-1995	〃	PS3Q3	性決定のヒエラルキー：単一・二重変異のエピスタシスでXX/XYの表現型から順序
+03-1995	〃	PS5Q1	シロツメクサのシアン：2遺伝子（9:7）と中間体の蓄積
+03-1995	〃	PS7Q2	ウィルムス腫瘍のLOH：不分離・欠失・組換えでマーカーのどこまでヘテロ接合性が失われるか
+03-1996	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/7a7ad4caee8786e8cf60687d30e4412e_ps_1996.pdf	PS1	優性変異体は相補テストで群に入れられない・遺伝子数の下限と上限
+03-1996	〃	PS2Q2	ポリジーン：F2で親の表現型が1/100≈(1/4)^n→遺伝子数の推定とχ²
+03-1996	〃	PS2Q3	キアズマ数（1交叉=50 cM）からゲノムの遺伝地図長・物理距離からTTの頻度
+03-1996	〃	P1	P1の詰め込み上限（約100 kb）で共形質導入の正誤
+03-1996	〃	PS5Q1	優性負：野生型と変異型のサブユニットが混ざる二量体/四量体で機能するリプレッサーの割合（(1/2)^n）
+03-1996	〃	PS7Q3	超優性による平衡多型 q=h/S・頻度を半分にする世代数
+03-1997	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/5d5969140290d5afa5cbb0ebc20fa9e1_ps_1997.pdf	PS1Q2	黄色マウス：毛色では優性・致死では劣性で2:1
+03-1997	〃	PS2Q1	2つの連鎖した劣性遺伝子（40 cM）で二重変異が致死のときF2の野生型の割合
+03-1997	〃	PS4Q2	リプレッサーにVP16を融合して活性化因子に変えると変異体の読み方が変わる
+03-1997	〃	PS6Q2	アレル頻度と遺伝子型頻度の不一致→集団の一部（n）だけにアレルがある部分集団
+03-1997	〃	PS6Q3	X連鎖致死の突然変異と選択の平衡：X染色体の1/3が男性→毎世代1/3が除かれる（q=3μ）
+03-1997	〃	PS3	F因子の挿入位置と向きでHfrの転移順・挿入で共形質導入が0%になる
+03-1998	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/1fbebdbd8f75a354d41d01892149c8b1_ps_1998.pdf	PS1Q2	毛色：常染色体の遺伝子とX連鎖の遺伝子で正逆交雑のF1の雄が違う
+03-1998	〃	PS2Q2	雌の地図長は雄の2倍：平均10 cMを雌雄に分けてキアズマ頻度に換算
+03-1998	〃	PS6Q1	MIT2-VP16融合で活性化ドメインの結合部位をバイパス・スーパーリプレッサー
+03-1999	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/6402cd4fa8a2e34891ccbd9be532b69d_ps_1999.pdf	PS1Q2e	F2が8匹では直列と並列のモデルを区別できない（検出力）
+03-1999	〃	PS1Q2f	並列経路の一方の遺伝子がX連鎖：正逆交雑で性別ごとの比
+03-1999	〃	PS2Q2	1塩基の転位で終止コドンになりうるコドン（CAG・CAA・UGG・CGA）を逆算
+03-1999	〃	PS4Q2	2つの誘導物質と2つの活性化因子でプロモーターの欠失地図
+03-1999	〃	PS5Q3	X上の隣接する2遺伝子の二重ノックアウト：組換えで作れない→救済トランスジーンを先に
+03-1999	〃	PS6Q2	劣性致死で生存20%→治療で60%になると平衡頻度は？
+03-1999	〃	PS6Q3	相が不明のLOD（両方の相を0.5ずつ）
+03-2000	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/30fca9fc8d2a0cc1ad2d73c80484a081_ps_2000.pdf	PS2Q2	X連鎖2遺伝子：F2の雄だけ数えて組換え頻度
+03-2000	〃	PS3Q3	+1/−1と+2/−2で読み枠が戻る・約46コドンに終止コドンがない確率（(61/64)^n）
+03-2000	〃	PS	ワラビー：育児嚢・陰嚢はYではなくXの数で決まる（XOに卵巣で育児嚢なし・XXYに精巣で育児嚢）
+03-2000	〃	PS	トリソミーXのSSRパターンから不分離の親と第一/第二分裂
+03-2000	〃	PS	成長ホルモン遺伝子のコピー数を1〜6に変えるマウスの作り方
+03-2000	〃	PS	ヘテロの適応度0.99（h=0.01）で平衡頻度が大きく下がる
+03-2001	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/3f5588430524e458c9436cb12d73481d_ps_2001.pdf	PS1Q2d	雄が不妊になる劣性変異は純系として維持できない（ヘテロで維持）
+03-2001	〃	PS2Q2	二重変異は相補テストで区別できない→野生型と交配して四分子で分離するかで判別
+03-2001	〃	PS3Q3	制限修飾系のサブクローン：制限酵素だけのクローンは死に修飾酵素があれば生きる
+03-2001	〃	PS5Q1f	TATAとUASの区別：それぞれをLexAオペレーターに置き換えてLexA-活性化因子で活性化
+03-2001	〃	PS7Q3	SRYのないYを持つXXYの女性：父の第一分裂不分離＋X–Yの交換でSRYが失われた
+03-2002	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/b5f08207f84c84ba2b2da9e728fab09f_ps_2002.pdf	PS2Q1	表現型が同じ2変異（pr-1・pr-2）を含む三因子交雑：正常な眼の子から組換えを推定
+03-2002	〃	PS2Q3	ts変異の二重変異は42°Cで見えない→組換え体の数を2倍にする
+03-2002	〃	PS3Q1	+1と−1のフレームシフトの間にあるアンバーで抑圧されない／される
+03-2002	〃	PS3Q1c	転位だけを起こす変異原でオーカーサプレッサーtRNAを作る：もとのアンチコドンはGlnのtRNA
+03-2002	〃	PS4Q1d	優性負のlacリプレッサー（I⁻ᵈ）
+03-2002	〃	PS5Q3	優性がん遺伝子（Ras）はトランスジェニック・劣性のがん抑制遺伝子（Rb）は遺伝子ターゲティング＋ホモ化
+03-2002	〃	PS6Q2e	X連鎖致死で男性の突然変異率が高いと保因者女性の割合が変わる
+03-2002	〃	PS6Q3d	3つの近交系から作った子の近交係数
+03-1999X	https://ocw.mit.edu/courses/7-03-genetics-fall-2004/e66b323c05198497e827163d9bb0844b_ps_1999_extra.pdf	PS6Q3	LODは独立な家系どうしなら足せる・同じ家系の別マーカーどうしは足してはいけない
+03-X1993	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/d56955b946e36bd3463644e1711f12ea_exams_1993.pdf	E1Q3	叔父と姪の結婚の頻度と発症率からqを解く
+03-X1993	〃	E2Q3	ファージ：まれな親型クラスは二重交叉→motが2つのts座の間にある
+03-X1993	〃	E3Q2	カボチャ：劣性のサプレッサーがホモのときだけ効く→F2で3/16
+03-X1993	〃	FQ6	単独ではそれぞれ3:1になる2系統を掛けるとF1が全て変異型→F2 15:1？（同じ表現型の2遺伝子の重複）
+03-X1993	〃	FQ8	X連鎖のサプレッサー：F1の雌雄で表現型が違う
+03-X1994	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/d6228346712ebb35fca9836de0912897_exams_1994.pdf	E2Q1	アンバーサプレッサーで救済される変異の短縮タンパク質の大きさ（34k・45k）から遺伝子の向き・変異で野生型より大きくなる（終止コドンの読み過ごし）
+03-X1994	〃	E1Q3c	直接観察できない表現型（眼なしでは眼の色が見えない）を含む地図
+03-X1994	〃	E3Q1	9:6:1 と 13:3（優性のサプレッサーによる復帰）
+03-X1994	〃	FQ2c	ADE2の赤い中間体の上流を塞ぐ二次変異で白いがアデニン要求のまま
+03-X1994	〃	FQ4	体細胞分裂/組換えの時期/RFLPで第一・第二分裂の不分離の区別：正誤
+03-X1994	〃	FQ8	XX雄とXY雌のY断片から性決定遺伝子（Sry）の位置を最小領域で決める
+03-X1995	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/8c6aad2091fbacd634f715140b1f4704_exams_1995.pdf	E1Q4a	合成致死の2変異：生存胞子数（4/3/2）の四分子から連鎖
+03-X1995	〃	E2Q1c	プラーク形態で区別できない2変異の組換えを非許容宿主の力価で測る
+03-X1995	〃	FQ8	2つの島（q=0.2と0.02）がフェリーで混ざると劣性形質の頻度が変わる（ワーランド効果）
+03-X1996	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/ede8b1c9496d670f3bde91f0e585b283_exams_1996.pdf	FQ1	眼の色素：Wは2つの酵素遺伝子の転写活性化因子・PrとPkは10 cMで連鎖
+03-X1996	〃	FQ4	SOS応答：RecAがLexAの切断を促す・切断されないLexAならUV後もuvrAは抑制されたまま
+03-X1996	〃	FQ5	四分子で2:2でない比→遺伝子変換
+03-X1997	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/bb432c67b6ac1d92f642943feb0c1898_exams_1997.pdf	E2Q1	欠失があると見かけの地図距離が変わる・プロフラビンによる復帰体の検証
+03-X1997	〃	E3Q2	GCN2/GCN4/GCD1：機能獲得型アレルでエピスタシスの順が変わる
+03-X1997	〃	FQ3	白子の両親から正常な子：40 cM離れた2つの遺伝子（非対立遺伝子の相補）
+03-X1998	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/6c214e2927d4fecf4fc7b8ef9d764a7b_exams_1998.pdf	E1Q2	X連鎖の2変異（peachとwhite）：F1の雌が正常で雄が変異→別の遺伝子
+03-X1998	〃	E2Q1d	地図距離（100 map units＝50,000 bp）から遺伝子の最小アミノ酸数を見積もる
+03-X1998	〃	FQ1	X連鎖の2段階色素経路で雄の2つの組換えクラスの数が違う理由（片方は上流で隠れる）
+03-X1999	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/f3b15aceea67ee086f587973202061f9_exams_1999.pdf	E1Q2b	全ての四分子が2:2でもなく4:0のように…（小さなコロニーが非メンデル性→ミトコンドリア）
+03-X1999	〃	E2Q1a	ヒドロキシルアミン（C→Tのみ）でできたアンバー変異のもとのコドンを逆算
+03-X1999	〃	FQ6a	性限定の浸透（女性のみ発症）でのLOD：男性は情報がない
+03-X1999	〃	FQ7f	罹患同胞対：アレル共有率の期待値50%をχ²で検定
+03-X1999	〃	FQ8	47,XXXの男児：不分離の由来とSRYの転座
+03-X2000	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/08dfd61da70b2afc118e4778b73f0c2a_exams_2000.pdf	E2Q1	アンバー変異の短縮タンパク質の大きさ（kDa÷0.11 kDa/aa×3 bp）から遺伝子内の物理位置
+03-X2000	〃	E3Q1	テイ・サックス：頻度1/250,000なのにアレル頻度0.016→超優性・h→0になったら
+03-X2000	〃	E3Q5	大腸がん家系でMSH2かMLH1か：LODと腫瘍のSSR（マイクロサテライト不安定性）
+03-X2000	〃	E3Q7	鳥のZW：Zの量かWの有無かを異数体で判定
+03-X2000	〃	E3Q8	アルカプトン尿症：発症の50%がいとこ婚由来からいとこ婚の頻度を推定
+03-X2002	https://www.ocw.mit.edu/courses/7-03-genetics-fall-2004/45a189b87e6fe361d9e303b218146d08_exams_2002.pdf	E1Q1b	三点検定交雑で6クラスしか現れない（二重交叉が0）
+03-X2002	〃	E3Q3	ヒトの遺伝子のトランスジーンでマウスの変異を救済できるか（互換性）
+03-X2002	〃	FQ3	フレームシフト変異体の交雑で大きなプラーク：もう一つのフレームシフトで読み枠が戻る
+03-X2002	〃	FQ4	90:10で混ざった集団でのランダム交配と同類交配の劣性疾患の頻度
+03-X2002	〃	FQ6	一卵性/二卵性双生児の一致率：水痘（環境）・テイ・サックス（単一遺伝子）・遺伝子＋環境
+013S13-PS1	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/e2855fafed6e34e606eb63749df0e2f8_MIT7_013S13_Pset_1.pdf	1	全身のDNAの長さ（5×10¹³個の細胞・二倍体・塩基対0.34 nm）を地球と太陽の往復と比べる
+013S13-PS1	〃	2	1つの酵素が2種類の二量体（結合が違う）を切れるか（酵素の特異性）
+013S13-PS1	〃	5	GTPと共役する反応・薬1/薬2の阻害の型・代謝経路のフィードバック阻害
+013S13-PS1	〃	6	γ-クリスタリンの構造変化と白内障（単量体/多量体・リンカー）
+013S13-PS1	〃	3-4	（ヌクレオチド・受容体の二量体化の側鎖：既出）
+013S13-PS2	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/resources/mit7_013s13_pset_2/	-	（PDFリンクが取れず未確認）
+013S13-PS3	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/c1e61b9e8394f34cb242d2007dc45c7b_MIT7_013S13_Pset_3.pdf	4	miRNAの結合・メチル化/アセチル化・プラダー・ウィリ症候群のゲノム刷り込み
+013S13-PS3	〃	5	リボソームのA/P部位・ゆらぎ塩基対で置換の影響
+013S13-PS3	〃	7	イントロンのドナー/アクセプター配列（架空のGUG/UUG）から成熟mRNAと最小ペプチド
+013S13-PS3	〃	1-3,6	（家系・細胞小器官/BrdU・複製・3 bp挿入：既出）
+013S13-PS4	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/e71885e3f21e37fecc215691c862d6d3_MIT7_013S13_Pset_4.pdf	4	肝疾患の遺伝子治療：ex vivoとin vivo・胚に入れると生殖系列に伝わる・組織特異的プロモーター
+013S13-PS4	〃	1-3	（家系とPCR・分泌・クローニング：既出）
+013S13-PS5	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/8e9d4fc56dddcbd017b808bc2ee570f1_MIT7_013S13_Pset_5.pdf	1	β1受容体：BARK/β-アレスチンの脱感作・競合的な非活性化リガンド（アンタゴニスト）
+013S13-PS5	〃	2	ORC/Cdt1/Mcm：複製のライセンス化と再複製の防止・ts Cdk2・アポトーシスとカスパーゼ
+013S13-PS5	〃	4	腎臓の発生：尿管芽と後腎間葉の相互誘導・ブレビスタチン/細胞外ドメインのないカドヘリンで管の伸長
+013S13-PS5	〃	5	パルスチェイスで幹細胞を同定（標識が残る細胞）・非対称分裂
+013S13-PS5	〃	3	（心臓の誘導：既出）
+013S13-PS6	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/8b7e5116946adbf2831171a011a86272_MIT7_013S13_Pset_6.pdf	3	記事の主張の検証：活動電位の振幅+55→+90 mV（Naの平衡電位を超えられない）・閾値・「代謝型AMPA受容体」は誤り
+013S13-PS6	〃	5	網膜視蓋投射：エフリン勾配で側頭側の軸索が止まる・ノコダゾール
+013S13-PS6	〃	1-2,4	（免疫・GABA：既出）
+013S13-PS7	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/73866394228c3f1e070477fbbed4ab8d_MIT7_013S13_Pset7Q.pdf	3	MSH2：ミスマッチ修復の欠損（がん抑制遺伝子だが家系では優性に見える）
+013S13-PS7	〃	4	HPVのE6がp53を分解→放射線の効き方・VLPワクチン・正常細胞とがん細胞への選択性（殺細胞曲線）・ビンクリスチン
+013S13-PS7	〃	5	CMLのBcr-Abl：グリーベックの耐性クローン・併用療法・ハーセプチンの2つの作用
+013S13-PS7	〃	6	インフルエンザ（出芽・RNA依存RNA合成）とHIV（逆転写）・液性免疫にどの抗原を使うか
+013S13-E1	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/225d4b2aea64642edd6b3f0180a6239a_MIT7_013S13_Exam_1.pdf	2	ΔG=+2・Ea=+2.5 kcal/molの反応：酵素で何が変わるか（ΔGは変わらない→単独では進まない）
+013S13-E1	〃	5	祖父母の遺伝子型（常染色体とX連鎖）から第一分裂不分離の配偶子とダウン症の子の遺伝子型を合わせる
+013S13-E1	〃	1,3-4	（既出）
+013S13-E2	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/57536c5995736eac73499e535e0ada61_MIT7_013S13_Exam_2.pdf	3	1つの遺伝子から核の転写因子(100 aa)と膜タンパク質(200 aa)：選択的スプライシング/プロモーターの違い・シグナル配列と核移行シグナル
+013S13-E2	〃	1-2,4-5	（既出）
+013S13-E3	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/6ba63a3a7f289073fc80b51364639f4e_MIT7_013S13_Exam_3.pdf	1	インスリン：IRS→PI3K→PDK→Akt→GLUT4・p70S6KによるIRSのフィードバック阻害が外れると・Cdk4変異で2nで停止
+013S13-E3	〃	2-3	膵β細胞の起源：脊索と内胚葉の相互作用（前方脊索＋内胚葉でインスリン）・Ipf1/p48/Ngn3・外分泌細胞の直接再プログラム化
+013S13-E3	〃	4	異なる株のワクチンで防御・記憶細胞と形質細胞・組み込まれたが発現しないレトロウイルスは免疫から逃れる
+013S13-E3	〃	5	開状態に結合する毒（アロステリック）・5-HT3（Na⁺）と5-HT2（ここではCl⁻）でシナプス後電位
+013S13-FIN	https://ocw.mit.edu/courses/7-013-introductory-biology-spring-2013/2e7a5c7f348db8dceb6d993307d54652_MIT7_013S13_Final_SP09Q.pdf	1	APC/FAP：白血球と大腸と2人の患者のDNA/タンパク質のバンドから変異の型
+013S13-FIN	〃	7	転座でプロモーターの近くに来るとがん原遺伝子が活性化：挿入位置（83・136・155・183 bp）と読み枠
+013S13-FIN	〃	10	運動ニューロンの側方/内側のマーカー（LIM-1/ISL-1）・重症筋無力症（AChR抗体）とランバート・イートン（Caチャネル抗体）
+013S13-FIN	〃	11	肝組織工学：リガンドの組み合わせと肝細胞の機能時間・BrdUパルスチェイス
+013S13-FIN	〃	12	予定運命図・SCNTとDNAメチル化阻害剤で再プログラム化の効率
+013S13-FIN	〃	2-6,8-9	（既出）

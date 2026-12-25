@@ -149,6 +149,58 @@
   }
  },
  {
+  "id": "GE-01-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 1,
+  "minutes": 10,
+  "theme": "3 つの対立遺伝子の優劣の順を決める",
+  "topic": "3 つの対立遺伝子の優劣の順を決める",
+  "statement": {
+   "tex": "ある鳥のとさかの形は，1 つの遺伝子座の 3 つの対立遺伝子 $C^1$，$C^2$，$C^3$ で決まり，それぞれのホモ接合体は型 1，型 2，型 3 のとさかをもつ．次の交配を行った．\n\\begin{itemize}\n\\item $C^1C^1 \\times C^2C^2$：子はすべて型 1\n\\item $C^2C^2 \\times C^3C^3$：子はすべて型 2\n\\end{itemize}\n\\begin{enumerate}\n\\item 3 つの対立遺伝子の優劣を，強い順に並べよ．\n\\item $C^1C^1 \\times C^3C^3$ の子の表現型を答えよ．\n\\item $C^1C^2 \\times C^1C^3$ の子の表現型の比を，型 1：型 2：型 3 で答えよ．\n\\item 型 1 の個体の遺伝子型を調べるには，どの個体と交配すればよいか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $C^1>C^2>C^3$ (2) すべて型 1 (3) $3:1:0$ (4) $C^3C^3$（型 3 の個体）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 1 つ目の交配から $C^1$ が $C^2$ に優性，2 つ目から $C^2$ が $C^3$ に優性．よって $\\boldsymbol{C^1>C^2>C^3}$ の優劣系列である．\n\n(2) $C^1$ が $C^3$ にも優性なので，子 $C^1C^3$ はすべて $\\boldsymbol{型\\ 1}$ になる．\n\n(3) 子の遺伝子型は $C^1C^1$，$C^1C^3$，$C^1C^2$，$C^2C^3$ が $1:1:1:1$ である．表現型は，$C^1$ をもつ 3 つが型 1，$C^2C^3$ が型 2 だから $\\boldsymbol{3:1:0}$．\n\n(4) いちばん劣性の $\\boldsymbol{C^3C^3}$（型 3）と交配する．子に型 1 以外が出れば，調べた個体はヘテロである（型 2 が出れば $C^1C^2$，型 3 が出れば $C^1C^3$）．すべて型 1 ならホモ $C^1C^1$ の可能性が高い．いちばん劣性の個体を使うのが検定交雑の原則である．\n\n（ウサギの毛色の $C$ 座 — 野生型・チンチラ・ヒマラヤン・アルビノ — のように，3 つ以上の対立遺伝子が優劣の系列をなす例は多い．）"
+   }
+  ],
+  "idea": {
+   "tex": "複対立遺伝子の優劣は系列をなす。検定交雑にはいちばん劣性の個体を使う。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 強い順：C^1 > C^2 > C^3\n(2) 選択{ すべて型 1 | すべて型 3 | 型 1 と型 3 が 3 対 1 | 中間の表現型 }\n(3) 3:1:0\n(4) 選択{ C^3C^3（型 3 の個体） | C^1C^1（型 1 の個体） | C^2C^2（型 2 の個体） | 同じ個体どうし }"
+  },
+  "value": 2,
+  "methods": [],
+  "tags": [
+   "複対立遺伝子",
+   "優劣の系列",
+   "検定交雑",
+   "メンデル遺伝",
+   "計算",
+   "一問一答"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "GE-01-004",
   "schema": "lemma.problem/1",
   "kind": "written",
@@ -294,6 +346,58 @@
    "checks": {
     "dual": false,
     "sympy": false,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
+  "id": "GE-01-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "GE-01",
+  "level": 3,
+  "minutes": 14,
+  "theme": "性を決めているのは染色体の数か，特定の染色体か",
+  "topic": "性を決めているのは染色体の数か，特定の染色体か",
+  "statement": {
+   "tex": "ある鳥類では，雄が $\\mathrm{ZZ}$，雌が $\\mathrm{ZW}$ である．性を決めているのが「$\\mathrm{W}$ 染色体の有無」なのか「$\\mathrm{Z}$ 染色体の本数」なのかを調べたい．\n\\begin{enumerate}\n\\item 2 つの仮説を区別するために，どのような染色体構成の個体を探せばよいか．2 つ挙げよ．\n\\item $\\mathrm{ZZW}$ の個体が雌であったとすると，どちらの仮説が支持されるか答えよ．\n\\item $\\mathrm{ZO}$（$\\mathrm{W}$ を欠く）の個体が雄であったとすると，どちらの仮説が支持されるか答えよ．\n\\item ヒトでは $\\mathrm{XXY}$ が男性，$\\mathrm{XO}$ が女性である．ヒトの性決定はどちらの型か答えよ．また，その決め手となる遺伝子の名前を答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $\\mathrm{ZZW}$（$\\mathrm{Z}$ が 2 本で $\\mathrm{W}$ をもつ）と $\\mathrm{ZO}$（$\\mathrm{Z}$ が 1 本で $\\mathrm{W}$ をもたない） (2) $\\mathrm{W}$ 染色体の有無で決まるという仮説 (3) $\\mathrm{Z}$ 染色体の本数で決まるという仮説 (4) $\\mathrm{Y}$ 染色体の有無で決まる型．決め手となる遺伝子は $SRY$"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 2 つの仮説は，正常な $\\mathrm{ZZ}$ と $\\mathrm{ZW}$ では区別できない（$\\mathrm{W}$ の有無と $\\mathrm{Z}$ の本数がいつも連動しているため）．\\textbf{両者を切り離した個体}，すなわち\n\\begin{itemize}\n\\item $\\mathrm{ZZW}$：$\\mathrm{Z}$ が 2 本（雄のはず）なのに $\\mathrm{W}$ をもつ（雌のはず）\n\\item $\\mathrm{ZO}$：$\\mathrm{Z}$ が 1 本（雌のはず）なのに $\\mathrm{W}$ をもたない（雄のはず）\n\\end{itemize}\nを探す．こうした異数体は不分離によって生じる．\\textbf{2 つの要因がふだん連動しているときは，それを切り離せる例外を探す}というのが実験の設計原理である．\n\n(2) $\\mathrm{ZZW}$ が雌なら，$\\mathrm{Z}$ が 2 本あっても $\\mathrm{W}$ があれば雌になるということだから，$\\boldsymbol{\\mathrm{W}\\ の有無}$で決まる．\n\n(3) $\\mathrm{ZO}$ が雄なら，$\\mathrm{W}$ がなくても $\\mathrm{Z}$ が 1 本では雄にならない…のではなく雄になったのだから，$\\mathrm{W}$ は不要である．これは $\\mathrm{Z}$ の本数（ここでは「2 本でないと雌にならない」ではなく「$\\mathrm{W}$ は関係ない」）を支持する．すなわち $\\boldsymbol{\\mathrm{Z}\\ の本数}$で決まるという仮説である．（実際の鳥類は $\\mathrm{Z}$ の本数（$DMRT1$ の量）で決まると考えられており，$\\mathrm{ZZW}$ は雄になる．）\n\n(4) ヒトは $\\mathrm{XXY}$ が男性，$\\mathrm{XO}$ が女性だから，$\\mathrm{X}$ の本数ではなく $\\boldsymbol{\\mathrm{Y}\\ の有無}$で決まる．決め手となるのは $\\mathrm{Y}$ 上の $\\boldsymbol{SRY}$ である．ショウジョウバエでは $\\mathrm{XXY}$ が雌，$\\mathrm{XO}$ が雄で，$\\mathrm{X}$ と常染色体の比で決まる．同じ「$\\mathrm{XY}$ 型」に見えても，決定の仕組みは生物群ごとに違う．"
+   }
+  ],
+  "idea": {
+   "tex": "ふだん連動している 2 要因は、それを切り離した異数体で区別する。XY 型でも決定の仕組みは生物群で異なる。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) 記述：ZZW（Zが2本でWをもつ）と ZO（Zが1本でWをもたない）の個体\n(2) 選択{ W 染色体の有無で決まるという仮説 | Z 染色体の本数で決まるという仮説 | どちらとも言えない | 常染色体との比で決まるという仮説 }\n(3) 選択{ Z 染色体の本数で決まるという仮説 | W 染色体の有無で決まるという仮説 | どちらとも言えない | 環境で決まるという仮説 }\n(4) 選択{ Y 染色体の有無で決まる型 | X 染色体の本数で決まる型 | X と常染色体の比で決まる型 | 環境で決まる型 } ; 語句{ SRY / SRY遺伝子 / Sry }"
+  },
+  "value": 2,
+  "methods": [],
+  "tags": [
+   "性決定",
+   "ZW型",
+   "異数体",
+   "SRY",
+   "実験の設計",
+   "実験考察"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
     "human": false
    },
    "verified": false

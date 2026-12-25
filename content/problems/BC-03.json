@@ -206,6 +206,58 @@
   }
  },
  {
+  "id": "BC-03-007",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 2,
+  "minutes": 12,
+  "theme": "ΔG が 0 に近い反応が一方向に進む理由",
+  "topic": "ΔG が 0 に近い反応が一方向に進む理由",
+  "statement": {
+   "tex": "細胞内のある異性化反応 $\\mathrm{X}\\rightleftharpoons\\mathrm{Y}$ は，標準状態の自由エネルギー変化が $\\Delta G^{\\circ\\prime}=0$，活性化エネルギーが小さく，酵素によって速く平衡に達する．それでも細胞内では X から Y の向きに正味の流れが続いている．$37\\,^\\circ\\mathrm{C}$ で $RT=2.58\\,\\mathrm{kJ/mol}$，$\\Delta G=\\Delta G^{\\circ\\prime}+RT\\ln([\\mathrm{Y}]/[\\mathrm{X}])$ とする．\n\\begin{enumerate}\n\\item $\\Delta G^{\\circ\\prime}=0$ のときの平衡定数を答えよ．\n\\item 細胞内で $[\\mathrm{Y}]/[\\mathrm{X}]=0.10$ に保たれているとき，$\\Delta G$ を有効数字3桁で求めよ．\n\\item この比が保たれているのはなぜか．下流の反応に触れて説明せよ．\n\\item 酵素を 2 倍に増やすと，正味の流れと平衡の位置はそれぞれどうなるか答えよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) $K'_{\\mathrm{eq}}=1$ (2) $-5.94\\,\\mathrm{kJ/mol}$ (3) 下流の反応が Y を消費し続けるため，Y が溜まらず比が小さいまま保たれる（代謝の流れによる引き抜き） (4) 正味の流れは速くなるが，平衡の位置（$K'_{\\mathrm{eq}}$ や $\\Delta G^{\\circ\\prime}$）は変わらない"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) $K'_{\\mathrm{eq}}=e^{-\\Delta G^{\\circ\\prime}/RT}=e^0=\\boldsymbol{1}$．平衡では X と Y が等量になる．\n\n(2) \n\\[ \\Delta G = 0 + 2.58\\ln(0.10) = 2.58\\times(-2.303)=\\boldsymbol{-5.94\\,\\mathrm{kJ/mol}} \\]\n負なので，この条件では X→Y の向きに自発的に進む．\n\n(3) 細胞は平衡にある系ではなく，\\textbf{物質が流れ続ける開いた系}である．Y は次の酵素反応で消費されるので溜まらず，$[\\mathrm{Y}]/[\\mathrm{X}]$ は平衡値 1 よりずっと小さいまま保たれる．この「下流による引き抜き」が $\\Delta G$ を負に保ち，流れを一方向にする．解糖系でも，$\\Delta G^{\\circ\\prime}$ が正の反応（アルドラーゼやトリオースリン酸イソメラーゼの反応）が細胞内では順方向に進むのは同じ理由である．\n\n(4) 酵素は\\textbf{正方向と逆方向を同じだけ速める}触媒なので，$\\boldsymbol{流れは速くなるが平衡の位置は変わらない}$．$\\Delta G^{\\circ\\prime}$ も $K'_{\\mathrm{eq}}$ も酵素では動かせない．動かせるのは濃度だけである．\n\n「反応が進むかどうか」は $\\Delta G^{\\circ\\prime}$ ではなく，細胞内の濃度を入れた $\\Delta G$ で決まる．ここを取り違えないことが代謝の理解の要になる．"
+   }
+  ],
+  "idea": {
+   "tex": "細胞内では下流が生成物を引き抜くので、ΔG°′ が 0 でも ΔG は負になり流れが続く。酵素は平衡を動かさない。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) K'eq：1\n(2) ΔG [kJ/mol]：≈-5.94\n(3) 記述：下流の反応がYを消費し続けるのでYが溜まらず，比が平衡値1より小さいまま保たれるから（代謝の流れによる引き抜き）\n(4) 流れ：選択{ 速くなる | 遅くなる | 変わらない } ; 平衡の位置：選択{ 変わらない | X 側に寄る | Y 側に寄る }"
+  },
+  "value": 2,
+  "methods": [],
+  "tags": [
+   "自由エネルギー",
+   "平衡定数",
+   "代謝の流れ",
+   "酵素の性質",
+   "計算",
+   "論述"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-03-004",
   "schema": "lemma.problem/1",
   "kind": "written",
