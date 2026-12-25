@@ -202,6 +202,58 @@
   }
  },
  {
+  "id": "BC-02-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-02",
+  "level": 2,
+  "minutes": 13,
+  "theme": "切断部位の特異性からペプチドを断片に分ける",
+  "topic": "切断部位の特異性からペプチドを断片に分ける",
+  "statement": {
+   "tex": "キモトリプシンは，芳香族側鎖をもつアミノ酸（Phe，Trp，Tyr）の C 末端側のペプチド結合を切る．トリプシンは，塩基性側鎖をもつアミノ酸（Lys，Arg）の C 末端側を切る．次のペプチドを考える．\n\\[ \\mathrm{Ala}\\text{-}\\mathrm{Phe}\\text{-}\\mathrm{Gly}\\text{-}\\mathrm{Trp}\\text{-}\\mathrm{Ser}\\text{-}\\mathrm{Tyr}\\text{-}\\mathrm{Lys} \\]\n\\begin{enumerate}\n\\item キモトリプシンで完全に切ると，断片はいくつできるか求めよ．\n\\item その断片を N 末端側から順に書け．\n\\item 同じペプチドをトリプシンで切ると断片はいくつできるか．理由とともに答えよ．\n\\item キモトリプシンの活性部位には Ser・His・Asp の 3 残基があり，アシル酵素中間体を経て反応が進む．この 3 残基のうち，基質を直接攻撃するのはどれか答えよ．また，そのはたらきを His がどう助けるか述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) 4 つ (2) Ala-Phe／Gly-Trp／Ser-Tyr／Lys (3) 1 つ（切れない）．Lys は C 末端にあり，その C 末端側にはもうペプチド結合がないため (4) Ser．His が Ser の水酸基からプロトンを受け取って求核性を高める（一般塩基触媒）"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) 芳香族は Phe（2 番目），Trp（4 番目），Tyr（6 番目）の 3 か所．そのそれぞれの C 末端側で切れるので切断は 3 回，断片は $3+1=\\boldsymbol{4\\ つ}$．\n\n(2) N 末端から順に\n\\[ \\boldsymbol{\\mathrm{Ala}\\text{-}\\mathrm{Phe}},\\quad \\boldsymbol{\\mathrm{Gly}\\text{-}\\mathrm{Trp}},\\quad \\boldsymbol{\\mathrm{Ser}\\text{-}\\mathrm{Tyr}},\\quad \\boldsymbol{\\mathrm{Lys}} \\]\n\n(3) $\\boldsymbol{1\\ つ（切れない）}$．塩基性残基は Lys だけだが，それは\\textbf{C 末端}にあり，その先にペプチド結合がない．「認識する残基があるか」ではなく「その C 末端側に結合があるか」を見るのが要点である．\n\n(4) 攻撃するのは $\\boldsymbol{\\mathrm{Ser}}$ の水酸基である．ただし通常のアルコールの $-\\mathrm{OH}$ は求核性が低い．His のイミダゾールが\\textbf{プロトンを引き抜いて}アルコキシドに近い状態にすることで，カルボニル炭素を攻撃できるようにする（一般塩基触媒）．Asp は His を正しい向きに固定し，プロトンを受け取った His の正電荷を静電的に安定化する．この 3 つが連携するので\\textbf{触媒三残基}と呼ばれる．\n\nタンパク質の一次構造決定では，特異性の違う酵素で別々に切って断片を重ね合わせ，並び順を復元する（重複法）．そのためには，どの酵素がどこを切るかを正確に数えられることが前提になる．"
+   }
+  ],
+  "idea": {
+   "tex": "切断部位は「認識残基の C 末端側」。末端にある残基は切断を生まない。触媒三残基では His が Ser の求核性を引き出す。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) つ：4\n(2) 記述：Ala-Phe / Gly-Trp / Ser-Tyr / Lys\n(3) つ：1 ; 記述：LysはC末端にあり，そのC末端側にはもうペプチド結合がないから\n(4) 語句{ Ser / セリン / セリン残基 } ; 記述：Hisがセリンの水酸基からプロトンを受け取って求核性を高める（一般塩基触媒．AspはHisを固定し正電荷を安定化する）"
+  },
+  "value": 2,
+  "methods": [],
+  "tags": [
+   "キモトリプシン",
+   "トリプシン",
+   "基質特異性",
+   "触媒三残基",
+   "ペプチド",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-02-007",
   "schema": "lemma.problem/1",
   "kind": "written",
