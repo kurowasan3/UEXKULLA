@@ -307,6 +307,58 @@
   }
  },
  {
+  "id": "BC-03-008",
+  "schema": "lemma.problem/1",
+  "kind": "written",
+  "field": "BC-03",
+  "level": 3,
+  "minutes": 15,
+  "theme": "窒素固定にかかるコストと律速になる材料",
+  "topic": "窒素固定にかかるコストと律速になる材料",
+  "statement": {
+   "tex": "ニトロゲナーゼによる窒素固定は，全体として\n\\[ \\mathrm{N_2}+8\\mathrm{H^+}+8e^-+16\\,\\mathrm{ATP}\\ \\longrightarrow\\ 2\\,\\mathrm{NH_3}+\\mathrm{H_2}+16\\,\\mathrm{ADP}+16\\,\\mathrm{P_i} \\]\nと書ける．いま，ATP を $1.00\\,\\mathrm{kg}$（分子量 $507$）と $\\mathrm{N_2}$ を $3.00\\,\\mathrm{g}$（分子量 $28.0$）だけ与え，電子と $\\mathrm{H^+}$ は十分にあるとする．\n\\begin{enumerate}\n\\item ATP と $\\mathrm{N_2}$ の物質量をそれぞれ有効数字3桁で求めよ．\n\\item どちらが律速（先に尽きる）になるか答えよ．\n\\item 生成する $\\mathrm{NH_3}$ の質量（g）を有効数字2桁で求めよ（$\\mathrm{NH_3}$ の分子量 $17.0$）．\n\\item この反応が 1 分子の $\\mathrm{NH_3}$ あたり 8 分子もの ATP を要する理由を，$\\mathrm{N_2}$ の結合に触れて述べよ．また，ニトロゲナーゼが酸素に弱いことに対して根粒がとっている対策を述べよ．\n\\end{enumerate}"
+  },
+  "answer": {
+   "tex": "(1) ATP：$1.97\\,\\mathrm{mol}$，$\\mathrm{N_2}$：$0.107\\,\\mathrm{mol}$ (2) $\\mathrm{N_2}$ (3) $3.6\\,\\mathrm{g}$ (4) $\\mathrm{N\\equiv N}$ の三重結合は約 $941\\,\\mathrm{kJ/mol}$ と非常に強く，これを切るために大きなエネルギーを投入する必要があるため．根粒ではレグヘモグロビンが酸素と結合して遊離の酸素濃度を低く保ち，同時に呼吸に必要な酸素を供給している"
+  },
+  "solutions": [
+   {
+    "id": "main",
+    "kind": "main",
+    "tex": "(1) \n\\[ n_{\\mathrm{ATP}}=\\frac{1000}{507}=\\boldsymbol{1.97\\,\\mathrm{mol}},\\qquad n_{\\mathrm{N_2}}=\\frac{3.00}{28.0}=\\boldsymbol{0.107\\,\\mathrm{mol}} \\]\n\n(2) $\\mathrm{N_2}$ を $0.107\\,\\mathrm{mol}$ 使うには ATP が $16\\times0.107=1.71\\,\\mathrm{mol}$ 要る．手元には $1.97\\,\\mathrm{mol}$ あるので足りる．逆に ATP $1.97\\,\\mathrm{mol}$ は $\\mathrm{N_2}$ を $1.97/16=0.123\\,\\mathrm{mol}$ まで処理できるが，$\\mathrm{N_2}$ は $0.107\\,\\mathrm{mol}$ しかない．よって律速は $\\boldsymbol{\\mathrm{N_2}}$ である．\n\n(3) $\\mathrm{N_2}$ 1 分子から $\\mathrm{NH_3}$ が 2 分子できるので\n\\[ 2\\times0.107=0.214\\,\\mathrm{mol},\\qquad 0.214\\times17.0=\\boldsymbol{3.6\\,\\mathrm{g}} \\]\n\n(4) $\\mathrm{N_2}$ の $\\mathrm{N\\equiv N}$ 三重結合は結合エネルギーが約 $941\\,\\mathrm{kJ/mol}$ あり，自然界でもっとも切りにくい結合のひとつである．常温・常圧でこれを切るには\\textbf{大量の ATP を投じて段階的に電子を押し込む}しかない（工業的なハーバー・ボッシュ法が高温高圧を要するのと対応する）．\n\nニトロゲナーゼの鉄-モリブデン補因子は酸素で不可逆に失活する．一方，これだけの ATP を作るには\\textbf{呼吸が必要で，酸素も要る}という矛盾がある．根粒はこれを\\textbf{レグヘモグロビン}で解決している．酸素と強く結合して遊離の酸素濃度を低く保ちながら，結合した酸素を細菌の呼吸系に受け渡す．根粒の断面が赤いのはこのタンパク質による．\n\n「酸素を避けたいが酸素が要る」という相反する要求を，\\textbf{濃度を下げつつ流量を保つ}という形で両立させた仕組みである．"
+   }
+  ],
+  "idea": {
+   "tex": "律速は両方の物質量を反応式の比で突き合わせて決める。N≡N の強さが 16 ATP という高コストの理由。"
+  },
+  "grading": {
+   "format": "lemma-input/1",
+   "spec": "(1) ATP [mol]：≈1.97 ; N2 [mol]：≈0.107\n(2) 選択{ N2 | ATP | 同時に尽きる | 電子 }\n(3) [g]：≈3.6\n(4) 記述：N≡Nの三重結合が約941 kJ/molと非常に強く切るのに大きなエネルギーが要るため．根粒ではレグヘモグロビンが酸素と結合して遊離の酸素を低く保ちつつ呼吸に酸素を供給している"
+  },
+  "value": 2,
+  "methods": [],
+  "tags": [
+   "窒素固定",
+   "ニトロゲナーゼ",
+   "律速試薬",
+   "化学量論",
+   "レグヘモグロビン",
+   "計算"
+  ],
+  "provenance": {
+   "created": "2026-12-25"
+  },
+  "quality": {
+   "status": "published",
+   "checks": {
+    "dual": false,
+    "sympy": true,
+    "human": false
+   },
+   "verified": false
+  }
+ },
+ {
   "id": "BC-03-005",
   "schema": "lemma.problem/1",
   "kind": "written",
