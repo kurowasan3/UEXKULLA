@@ -351,7 +351,7 @@
   "quality": {
    "status": "published",
    "checks": {
-    "dual": false,
+    "dual": true,
     "sympy": true,
     "human": false
    },
