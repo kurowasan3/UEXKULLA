@@ -148,7 +148,7 @@
    "status": "published",
    "checks": {
     "dual": false,
-    "sympy": false,
+    "sympy": true,
     "human": false
    },
    "verified": false
