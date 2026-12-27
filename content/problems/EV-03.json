@@ -163,7 +163,7 @@
   "theme": "最節約法で系統樹を選ぶ",
   "topic": "最節約法で系統樹を選ぶ",
   "statement": {
-   "tex": "4 種 A〜D の相同な配列の 3 部位を比べた．\n\\begin{tabular}{lccc}\n & 部位1 & 部位2 & 部位3 \\\\\nA & G & C & T \\\\\nB & G & C & G \\\\\nC & T & A & T \\\\\nD & T & A & G\n\\end{tabular}\n根のない系統樹は ((A,B),(C,D))，((A,C),(B,D))，((A,D),(B,C)) の 3 通りである．\n\\begin{enumerate}\n\\item ((A,B),(C,D)) に必要な置換の最小の数を求めよ．\n\\item ((A,C),(B,D)) ではいくつか．\n\\item 最節約法で選ばれる系統樹を選べ．\n\\item この方法が誤った系統樹を選びやすい状況を1つ述べよ．\n\\end{enumerate}"
+   "tex": "4 種 A〜D の相同な配列の 3 部位を比べた．\n\\begin{tabular}{lccc}\n & 部位1 & 部位2 & 部位3 \\\\\nA & G & C & T \\\\\nB & G & C & G \\\\\nC & T & A & T \\\\\nD & T & A & G\n\\end{tabular}\n根のない系統樹は ((A,B),(C,D))，((A,C),(B,D))，((A,D),(B,C)) の 3 通りである．\n\n[[図:ev-parsimony-trees]]\n\n\\begin{enumerate}\n\\item ((A,B),(C,D)) に必要な置換の最小の数を求めよ．\n\\item ((A,C),(B,D)) ではいくつか．\n\\item 最節約法で選ばれる系統樹を選べ．\n\\item この方法が誤った系統樹を選びやすい状況を1つ述べよ．\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) $4$ (2) $5$ (3) ((A,B),(C,D)) (4) 枝の長さが大きく違うとき（長枝誘引）"
@@ -187,6 +187,7 @@
    "最節約法",
    "系統樹",
    "長枝誘引",
+   "図",
    "選択",
    "論述",
    "計算",

@@ -43,7 +43,7 @@ async function run(scheme, items) {
     const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, figs: [...document.querySelectorAll('.pfig')].map(f => {
       const s = f.querySelector('svg'), a = s.getBoundingClientRect(), k = a.width / s.viewBox.baseVal.width;
       const t = [...s.querySelectorAll('text')].map(x => ({ s: x.textContent, px: parseFloat(getComputedStyle(x).fontSize) * k, b: x.getBoundingClientRect() }));
-      const hit = []; for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const w = Math.min(t[i].b.right, t[j].b.right) - Math.max(t[i].b.left, t[j].b.left), h = Math.min(t[i].b.bottom, t[j].b.bottom) - Math.max(t[i].b.top, t[j].b.top); if (w > 2 && h > 4) hit.push(t[i].s + '×' + t[j].s); }
+      const hit = []; for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const w = Math.min(t[i].b.right, t[j].b.right) - Math.max(t[i].b.left, t[j].b.left), h = Math.min(t[i].b.bottom, t[j].b.bottom) - Math.max(t[i].b.top, t[j].b.top); if (w > 2 && h > 2) hit.push(t[i].s + '×' + t[j].s); }
       return { alt: f.querySelector('.fig-body')?.getAttribute('aria-label') || '', out: t.filter(x => x.b.left < -1 || x.b.right > innerWidth + 1).map(x => x.s), min: Math.min(99, ...t.map(x => x.px)), hit }; }) }));
     ok(r.figs.length >= (p.q ? 1 : 0) + (p.s ? 1 : 0), `${p.id}：図が表示される（${r.figs.length}）`);
     ok(r.over <= 1, `${p.id}：横にはみ出さない（${r.over}px）`);
