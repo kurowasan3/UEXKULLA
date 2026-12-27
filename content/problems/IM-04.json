@@ -9,7 +9,7 @@
   "theme": "免疫の病気の分類",
   "topic": "免疫の病気の分類",
   "statement": {
-   "tex": "次の病気・状態に最もよく当てはまるものを選べ．\n\\begin{enumerate}\n\\item 花粉症（スギ花粉に対する反応）\n\\item 1 型糖尿病（すい臓の B 細胞が破壊される）\n\\item 移植された臓器が攻撃される\n\\end{enumerate}"
+   "tex": "次の病気・状態に最もよく当てはまるものを選べ．\n\\begin{enumerate}\n\\item 花粉症（スギ花粉に対する反応）\n\\item 1 型糖尿病（すい臓のランゲルハンス島 $\\beta$ 細胞が破壊される）\n\\item 移植された臓器が攻撃される\n\\end{enumerate}"
   },
   "answer": {
    "tex": "(1) アレルギー (2) 自己免疫疾患 (3) 拒絶反応"
