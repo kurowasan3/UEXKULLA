@@ -634,7 +634,7 @@
    {
     "id": "main",
     "kind": "main",
-    "tex": "(1) $4^6=\\boldsymbol{4096}$．(2) $\\boldsymbol{1.8\\,\\mathrm{kb}}$．\n\n(3) EcoRI を 0 とし，BamHI を 1.8 に置く．HindIII は EcoRI から 0.5 の位置（+0.5 か −0.5 = 4.5）．+0.5 なら BamHI まで 1.3（あるいは 3.7）で，実測 2.3/2.7 と合わない．−0.5（= 4.5）なら BamHI まで $1.8+0.5=2.3$（反対回りは 2.7）で合う．したがって HindIII は短い弧の\\textbf{外側}にある．"
+    "tex": "(1) $4^6=\\boldsymbol{4096}$．(2) $\\boldsymbol{1.8\\,\\mathrm{kb}}$．\n\n(3) EcoRI を 0 とし，BamHI を 1.8 に置く．HindIII は EcoRI から 0.5 の位置（+0.5 か −0.5 = 4.5）．+0.5 なら BamHI まで 1.3（あるいは 3.7）で，実測 2.3/2.7 と合わない．−0.5（= 4.5）なら BamHI まで $1.8+0.5=2.3$（反対回りは 2.7）で合う．したがって HindIII は短い弧の\\textbf{外側}にある．\n\n[[図:mb-restriction-map]]"
    }
   ],
   "idea": {

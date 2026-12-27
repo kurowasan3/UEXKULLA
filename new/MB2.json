@@ -252,7 +252,7 @@
   "minutes": 12,
   "q": "\\begin{enumerate}\n\\item 6 塩基を認識する制限酵素の部位は，ランダムな配列で平均何 bp に1回現れるか．\n\\item $5.0\\,\\mathrm{kb}$ の環状プラスミドを EcoRI で切ると $5.0\\,\\mathrm{kb}$ が1本，BamHI でも $5.0\\,\\mathrm{kb}$ が1本，両方で切ると $3.2$ と $1.8\\,\\mathrm{kb}$ になった．2 つの部位の間の短い方の距離（kb）を求めよ．\n\\item さらに HindIII で切ると $5.0\\,\\mathrm{kb}$ が1本，EcoRI と HindIII では $4.5$ と $0.5\\,\\mathrm{kb}$，BamHI と HindIII では $2.3$ と $2.7\\,\\mathrm{kb}$ になった．HindIII の部位は EcoRI と BamHI の間の短い弧（$1.8\\,\\mathrm{kb}$）の内側か外側か．\n\\end{enumerate}",
   "answer": "(1) $4096$ (2) $1.8$ (3) 外側",
-  "solution": "(1) $4^6=\\boldsymbol{4096}$．(2) $\\boldsymbol{1.8\\,\\mathrm{kb}}$．\n\n(3) EcoRI を 0 とし，BamHI を 1.8 に置く．HindIII は EcoRI から 0.5 の位置（+0.5 か −0.5 = 4.5）．+0.5 なら BamHI まで 1.3（あるいは 3.7）で，実測 2.3/2.7 と合わない．−0.5（= 4.5）なら BamHI まで $1.8+0.5=2.3$（反対回りは 2.7）で合う．したがって HindIII は短い弧の\\textbf{外側}にある．",
+  "solution": "(1) $4^6=\\boldsymbol{4096}$．(2) $\\boldsymbol{1.8\\,\\mathrm{kb}}$．\n\n(3) EcoRI を 0 とし，BamHI を 1.8 に置く．HindIII は EcoRI から 0.5 の位置（+0.5 か −0.5 = 4.5）．+0.5 なら BamHI まで 1.3（あるいは 3.7）で，実測 2.3/2.7 と合わない．−0.5（= 4.5）なら BamHI まで $1.8+0.5=2.3$（反対回りは 2.7）で合う．したがって HindIII は短い弧の\\textbf{外側}にある．\n\n[[図:mb-restriction-map]]",
   "idea": "環状地図は1点を原点に置き，各組合せの断片長と矛盾しない位置を探す．",
   "tags": "制限酵素,制限酵素地図,選択,計算,実験考察",
   "input": "(1) 4096\n(2) 距離 [kb]：1.8\n(3) 選択{ 外側 | 内側 | どちらとも決まらない | 部位はない }",
