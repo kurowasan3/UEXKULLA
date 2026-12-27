@@ -1783,7 +1783,8 @@ function labelHTML(label) {
   const head = jm ? jm[1] : sym, tail = jm && jm[2] ? jm[2] : '';
   let symHTML = esc(sym);
   if (head && /^[A-Za-zα-ωΑ-Ωθħ_0-9{}\s/^*+\-()]+$/.test(head)) {
-    const t = exprTeX(head);
+    // t_{1/2} のように添字が式のものは exprTeX が読めないので、そのまま数式にする
+    const t = /^[A-Za-zα-ωΑ-Ω]_\{[A-Za-z0-9/+-]+\}$/.test(head) ? head : exprTeX(head);
     if (t) symHTML = `$${t}$` + (tail ? ` ${esc(tail)}` : '');
   }
   return symHTML + (unit ? ` <span class="unit">[${esc(unit)}]</span>` : '');

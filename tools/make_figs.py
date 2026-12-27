@@ -247,7 +247,8 @@ def plot(sp):
         else:
             d = 'M' + ' L'.join(f'{f1(a)},{f1(b)}' for a, b in P)
         cls = ' class="acc"' if s.get('acc') else ''
-        out.append(f'<path d="{d}"{cls} stroke-width="2"{" stroke-dasharray=\"6 4\"" if s.get("dash") else ""}/>')
+        dash = ' stroke-dasharray="6 4"' if s.get('dash') else ''      # f 文字列の中の \\ は Python 3.12 より前では使えない
+        out.append(f'<path d="{d}"{cls} stroke-width="2"{dash}/>')
         if s.get('label'):
             ax, ay = s.get('at', pts[-1])
             out.append(text(tx(ax), ty(ay), s['label'], anchor=s.get('anchor', 'start'), size=12, cls='acc' if s.get('acc') else None))
