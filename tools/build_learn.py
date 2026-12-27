@@ -35,16 +35,28 @@ def problems_of(content):
     return out
 
 
+def in_theme(term, theme):
+    """英数字の語は単語として一致するときだけ（NMD が NMDA に当たらないように）"""
+    if len(term) < 2:
+        return False
+    if re.fullmatch(r'[A-Za-z0-9]+', term):
+        return re.search(rf'(?<![A-Za-z0-9]){term}(?![A-Za-z0-9])', theme) is not None
+    return term in theme
+
+
 def link_problems(concepts, problems):
     """概念 → 問題（概念の match の語が、問題のタグに一致するかテーマに含まれる）。
-    分野が概念の分野と違う問題は、語が3文字以上のときだけ結びつける（「確率」など短い一般語での誤った結びつきを防ぐ）"""
+    分野が概念の分野と違う問題は、語が3文字以上のときだけ結びつける（「確率」など短い一般語での誤った結びつきを防ぐ）。
+    概念の matchOwn に挙げた語（「協同性」「組合せ」など、科目により別の意味で使う語）は、概念と同じ科目の問題だけに使う"""
     cprob, byp = {}, {}
     for c in concepts:
-        terms = set(c['match'])
+        own = set(c.get('matchOwn') or [])
         hits = []
         for p in problems:
             same = p['f'] in c['fields']
-            m = [t for t in terms if t in p['tags'] or (len(t) >= 2 and t in p['th'])]
+            near = p['f'][:2] in {f[:2] for f in c['fields']}  # 同じ科目
+            terms = set(c['match']) - (set() if near else own)
+            m = [t for t in terms if t in p['tags'] or in_theme(t, p['th'])]
             if not m:
                 continue
             if not same and max(len(t) for t in m) < 3:

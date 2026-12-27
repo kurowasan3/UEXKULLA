@@ -28,6 +28,11 @@ HEAD = PatternFill('solid', fgColor='1F3478')
 SUBJ_ORDER = list(SUBJECTS)
 
 
+def content_key(p):
+    """検証の記録を引き継いでよいかを比べる内容（問題文・答え・解説・入力用の答え）"""
+    return (p['statement']['tex'].strip(), p['answer']['tex'].strip(), p['solutions'][0]['tex'].strip(), (p.get('grading') or {}).get('spec', '').strip())
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'UEXKULLA問題管理表.xlsx'
     items = []
@@ -60,10 +65,16 @@ def main():
             code, fno, n = pid.rsplit('-', 2)
             counter[(code, int(fno))] = max(counter.get((code, int(fno)), 0), int(n))
     # 管理表が無いとき（新しい環境など）も、new/*.json の id と content/ の作成日で同じ ID・作成日を保つ
-    created = {}
+    created, current = {}, {}   # current：ID → (問題文・答え・解説・入力用の答え, 検証の記録)
     for f in (HERE.parent / 'content' / 'problems').glob('*.json'):
         for pr in json.loads(f.read_text(encoding='utf-8')):
             created[pr['id']] = (pr.get('provenance') or {}).get('created')
+            current[pr['id']] = (content_key(pr), (pr.get('quality') or {}).get('checks') or {})
+    # 公開済みの問題と同じ問題文なのに id が無いと、並び順で ID が振り直され、学習記録が別の問題に結びついてしまう → 止める
+    texts = {key[0]: pid for pid, (key, _) in current.items()}
+    noid = [f'{it.get("tid") or "?"} → {texts[it["q"].strip()]}' for it in items if not it.get('id') and it['q'].strip() in texts]
+    if noid:
+        sys.exit('new/*.json に id の無い公開済みの問題があります（id を書き足してください）：\n  ' + '\n  '.join(noid[:20]))
     for it in items:
         pid = it.get('id')
         if pid and pid not in byid:
@@ -98,6 +109,12 @@ def main():
                         '検証:二重解答': mark(ck.get('dual')), '検証:SymPy等': mark(ck.get('sympy')), '検証:人間確認': mark(ck.get('human'))})
             if pv.get('date') and it['q'] not in known:
                 row['作成日'] = pv['date']
+        elif pid in current and any(current[pid][1].values()):
+            # private/ が無い環境で作り直しても、内容が同じ問題の検証の記録は消さない。内容を直した問題は記録を引き継がない（確かめ直す）
+            key, ck = current[pid]
+            same = key == tuple(str(it[k]).strip() for k in ('q', 'answer', 'solution', 'input'))
+            row.update({'検証:二重解答': mark(same and ck.get('dual')), '検証:SymPy等': mark(same and ck.get('sympy')),
+                        '検証:人間確認': mark(same and ck.get('human'))})
         ws.append([row[c] for c in COLS])
     for i, c in enumerate(COLS, 1):
         ws.column_dimensions[ws.cell(1, i).column_letter].width = WIDTH.get(c, 10)

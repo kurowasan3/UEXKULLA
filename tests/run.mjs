@@ -50,6 +50,9 @@ process.exit(ok ? 0 : 1);`]],
   ['自動検証（verify_math）の単体テスト', py, ['tests/verify_math_test.py']],
   ['管理表の「答えの図」列の読み取り', py, ['tests/answer_figures_test.py']],
   ['取り込みの安全装置（古い管理表で項目が消えるのを止める）', py, ['tests/import_guard_test.py']],
+  ['管理表づくり（新しい環境で作り直しても ID と検証の記録が変わらない）', py, ['tests/make_xlsx_test.py']],
+  ['概念と問題の対応（多義語・部分一致で誤って結びつかない）', py, ['tests/learn_links_test.py']],
+  ['内容の点検（図の参照先・代替テキスト・タグの食い違い）', py, ['tools/audit_content.py', '--check']],
   ['本文の置き方と監査ツールの異常系（compare_data・check_answers・build_dist・validate_new）', py, ['tests/data_tools_test.py']],
   ['解法カードの主な解法（問題ごとに確かめた結びつき）', py, ['tests/technique_links_test.py']],
   ['自動検証の記録が今のデータと合っているか（内容が変わった問題の数）', py, ['tools/verify_math.py', '--status']],
@@ -64,7 +67,7 @@ process.exit(ok ? 0 : 1);`]],
   ['問題の図（自動で取り出した式・管理表の「図の式」）', 'node', ['tests/figures.test.mjs']],
   ['配信用の dist/（必要なファイルだけ・CSP・配信してはいけないものが無い）', py, ['tools/build_dist.py', path.join(tmp, 'dist')]],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['図・構造式の選択肢・化学式と反応式の入力', 'node', ['tests/e2e_chem.mjs']], ['学ぶ（概念・図・アニメ・因果・法則・実験・データ・配列・学習経路・記録）', 'node', ['tests/e2e_learn.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['図・構造式の選択肢・化学式と反応式の入力', 'node', ['tests/e2e_chem.mjs']], ['図のある問題をスマートフォンの幅で表示', 'node', ['tests/e2e_figs.mjs']], ['学ぶ（概念・図・アニメ・因果・法則・実験・データ・配列・学習経路・記録）', 'node', ['tests/e2e_learn.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['画面の測定（コントラスト・フォーカス・aria-pressed。自動で測れる範囲だけ）', 'node', ['tests/e2e_ui.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {
