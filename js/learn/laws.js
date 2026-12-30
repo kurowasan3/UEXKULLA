@@ -199,6 +199,30 @@ const CALC = {
         hlines: [P.Tm], vlines: [thr, P.P] },
     };
   },
+  sir(P) {
+    const g = 1 / P.D, b = P.R0 * g, v = P.vac / 100, dt = 0.25, N = 1600;
+    let S = 1 - v - 1e-4, I = 1e-4, R = v, pk = 0, pkT = 0;
+    const sS = [[0, S]], sI = [[0, I]], sR = [[0, R]];
+    for (let k = 1; k <= N; k++) {
+      const dS = -b * S * I, dI = b * S * I - g * I;
+      S += dS * dt; I += dI * dt; R += g * I * dt;
+      if (S < 0) S = 0;
+      if (I < 0) I = 0;
+      const t = k * dt;
+      if (I > pk) { pk = I; pkT = t; }
+      if (k % 8 === 0) { sS.push([t, S]); sI.push([t, I]); sR.push([t, R]); }
+    }
+    const thr = P.R0 > 1 ? 1 - 1 / P.R0 : 0;
+    return {
+      out: [['実効再生産数（はじめ）', fx(P.R0 * (1 - v), 2), '人'],
+        ['集団免疫の閾値 1 − 1/R₀', P.R0 > 1 ? fx(thr * 100) : '—', '%'],
+        ['ピークの感染者割合', fx(pk * 100), '%'], ['ピークまで', fx(pkT), '日'],
+        ['最終的にかかる割合', fx(Math.max(0, R - v) * 100), '%']],
+      plot: { x: { label: '日', min: 0, max: N * dt }, y: { label: '割合', min: 0, max: 1.02 },
+        series: [{ pts: sS, label: 'S 未感染' }, { pts: sI, label: 'I 感染中' }, { pts: sR, label: 'R 終えた', dash: true }],
+        hlines: [thr], vlines: [pkT] },
+    };
+  },
 };
 export const LAW_CALC = CALC;
 
