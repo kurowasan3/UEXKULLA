@@ -223,6 +223,41 @@ const CALC = {
         hlines: [thr], vlines: [pkT] },
     };
   },
+  'selection-drift'(P) {
+    const G = 300, det = [[0, P.p0]], runs = [[], [], []];
+    let p = P.p0;
+    for (let g = 1; g <= G; g++) { p += P.s * p * (1 - p); p = Math.min(1, Math.max(0, p)); det.push([g, p]); }
+    let seed = Math.round(P.Ne * 7919 + P.s * 100003 + P.p0 * 104729) >>> 0;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let r = 0; r < 3; r++) {
+      let q = P.p0;
+      runs[r].push([0, q]);
+      for (let g = 1; g <= G; g++) {
+        if (q > 0 && q < 1) {
+          const z = (rnd() + rnd() + rnd() + rnd() + rnd() + rnd() - 3) * 1.4142;
+          q += P.s * q * (1 - q) + z * Math.sqrt(q * (1 - q) / (2 * P.Ne));
+          q = Math.min(1, Math.max(0, q));
+          if (q < 1 / (2 * P.Ne)) q = 0;
+          if (q > 1 - 1 / (2 * P.Ne)) q = 1;
+        }
+        runs[r].push([g, q]);
+      }
+    }
+    const a = 4 * P.Ne * P.s;
+    const fix = Math.abs(a) < 1e-6 ? P.p0 : (1 - Math.exp(-a * P.p0)) / (1 - Math.exp(-a));
+    const pnew = 1 / (2 * P.Ne), an = Math.abs(a) < 1e-6 ? pnew : (1 - Math.exp(-a * pnew)) / (1 - Math.exp(-a));
+    return {
+      out: [['選択と浮動の比 2N\u2091|s|', fx(2 * P.Ne * Math.abs(P.s), 2), '—'],
+        ['中立とみなせる |s| の目安 1/(2N\u2091)', fx(100 / (2 * P.Ne), 3), '%'],
+        ['この頻度から固定する確率', fx(fix * 100), '%'],
+        ['新しく生じた 1 個が固定する確率', fx(an * 100, 2), '%'],
+        ['選択だけなら 300 世代後', fx(det[G][1], 3), '—']],
+      plot: { x: { label: '世代', min: 0, max: G }, y: { label: '頻度 p', min: 0, max: 1.02 },
+        series: [{ pts: det, label: '選択だけ（浮動なし）' }, { pts: runs[0], label: '浮動つき 1', dash: true },
+          { pts: runs[1], label: '浮動つき 2', dash: true }, { pts: runs[2], label: '浮動つき 3', dash: true }],
+        hlines: [], vlines: [] },
+    };
+  },
 };
 export const LAW_CALC = CALC;
 
