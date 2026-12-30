@@ -1041,6 +1041,133 @@ function countercurrent(s, u) {
   return o;
 }
 
+// ---------------------------------------------------------------- 発生：体節と幹細胞
+// 体節：勾配 → 区画 → 縞 → 境界 → Hox
+const egg = (cy = 130, rx = 150, ry = 46) => `<ellipse cx="200" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}" class="cell"/>`;
+const eggLine = (cy = 130, rx = 150, ry = 46) => `<ellipse cx="200" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}" class="al"/>`;
+// 卵の形で切り抜いて帯を描く（はみ出させない）
+const inEgg = (inner, cy = 130, rx = 150, ry = 46) =>
+  `<clipPath id="eggc"><ellipse cx="200" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}"/></clipPath><g clip-path="url(#eggc)">${inner}</g>`;
+function segmentation(s, u) {
+  const t = ease(u);
+  let o = '';
+  const AP = () => T(54, 196, '前', 'at sm') + T(346, 196, '後', 'at sm');
+  if (s === 0) {
+    o += T(200, 32, '母性効果：卵の中にすでに勾配がある', 'at');
+    let b = '';
+    for (let i = 0; i < 26; i++) b += op(Math.exp(-i / 7) * t, Rr(50 + i * 11.6, 80, 11.6, 100, 'nuc', 0));
+    o += egg() + inEgg(b) + eggLine();
+    o += AP() + T(200, 212, 'ビコイドのタンパク質', 'at sm');
+    o += T(200, 240, '母親の遺伝子型で決まるので、卵の遺伝子型とは関係なく効く', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 32, 'ギャップ遺伝子：閾値で区画に切り分ける', 'at');
+    const cls = ['cargo', 'sub', 'prod', 'nuc'];
+    let b = '';
+    for (let i = 0; i < 4; i++) b += op(t, Rr(50 + i * 75, 80, 73, 100, cls[i], 0));
+    o += egg() + inEgg(b) + eggLine();
+    o += AP() + T(200, 216, 'なめらかな勾配が、いくつかの広い区画になる', 'at sm');
+    o += T(200, 244, '「前の方」「真ん中」が遺伝子の言葉になった', 'at sm');
+  }
+  if (s === 2) {
+    o += T(200, 32, 'ペアルール遺伝子：7 本の縞にする', 'at');
+    let b = '';
+    for (let i = 0; i < 7; i++) b += op(t, Rr(70 + i * 38, 80, 18, 100, 'exon e1', 0));
+    o += egg() + inEgg(b) + eggLine();
+    o += AP() + T(200, 216, '縞 1 本ずつが別の制御領域で決まっている', 'at sm');
+    o += T(200, 244, '1 か所壊すと、1 本だけ消える', 'at sm');
+  }
+  if (s === 3) {
+    o += T(200, 32, 'セグメントポラリティ：境界と向きを決める', 'at');
+    let b = '';
+    for (let i = 0; i < 15; i++) b += op(t, L(60 + i * 20, 80, 60 + i * 20, 180, 'al'));
+    for (let i = 0; i < 14; i++) b += op(t, T(70 + i * 20, 134, '›', 'at xs'));
+    o += egg() + inEgg(b) + eggLine();
+    o += AP() + T(200, 216, 'engrailed と wingless が隣り合って支え合う', 'at sm');
+    o += T(200, 244, 'いったんできた境界を保ち続ける', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 32, 'Hox：体節に「何になるか」を与える', 'at');
+    const cls = ['cargo', 'trans', 'sub', 'prod', 'chap', 'nuc'];
+    let b = '';
+    for (let i = 0; i < 6; i++) b += Rr(50 + i * 50, 76, 50, 90, cls[i], 0);
+    o += egg(118, 150, 34) + inEgg(b, 118, 150, 34) + eggLine(118, 150, 34);
+    o += L(50, 196, 350, 196, 'chain');
+    for (let i = 0; i < 6; i++) o += op(t, Rr(50 + i * 50, 188, 44, 16, cls[i], 2));
+    o += T(200, 228, '染色体上の並ぶ順と、体の前から後ろの順が対応する', 'at sm');
+    o += T(200, 252, '（コリニアリティ）昆虫でもヒトでも共通', 'at sm');
+  }
+  if (s === 5) {
+    o += T(200, 32, 'Hox が壊れると、別の体節のものに置き換わる', 'at');
+    for (let i = 0; i < 2; i++) {
+      const x = 112 + i * 176, mut = i === 1;
+      o += Cc(x, 106, 26, 'cell');
+      if (!mut || t < 0.5) o += L(x - 10, 86, x - 22, 64, 'al') + L(x + 10, 86, x + 22, 64, 'al');
+      else o += op(t, P(`M${f1(x - 10)} 86L${f1(x - 24)} 68L${f1(x - 16)} 56`, 'chain') + P(`M${f1(x + 10)} 86L${f1(x + 24)} 68L${f1(x + 16)} 56`, 'chain'));
+      o += T(x, 158, mut ? 'アンテナペディア' : '野生型', 'at sm');
+      o += T(x, 182, mut ? '触角のところに肢' : '頭に触角', 'at sm');
+    }
+    o += T(200, 226, '体節は失われず、別のものに置き換わる', 'at sm');
+    o += T(200, 250, '「どこか」を決める段階と「何になるか」の段階は別', 'at sm');
+  }
+  return o;
+}
+// 幹細胞：自己複製・階層・ニッチ・初期化
+function stemcell(s, u) {
+  const t = ease(u);
+  let o = '';
+  if (s === 0) {
+    o += T(200, 34, '分裂しても、片方は幹細胞のまま', 'at');
+    o += Cc(110, 120, 26, 'phago') + T(110, 164, '幹細胞', 'at sm');
+    o += A(142, 118, 196, lerp(108, 92, t)) + A(142, 128, 196, lerp(140, 158, t));
+    o += op(t, Cc(228, 92, 24, 'phago') + T(228, 70, '幹細胞のまま', 'at sm'));
+    o += op(t, Cc(228, 162, 22, 'prod') + T(228, 200, '分化していく', 'at sm'));
+    o += T(200, 240, '自分を保ちながら、別のものを供給し続ける', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 32, 'できる範囲で呼び分ける', 'at');
+    const row = [['受精卵', '全能性', '胎盤まで含めて何にでも'], ['ES 細胞', '多能性', '体のすべての細胞に'], ['造血幹細胞', '多分化能', '血球の仲間だけに']];
+    for (let i = 0; i < 3; i++) {
+      const x = 76 + i * 124;
+      o += Cc(x, 92, 24 - i * 3, ['cargo', 'phago', 'nuc'][i]);
+      o += T(x, 140, row[i][0], 'at sm') + T(x, 164, row[i][1], 'at') + T(x, 190, row[i][2], 'at xs');
+      if (i < 2) o += A(x + 36, 92, x + 86, 92);
+    }
+    o += T(200, 232, '「何にでもなれる」ほど、ふつうは扱いが難しい', 'at sm');
+  }
+  if (s === 2) {
+    o += T(200, 32, 'ニッチが幹細胞らしさを支える', 'at');
+    o += P('M80 110C80 94 320 94 320 110L320 174C320 190 80 190 80 174Z', 'cell');
+    for (let i = 0; i < 3; i++) o += Cc(118 + i * 30, 128, 13, 'sub');
+    o += T(164, 84, 'ニッチの細胞', 'at xs');
+    o += Cc(118, 162, 15, 'phago') + T(112, 212, '幹細胞のまま', 'at xs');
+    o += op(t, Cc(lerp(152, 288, t), 162, 14, t > 0.5 ? 'prod' : 'phago'));
+    o += op(t, T(276, 212, 'ニッチを離れた側が分化する', 'at xs'));
+    o += T(200, 232, '幹細胞であることは、その細胞だけの性質ではない', 'at sm');
+  }
+  if (s === 3) {
+    o += T(200, 32, '初期化：分化は一方通行ではない', 'at');
+    o += Cc(96, 120, 24, 'prod') + T(96, 162, '体細胞', 'at sm');
+    o += A(136, 120, 254, 120);
+    o += op(t, Cc(296, 120, 26, 'phago') + T(296, 162, 'iPS 細胞（多能性）', 'at sm'));
+    o += T(196, 94, 'Oct4・Sox2・Klf4・c-Myc', 'at sm');
+    o += T(200, 212, '核移植でクローンができることと合わせて、', 'at sm');
+    o += T(200, 236, '分化で遺伝子が失われたのではないと分かる', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 32, '使う上での壁', 'at');
+    const box = [['狙った細胞へ', '確実に分化させる'], ['残った未分化細胞が', '腫瘍をつくらないように'], ['拒絶反応を', '避ける']];
+    for (let i = 0; i < 3; i++) {
+      const x = 70 + i * 130;
+      o += Rr(x - 58, 86, 116, 80, 'cell', 8);
+      o += T(x, 120, box[i][0], 'at sm') + T(x, 144, box[i][1], 'at sm');
+    }
+    o += T(200, 206, '本人の細胞から作れば拒絶は避けられるが、', 'at sm');
+    o += T(200, 230, '時間と費用がかかる', 'at sm');
+  }
+  return o;
+}
+
 export const ANIMS = {
   replication: { n: 6, draw: replication }, transcription: { n: 4, draw: transcription }, splicing: { n: 5, draw: splicing },
   translation: { n: 6, draw: translation }, folding: { n: 4, draw: folding }, mitosis: { n: 7, draw: mitosis }, meiosis: { n: 7, draw: meiosis },
@@ -1051,5 +1178,6 @@ export const ANIMS = {
   tcell: { n: 6, draw: tcellanim }, 'viral-cycle': { n: 5, draw: viralCycle }, vdj: { n: 6, draw: vdj },
   rnai: { n: 6, draw: rnai }, chromatin: { n: 5, draw: chromatin }, complementation: { n: 5, draw: complementation },
   countercurrent: { n: 6, draw: countercurrent },
+  segmentation: { n: 6, draw: segmentation }, stemcell: { n: 5, draw: stemcell },
 };
 export function frame(id, s, u) { return DEFS + ANIMS[id].draw(s, u); }
