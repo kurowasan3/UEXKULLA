@@ -483,6 +483,20 @@
    "name": "分野横断",
    "idPrefix": "X-01",
    "order": 60
+  },
+  {
+   "key": "PL-07",
+   "subject": "植物生理学",
+   "name": "植物の防御と共生",
+   "idPrefix": null,
+   "order": 61
+  },
+  {
+   "key": "MI-08",
+   "subject": "微生物学",
+   "name": "細菌の遺伝と薬剤耐性",
+   "idPrefix": null,
+   "order": 62
   }
  ],
  "retiredNumbers": [],

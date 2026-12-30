@@ -26,7 +26,10 @@ SUBJECTS = {
 }
 
 # 後から足した分野（各科目の末尾に足す。既存の分野キーを変えない）
-EXTRA_FIELDS = {}
+EXTRA_FIELDS = {
+    '微生物学': ['細菌の遺伝と薬剤耐性'],
+    '植物生理学': ['植物の防御と共生'],
+}
 SHEET_ORDER = [(s, f) for s, (_, fs) in SUBJECTS.items() for f in fs] + [(s, f) for s, fs in EXTRA_FIELDS.items() for f in fs]
 for _s, _fs in EXTRA_FIELDS.items():
     SUBJECTS[_s] = (SUBJECTS[_s][0], SUBJECTS[_s][1] + _fs)
