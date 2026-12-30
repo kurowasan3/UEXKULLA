@@ -1250,6 +1250,478 @@
      "real": "実際の時計遺伝子の回路はさらに多くの段と正のフィードバックをもち、時間遅れや分子数のゆらぎも振動に影響する。"
     }
    }
+  },
+  {
+   "id": "inflammation",
+   "title": "自然免疫と炎症",
+   "desc": "病原体のパターンを認識してから、好中球が集まって貪食するまで。炎症の 4 徴（発赤・腫脹・熱感・疼痛）がどこから出るか。",
+   "concepts": [
+    "innate-immunity"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "bact",
+     "label": "細菌の侵入\n（LPS などの PAMP）",
+     "col": 1,
+     "row": 0
+    },
+    {
+     "id": "tlr",
+     "label": "マクロファージの\nTLR が認識",
+     "col": 1,
+     "row": 1.2
+    },
+    {
+     "id": "nfkb",
+     "label": "NF-κB の活性化",
+     "col": 1,
+     "row": 2.4
+    },
+    {
+     "id": "cyto",
+     "label": "サイトカイン\n（TNF-α・IL-1・IL-6）",
+     "col": 1,
+     "row": 3.6
+    },
+    {
+     "id": "perm",
+     "label": "血管の透過性↑\n（発赤・腫脹）",
+     "col": 0,
+     "row": 4.8
+    },
+    {
+     "id": "fever",
+     "label": "発熱\n（視床下部の設定点↑）",
+     "col": 2,
+     "row": 4.8
+    },
+    {
+     "id": "neut",
+     "label": "好中球の浸潤",
+     "col": 0,
+     "row": 6
+    },
+    {
+     "id": "phag",
+     "label": "貪食と殺菌",
+     "col": 0,
+     "row": 7.2
+    },
+    {
+     "id": "adapt",
+     "label": "抗原提示\n（獲得免疫の始動）",
+     "col": 2,
+     "row": 6
+    }
+   ],
+   "edges": [
+    {
+     "from": "bact",
+     "to": "tlr",
+     "sign": 1,
+     "note": "PAMP を受容体が認識する（決まった型を見る）"
+    },
+    {
+     "from": "tlr",
+     "to": "nfkb",
+     "sign": 1
+    },
+    {
+     "from": "nfkb",
+     "to": "cyto",
+     "sign": 1,
+     "note": "炎症性サイトカインの遺伝子が転写される"
+    },
+    {
+     "from": "cyto",
+     "to": "perm",
+     "sign": 1,
+     "note": "内皮の細胞間が開き、血漿と細胞が出られる"
+    },
+    {
+     "from": "cyto",
+     "to": "fever",
+     "sign": 1,
+     "note": "IL-1・IL-6 が視床下部にはたらく"
+    },
+    {
+     "from": "perm",
+     "to": "neut",
+     "sign": 1,
+     "note": "接着分子と走化性因子に沿って出てくる"
+    },
+    {
+     "from": "neut",
+     "to": "phag",
+     "sign": 1
+    },
+    {
+     "from": "phag",
+     "to": "bact",
+     "sign": -1,
+     "note": "病原体が減って炎症が収まる",
+     "fb": true
+    },
+    {
+     "from": "tlr",
+     "to": "adapt",
+     "sign": 1,
+     "note": "同じ細胞が抗原を提示して T 細胞を動かす"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "invade",
+     "title": "グラム陰性菌が入った",
+     "start": "bact",
+     "dir": 1,
+     "ask": [
+      "tlr",
+      "nfkb",
+      "cyto",
+      "perm",
+      "fever",
+      "neut",
+      "phag",
+      "adapt"
+     ],
+     "explain": "自然免疫は「決まった型」を見るので速い。炎症の徴候は、サイトカインが血管にはたらいた結果として出る。"
+    },
+    {
+     "id": "anti-tnf",
+     "title": "抗 TNF-α 薬でサイトカインを抑える",
+     "start": "cyto",
+     "dir": -1,
+     "ask": [
+      "perm",
+      "fever",
+      "neut",
+      "phag"
+     ],
+     "explain": "炎症は抑えられるが、好中球が集まらないので感染に弱くなる。関節リウマチの治療で結核の再燃に注意するのはこのため。"
+    }
+   ]
+  },
+  {
+   "id": "interferon",
+   "title": "ウイルスとインターフェロン",
+   "desc": "感染した細胞が出すインターフェロンは、自分を救わず、まだ感染していない細胞に備えさせる。",
+   "concepts": [
+    "virus",
+    "innate-immunity"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "vir",
+     "label": "ウイルスの侵入",
+     "col": 1,
+     "row": 0
+    },
+    {
+     "id": "dsrna",
+     "label": "二本鎖 RNA\n（ふだんは無い目印）",
+     "col": 1,
+     "row": 1.2
+    },
+    {
+     "id": "ifn",
+     "label": "I 型インターフェロン",
+     "col": 1,
+     "row": 2.4
+    },
+    {
+     "id": "anti",
+     "label": "となりの細胞が\n抗ウイルス状態へ",
+     "col": 0,
+     "row": 3.6
+    },
+    {
+     "id": "mhc",
+     "label": "MHC クラス I\n（ウイルスが下げる）",
+     "col": 2,
+     "row": 1.2
+    },
+    {
+     "id": "nk",
+     "label": "NK 細胞の活性化",
+     "col": 2,
+     "row": 3.6
+    },
+    {
+     "id": "rep",
+     "label": "ウイルスの複製",
+     "col": 0,
+     "row": 4.8
+    },
+    {
+     "id": "kill",
+     "label": "感染細胞を壊す",
+     "col": 2,
+     "row": 4.8
+    },
+    {
+     "id": "load",
+     "label": "体内のウイルス量",
+     "col": 1,
+     "row": 6
+    }
+   ],
+   "edges": [
+    {
+     "from": "vir",
+     "to": "dsrna",
+     "sign": 1,
+     "note": "複製の途中にできる二本鎖 RNA を受容体が見つける"
+    },
+    {
+     "from": "dsrna",
+     "to": "ifn",
+     "sign": 1
+    },
+    {
+     "from": "ifn",
+     "to": "anti",
+     "sign": 1,
+     "note": "PKR・OAS などを用意させ、翻訳を止められるようにする"
+    },
+    {
+     "from": "ifn",
+     "to": "nk",
+     "sign": 1
+    },
+    {
+     "from": "vir",
+     "to": "mhc",
+     "sign": -1,
+     "note": "提示を減らしてキラー T 細胞から隠れようとする"
+    },
+    {
+     "from": "nk",
+     "to": "kill",
+     "sign": 1
+    },
+    {
+     "from": "mhc",
+     "to": "nk",
+     "sign": -1,
+     "note": "「自分の印が無い」細胞を NK 細胞が攻撃する（失われた自己）"
+    },
+    {
+     "from": "anti",
+     "to": "rep",
+     "sign": -1
+    },
+    {
+     "from": "rep",
+     "to": "load",
+     "sign": 1
+    },
+    {
+     "from": "kill",
+     "to": "load",
+     "sign": -1
+    },
+    {
+     "from": "load",
+     "to": "vir",
+     "sign": 1,
+     "note": "増えた分がさらに広がる",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "infect",
+     "title": "ウイルスが入った",
+     "start": "vir",
+     "dir": 1,
+     "ask": [
+      "dsrna",
+      "ifn",
+      "anti",
+      "mhc",
+      "nk",
+      "rep",
+      "kill",
+      "load"
+     ],
+     "explain": "インターフェロンは自分を救う物質ではなく、まわりに備えさせる物質。MHC を下げて隠れると、かえって NK 細胞に狙われる。"
+    },
+    {
+     "id": "no-ifn",
+     "title": "インターフェロンの経路を壊すウイルス",
+     "start": "vir",
+     "dir": 1,
+     "knock": [
+      "ifn"
+     ],
+     "ask": [
+      "dsrna",
+      "mhc",
+      "nk"
+     ],
+     "explain": "多くのウイルスは IFN の経路を妨げる遺伝子をもつ。となりの細胞は備えられないので、MHC の低下を見る NK 細胞が頼りになる。"
+    }
+   ]
+  },
+  {
+   "id": "fermentation",
+   "title": "酸素がなくなったときの代謝",
+   "desc": "発酵は「ATP をつくる道」ではなく「NAD⁺ を再生して解糖を続ける道」。パスツール効果まで。",
+   "concepts": [
+    "microbial-metabolism",
+    "glycolysis"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "libretexts-bio"
+   ],
+   "nodes": [
+    {
+     "id": "o2",
+     "label": "酸素",
+     "col": 1,
+     "row": 0
+    },
+    {
+     "id": "etc",
+     "label": "電子伝達系",
+     "col": 1,
+     "row": 1.2
+    },
+    {
+     "id": "nadh",
+     "label": "細胞質の NADH\nの蓄積",
+     "col": 1,
+     "row": 2.4
+    },
+    {
+     "id": "ferm",
+     "label": "発酵\n（乳酸・エタノール）",
+     "col": 0,
+     "row": 3.6
+    },
+    {
+     "id": "nad",
+     "label": "NAD⁺ の再生",
+     "col": 0,
+     "row": 4.8
+    },
+    {
+     "id": "gly",
+     "label": "解糖の継続",
+     "col": 0,
+     "row": 6
+    },
+    {
+     "id": "atp",
+     "label": "ATP の収量\n（グルコース 1 分子）",
+     "col": 2,
+     "row": 1.6
+    },
+    {
+     "id": "growth",
+     "label": "増殖速度",
+     "col": 2,
+     "row": 2.8
+    },
+    {
+     "id": "sub",
+     "label": "基質の消費速度",
+     "col": 0,
+     "row": 7.2
+    }
+   ],
+   "edges": [
+    {
+     "from": "o2",
+     "to": "etc",
+     "sign": 1,
+     "note": "最終の電子受容体が無ければ動かない"
+    },
+    {
+     "from": "etc",
+     "to": "nadh",
+     "sign": -1,
+     "note": "NADH を酸化できなくなって溜まる"
+    },
+    {
+     "from": "etc",
+     "to": "atp",
+     "sign": 1,
+     "note": "酸化的リン酸化の分（解糖だけなら 2、呼吸なら約 30）"
+    },
+    {
+     "from": "nadh",
+     "to": "ferm",
+     "sign": 1,
+     "note": "ピルビン酸などに電子を渡す道へ"
+    },
+    {
+     "from": "ferm",
+     "to": "nad",
+     "sign": 1,
+     "note": "ATP は増えないが、NAD⁺ が戻る"
+    },
+    {
+     "from": "nad",
+     "to": "gly",
+     "sign": 1,
+     "note": "NAD⁺ が無ければ解糖も止まる"
+    },
+    {
+     "from": "atp",
+     "to": "growth",
+     "sign": 1
+    },
+    {
+     "from": "gly",
+     "to": "sub",
+     "sign": 1,
+     "note": "同じ ATP を得るのに何倍ものグルコースを食う（パスツール効果）"
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "anoxia",
+     "title": "酸素がなくなった",
+     "start": "o2",
+     "dir": -1,
+     "ask": [
+      "etc",
+      "nadh",
+      "ferm",
+      "nad",
+      "gly",
+      "atp",
+      "growth",
+      "sub"
+     ],
+     "explain": "発酵の目的は ATP ではなく NAD⁺ の再生。ATP の収量が落ちるので、同じだけ増えるには基質を何倍も消費する。"
+    },
+    {
+     "id": "no-ferm",
+     "title": "発酵の経路を失った菌",
+     "start": "o2",
+     "dir": -1,
+     "knock": [
+      "ferm"
+     ],
+     "ask": [
+      "etc",
+      "nadh"
+     ],
+     "explain": "NAD⁺ を再生できないので解糖も止まる。酸素がないところでは増えられない（偏性好気性）。"
+    }
+   ]
   }
  ]
 }

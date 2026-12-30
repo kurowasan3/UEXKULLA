@@ -604,6 +604,192 @@ function transpiration(s, u) {
   return o;
 }
 
+// ---------------------------------------------------------------- 免疫・ウイルス
+// T 細胞：胸腺での正と負の選択、末梢での 2 つの合図、ヘルパーとキラー
+const tcr = (x, y, cls = 'rec', k = 0) => `<path d="M${f1(x - 7)} ${f1(y)}L${f1(x - 7)} ${f1(y - 8 - k)}L${f1(x)} ${f1(y - 13 - k)}L${f1(x + 7)} ${f1(y - 8 - k)}L${f1(x + 7)} ${f1(y)}Z" class="${cls}"/>`;
+const mhcp = (x, y, cls = 'enz') => Rr(x - 9, y, 18, 10, cls, 2) + Cc(x, y - 4, 4, 'cargo');
+function tcellanim(s, u) {
+  const t = ease(u);
+  let o = '';
+  if (s === 0) {
+    o += Rr(24, 96, 86, 60, 'sub', 6) + T(67, 172, '骨髄', 'at sm');
+    o += P('M250 86C300 86 330 118 330 140C330 168 296 190 250 190C214 190 196 164 196 138C196 112 214 86 250 86Z', 'cell');
+    o += T(264, 206, '胸腺', 'at sm');
+    o += A(118, 126, 190, 132);
+    const x = lerp(120, 240, t);
+    o += Cc(x, lerp(126, 138, t), 11, 'phago') + tcr(x, lerp(115, 127, t));
+    o += T(200, 42, '骨髄でできた前駆細胞が胸腺に入る', 'at');
+    o += T(200, 236, 'ここで試験を受けてから体じゅうへ出ていく', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 40, '1 個ずつ違う受容体（TCR）をつくる', 'at');
+    for (let i = 0; i < 4; i++) {
+      const x = 70 + i * 87, k = [0, 4, 1, 6][i];
+      o += Cc(x, 140, 22, 'phago') + op(t, tcr(x, 118, 'rec', k));
+    }
+    o += T(200, 196, '何に結合するかは偶然で決まる', 'at sm');
+    o += T(200, 220, 'このあと「使えるか」「危なくないか」を胸腺で確かめる', 'at sm');
+  }
+  if (s === 2 || s === 3) {
+    const neg = s === 3;
+    o += T(200, 36, neg ? '負の選択：自己に強く結合するものを除く' : '正の選択：MHC に弱く結合できたものが残る', 'at');
+    const fates = neg ? ['ok', 'die', 'ok'] : ['die', 'ok', 'ok'];
+    const labs = neg ? ['弱く結合', '強く結合', '弱く結合'] : ['結合できない', '弱く結合', '弱く結合'];
+    for (let i = 0; i < 3; i++) {
+      const x = 76 + i * 124, dead = fates[i] === 'die';
+      o += mhcp(x, 160, 'enz') + T(x, 190, 'MHC ＋ 自己のペプチド', 'at xs');
+      o += op(dead ? 1 - 0.55 * t : 1, Cc(x, 104, 22, 'phago') + tcr(x, 150, 'rec', 8));
+      o += T(x, 212, labs[i], 'at sm');
+      if (dead) o += op(t, T(x, 82, '×', 'at') + T(x, 236, 'アポトーシス', 'at xs'));
+      else o += op(t, T(x, 82, '○', 'at') + T(x, 236, '生き残る', 'at xs'));
+    }
+    o += T(200, 58, neg ? 'AIRE が体じゅうのタンパク質を胸腺で提示する' : '9 割以上がここで消える', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 34, '末梢：合図 1 だけでは動かない', 'at');
+    for (let i = 0; i < 2; i++) {
+      const x = 104 + i * 192, both = i === 1;
+      o += Rr(x - 44, 150, 88, 44, 'cell', 6) + T(x, 212, both ? '危険を感じた提示細胞' : 'ふつうの提示細胞', 'at xs');
+      o += mhcp(x - 20, 140, 'enz');
+      if (both) o += Rr(x + 12, 140, 16, 10, 'rec on', 2);
+      o += Cc(x, 86, 22, 'phago') + tcr(x - 20, 108);
+      if (both) o += Rr(x + 12, 100, 16, 10, 'rec', 2);
+      o += op(t, T(x, 236, both ? '活性化して増える' : 'アネルギー（反応しなくなる）', 'at sm'));
+    }
+    o += T(104, 62, '合図 1 のみ', 'at sm') + T(296, 62, '合図 1 ＋ 2（B7–CD28）', 'at sm');
+  }
+  if (s === 5) {
+    o += T(200, 32, 'ヘルパーは指揮し、キラーは壊す', 'at');
+    o += Cc(96, 92, 22, 'phago') + T(96, 62, 'CD4 ヘルパー', 'at sm') + T(96, 124, 'MHC クラス II を見る', 'at xs');
+    o += Cc(296, 92, 22, 'nuc') + T(296, 62, 'CD8 キラー', 'at sm') + T(296, 124, 'MHC クラス I を見る', 'at xs');
+    o += A(96, 140, 96, 170) + Rr(52, 176, 88, 38, 'cell', 6) + T(96, 200, 'B 細胞・貪食細胞', 'at sm') + T(96, 232, 'サイトカインで動かす', 'at xs');
+    o += A(296, 140, 296, 170) + Rr(252, 176, 88, 38, 'cell', 6) + T(296, 200, '感染した細胞', 'at sm');
+    for (let i = 0; i < 3; i++) o += op(t, Cc(lerp(296, 268 + i * 28, t), lerp(150, 182, t), 4, 'cargo'));
+    o += op(t, T(296, 232, 'パーフォリン・グランザイムで壊す', 'at xs'));
+  }
+  return o;
+}
+// ウイルス：吸着から放出まで、そして溶原
+function viralCycle(s, u) {
+  const t = ease(u);
+  let o = '';
+  const host = (bx = 0) => Rr(90 + bx, 96, 220, 110, 'cell', 14);
+  const phage = (x, y, k = 1) => Rr(x - 11, y - 22, 22, 16, 'enz', 3) + L(x, y - 6, x, y + 6, 'al')
+    + L(x - 8, y + 6 + 6 * k, x, y + 6, 'al') + L(x + 8, y + 6 + 6 * k, x, y + 6, 'al');
+  if (s === 0) {
+    o += host() + T(200, 226, '宿主の細胞', 'at sm');
+    o += phage(200, lerp(62, 84, t));
+    for (let i = 0; i < 3; i++) o += Rr(160 + i * 40 - 8, 90, 16, 8, 'rec', 2);
+    o += T(200, 30, '受容体に結合できる細胞にだけ入れる', 'at');
+    o += T(200, 248, '鍵と鍵穴の関係が宿主域と組織指向性を決める', 'at sm');
+  }
+  if (s === 1) {
+    o += host() + phage(200, 78, 0.2);
+    o += P(`M200 90C200 110 ${f1(lerp(200, 170, t))} ${f1(lerp(110, 130, t))} ${f1(lerp(200, 150, t))} ${f1(lerp(110, 150, t))}`, 'st1');
+    o += T(200, 36, 'ゲノムを入れ、宿主の仕組みを乗っ取る', 'at');
+    o += op(t, T(200, 176, '初期の遺伝子 → 宿主の合成を止める', 'at sm'));
+    o += T(200, 240, '材料も装置も借り物', 'at sm');
+  }
+  if (s === 2) {
+    o += host();
+    const n = 1 + Math.floor(t * 5.99);
+    for (let i = 0; i < n; i++) o += P(`M${f1(120 + (i % 3) * 62)} ${f1(126 + Math.floor(i / 3) * 44)}c12 -10 26 10 38 0`, 'st1');
+    for (let i = 0; i < n; i++) o += Rr(126 + (i % 3) * 62, 148 + Math.floor(i / 3) * 40, 18, 12, 'enz', 2);
+    o += T(200, 36, 'ゲノムが複製され、外殻の部品もつくられる', 'at');
+    o += T(200, 240, 'この間に細胞を壊しても粒子は見つからない（暗黒期）', 'at sm');
+  }
+  if (s === 3) {
+    o += op(1 - t, host());
+    o += T(200, 36, '組み立てて、細胞を壊して出る（溶菌）', 'at');
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI * (0.1 + i * 0.26), r = lerp(10, 92, t);
+      o += phage(200 + Math.cos(a) * r * 1.5, 150 - Math.sin(a) * r * 0.8, 1);
+    }
+    o += T(200, 244, '一度に出る数をバーストサイズという', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 32, '溶原：ゲノムに組み込まれて待つ', 'at');
+    o += Rr(40, 76, 150, 86, 'cell', 12) + Rr(214, 76, 150, 86, 'cell', 12);
+    o += L(56, 120, 174, 120, 'st1') + L(230, 120, 348, 120, 'st1');
+    o += Rr(104, 114, 26, 12, 'enz', 2) + Rr(278, 114, 26, 12, 'enz', 2);
+    o += T(115, 170, 'プロファージ', 'at sm') + T(289, 170, '分裂しても一緒に複製される', 'at xs');
+    o += A(190, 110, 212, 110);
+    o += op(t, T(200, 206, '↓ DNA が傷つくなどで誘発されると', 'at sm') + T(200, 230, '溶菌の道へ切り替わる', 'at sm'));
+  }
+  return o;
+}
+// 抗体：V(D)J 組換え・親和性成熟・クラススイッチ
+function vdj(s, u) {
+  const t = ease(u);
+  let o = '';
+  const seg = (x, y, w, cls, lab) => Rr(x, y, w, 16, cls, 2) + (lab ? T(x + w / 2, y + 12, lab, 'at xs') : '');
+  const line = (y) => L(20, y + 8, 380, y + 8, 'chain');
+  if (s === 0) {
+    o += T(200, 40, '生殖細胞系列：部品が並んでいる', 'at') + line(96);
+    for (let i = 0; i < 5; i++) o += seg(26 + i * 26, 96, 20, 'exon e1', 'V');
+    for (let i = 0; i < 3; i++) o += seg(186 + i * 24, 96, 18, 'cargo', 'D');
+    for (let i = 0; i < 3; i++) o += seg(266 + i * 22, 96, 16, 'exon e2', 'J');
+    o += seg(344, 96, 30, 'sub', 'C');
+    o += T(90, 148, 'V：数十〜百', 'at sm') + T(210, 148, 'D：20 ほど', 'at sm') + T(300, 148, 'J：6 ほど', 'at sm');
+    o += T(200, 196, 'すべての細胞がこの同じ並びを受け継ぐ', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 40, 'RAG が切って D と J をつなぐ', 'at') + line(96);
+    for (let i = 0; i < 5; i++) o += seg(26 + i * 26, 96, 20, 'exon e1', 'V');
+    o += seg(186, 96, 18, 'cargo', 'D');
+    o += op(1 - t, seg(210, 96, 18, 'cargo', 'D') + seg(234, 96, 18, 'cargo', 'D') + seg(266, 96, 16, 'exon e2', 'J'));
+    o += seg(lerp(288, 210, t), 96, 16, 'exon e2', 'J');
+    o += seg(344, 96, 30, 'sub', 'C');
+    o += Cc(lerp(240, 206, t), 76, 10, 'enz') + T(lerp(240, 206, t), 62, 'RAG', 'at xs');
+    o += T(200, 160, '間の DNA は捨てられ、もとには戻らない', 'at sm');
+    o += T(200, 196, 'DNA そのものが書き換わる数少ない例', 'at sm');
+  }
+  if (s === 2) {
+    o += T(200, 40, 'V をつなぎ、継ぎ目で多様性を増やす', 'at') + line(96);
+    o += op(1 - t, seg(26, 96, 20, 'exon e1', 'V') + seg(52, 96, 20, 'exon e1', 'V') + seg(78, 96, 20, 'exon e1', 'V'));
+    o += seg(lerp(104, 150, t), 96, 20, 'exon e1', 'V');
+    o += seg(186, 96, 18, 'cargo', 'D') + seg(210, 96, 16, 'exon e2', 'J') + seg(344, 96, 30, 'sub', 'C');
+    o += op(t, Cc(176, 104, 5, 'hyd') + Cc(182, 104, 5, 'hyd') + T(176, 76, 'N 領域（足し引き）', 'at xs'));
+    o += T(200, 160, '組み合わせの数より、継ぎ目の方が多様性を生む', 'at sm');
+    o += T(200, 196, '読み枠がずれた細胞は死ぬ', 'at sm');
+  }
+  if (s === 3) {
+    o += T(200, 36, '重鎖と軽鎖を組み合わせる', 'at');
+    const y = 150, w = lerp(0, 1, t);
+    o += P(`M200 ${f1(y)}L200 ${f1(y - 34)}`, 'chain') + Rr(192, y, 16, 44, 'sub', 3);
+    o += P(`M200 ${f1(y - 34)}L${f1(200 - 46 * w)} ${f1(y - 70 * w)}M200 ${f1(y - 34)}L${f1(200 + 46 * w)} ${f1(y - 70 * w)}`, 'chain');
+    o += op(t, Rr(200 - 60, y - 84, 26, 16, 'exon e1', 2) + Rr(200 + 34, y - 84, 26, 16, 'exon e1', 2));
+    o += op(t, Rr(200 - 72, y - 92, 20, 14, 'exon e2', 2) + Rr(200 + 52, y - 92, 20, 14, 'exon e2', 2));
+    o += T(100, 108, '軽鎖', 'at sm') + T(300, 108, '軽鎖', 'at sm') + T(234, 176, '重鎖', 'at sm');
+    o += T(200, 214, '全体で 10¹¹ 通りを超える。1 細胞は 1 種類だけつくる', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 36, '胚中心：可変部に変異が入り、強いものが選ばれる', 'at');
+    for (let i = 0; i < 4; i++) {
+      const x = 70 + i * 87, strong = i >= 2;
+      o += Cc(x, 118, 22, strong ? 'phago' : 'cell');
+      for (let k = 0; k < (strong ? 3 : 1); k++) o += op(t, Cc(x - 8 + k * 8, 100, 3, 'cargo'));
+      o += T(x, 158, strong ? '強く結合' : '弱い', 'at sm');
+      o += op(t, T(x, 182, strong ? '増える' : '消える', 'at xs'));
+    }
+    o += T(200, 220, '応答が進むほど抗体は強くなる（親和性成熟）', 'at sm');
+  }
+  if (s === 5) {
+    o += T(200, 36, 'クラススイッチ：定常部だけ取り替える', 'at');
+    for (let i = 0; i < 2; i++) {
+      const x = 118 + i * 164, after = i === 1;
+      const cls = after ? 'prod' : 'sub';
+      const g = Rr(x - 8, 120, 16, 40, cls, 3) + P(`M${f1(x)} 120L${f1(x - 40)} 86M${f1(x)} 120L${f1(x + 40)} 86`, 'chain')
+        + Rr(x - 54, 72, 24, 15, 'exon e1', 2) + Rr(x + 30, 72, 24, 15, 'exon e1', 2)
+        + T(x, 182, after ? 'IgG（血中・胎盤を通る）' : 'IgM（最初に出る）', 'at sm');
+      o += after ? op(t, g) : g;
+    }
+    o += op(t, A(214, 134, 250, 134));
+    o += T(200, 220, '抗原を見る部分は変わらない。どこではたらくかだけが変わる', 'at sm');
+  }
+  return o;
+}
+
 export const ANIMS = {
   replication: { n: 6, draw: replication }, transcription: { n: 4, draw: transcription }, splicing: { n: 5, draw: splicing },
   translation: { n: 6, draw: translation }, folding: { n: 4, draw: folding }, mitosis: { n: 7, draw: mitosis }, meiosis: { n: 7, draw: meiosis },
@@ -611,5 +797,6 @@ export const ANIMS = {
   glycolysis: { n: GLY.rx.length, draw: pathway(GLY, false) }, tca: { n: TCA.rx.length, draw: pathway(TCA, true) }, etc: { n: 5, draw: etc },
   resting: { n: 3, draw: resting }, action: { n: 5, draw: action }, synaptic: { n: 6, draw: synaptic },
   induction: { n: 5, draw: induction }, transpiration: { n: 5, draw: transpiration },
+  tcell: { n: 6, draw: tcellanim }, 'viral-cycle': { n: 5, draw: viralCycle }, vdj: { n: 6, draw: vdj },
 };
 export function frame(id, s, u) { return DEFS + ANIMS[id].draw(s, u); }
