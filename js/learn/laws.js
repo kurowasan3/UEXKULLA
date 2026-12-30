@@ -174,6 +174,31 @@ const CALC = {
         hlines: [0], vlines: [P.C] },
     };
   },
+  'hill-oxygen'(P) {
+    const Y = (p, P50 = P.P50, n = P.n) => Math.pow(p, n) / (Math.pow(P50, n) + Math.pow(p, n));
+    const xs = range(0, 110, 160), Ymb = (p) => p / (2.6 + p);
+    const lung = Y(100), tis = Y(P.pt);
+    return {
+      out: [['肺（100 mmHg）での飽和度', fx(lung * 100), '%'], [`組織（${P.pt} mmHg）での飽和度`, fx(tis * 100), '%'],
+        ['この間に渡す割合', fx((lung - tis) * 100), '%'], ['ミオグロビン（n = 1）の同じ分圧での飽和度', fx(Ymb(P.pt) * 100), '%']],
+      plot: { x: { label: '酸素分圧 p（mmHg）', min: 0, max: 110 }, y: { label: '飽和度 Y', min: 0, max: 1.02 },
+        series: [{ pts: xs.map(p => [p, Y(p)]), label: 'ヘモグロビン' },
+          { pts: xs.map(p => [p, Y(p, P.P50 + 6)]), label: 'P₅₀ ＋ 6（右へ）', dash: true },
+          { pts: xs.map(p => [p, Ymb(p)]), label: 'ミオグロビン', dash: true }],
+        hlines: [0.5], vlines: [P.pt, 100] },
+    };
+  },
+  'renal-clearance'(P) {
+    const filt = (p) => P.GFR * p / 100, reab = (p) => Math.min(P.Tm, filt(p)), exc = (p) => filt(p) - reab(p);
+    const xs = range(0, 600, 120), thr = P.Tm / P.GFR * 100;
+    return {
+      out: [['濾過量 GFR × P', fx(filt(P.P)), 'mg/分'], ['再吸収量', fx(reab(P.P)), 'mg/分'], ['尿へ出る量', fx(exc(P.P)), 'mg/分'],
+        ['尿に出はじめる血漿濃度 Tm/GFR', fx(thr), 'mg/dL'], ['グルコースのクリアランス', P.P > 0 ? fx(exc(P.P) / P.P * 100) : '0', 'mL/分']],
+      plot: { x: { label: '血漿グルコース（mg/dL）', min: 0, max: 600 }, y: { label: 'mg/分', min: 0, max: Math.max(200, P.GFR * 6) },
+        series: [{ pts: xs.map(p => [p, filt(p)]), label: '濾過' }, { pts: xs.map(p => [p, reab(p)]), label: '再吸収' }, { pts: xs.map(p => [p, exc(p)]), label: '尿へ', dash: true }],
+        hlines: [P.Tm], vlines: [thr, P.P] },
+    };
+  },
 };
 export const LAW_CALC = CALC;
 

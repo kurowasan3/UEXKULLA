@@ -962,6 +962,85 @@ function complementation(s, u) {
   return o;
 }
 
+// ---------------------------------------------------------------- 腎臓
+// 対向流増幅：下りと上りが逆向きだから、小さな差が縦に積み上がる
+function countercurrent(s, u) {
+  const t = ease(u);
+  const TOP = 86, BOT = 214, XD = 168, XA = 216;   // 下行脚・上行脚
+  let o = '';
+  const loop = (hi) => L(XD, TOP, XD, BOT - 12, hi === 'd' ? 'st1' : 'al')
+    + L(XA, TOP, XA, BOT - 12, hi === 'a' ? 'newst' : 'al')
+    + P(`M${XD} ${f1(BOT - 12)}A24 24 0 0 0 ${XA} ${f1(BOT - 12)}`, hi === 'd' ? 'st1' : 'al');
+  const scale = (on) => {
+    let g = T(40, TOP - 14, '髄質の浸透圧', 'at xs');
+    const v = ['300', '600', '900', '1200'];
+    for (let i = 0; i < 4; i++) {
+      const y = TOP + 8 + i * 34;
+      g += Rr(20, y, 60, 26, 'met' + (on && t > i * 0.25 ? ' on' : ''), 3) + T(50, y + 18, v[i] + ' mOsm', 'at xs');
+    }
+    return g;
+  };
+  if (s === 0) {
+    o += T(200, 34, '糸球体で血漿の約 1/5 を濾し出す', 'at');
+    o += Cc(96, 110, 26, 'cell') + P('M80 102c10 -8 22 8 32 0c10 -8 22 8 32 0', 'st2') + T(96, 70, '糸球体', 'at sm');
+    o += A(126, 122, 168, 140) + loop();
+    for (let i = 0; i < 3; i++) o += Cc(lerp(120, 168, (t + i * 0.33) % 1), lerp(118, 140, (t + i * 0.33) % 1), 4, 'elec');
+    o += T(300, 110, '1 日に 180 L', 'at sm') + T(300, 134, '大きさと電荷でふるい分ける', 'at xs');
+    o += T(200, 244, 'まず大量に捨ててから、必要なものを選び直す', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 34, '近位尿細管で約 2/3 を等張のまま戻す', 'at');
+    o += loop() + L(120, TOP, 168, TOP, 'al');
+    for (let i = 0; i < 3; i++) o += ion(lerp(150, 88, (t + i * 0.3) % 1), TOP + 8 + i * 20, 'na');
+    o += A(150, TOP + 70, 96, TOP + 70) + T(123, TOP + 90, '水もついてくる', 'at xs');
+    o += T(200, 206, 'Na⁺ を汲み出すと、グルコースやアミノ酸が一緒に運ばれる', 'at sm');
+    o += T(200, 232, '水が浸透でついてくるので、浸透圧は変わらない（等張）', 'at sm');
+  }
+  if (s === 2 || s === 3 || s === 4) {
+    o += scale(s === 4);
+    o += loop(s === 2 ? 'd' : s === 3 ? 'a' : '');
+    o += T(XD - 6, TOP - 16, '下行', 'at xs', 'end') + T(XA + 6, TOP - 16, '上行', 'at xs', 'start');
+    if (s === 2) {
+      o += T(220, 34, '下行脚：水だけ通す', 'at');
+      for (let i = 0; i < 3; i++) {
+        const y = TOP + 30 + i * 42;
+        o += op(t, A(XD - 6, y, XD - 36, y) + Cc(lerp(XD - 10, XD - 32, t), y - 10, 4, 'elec'));
+      }
+      o += T(330, 120, '中の液は', 'at sm') + T(330, 144, 'どんどん濃くなる', 'at sm');
+    }
+    if (s === 3) {
+      o += T(220, 34, '上行脚：水を通さず NaCl を汲み出す', 'at');
+      for (let i = 0; i < 3; i++) {
+        const y = TOP + 30 + i * 42;
+        o += op(t, ion(lerp(XA + 8, XA + 44, t), y, 'na') + ion(lerp(XA + 8, XA + 60, t), y + 14, 'cl'));
+      }
+      o += T(330, 150, 'まわりが濃くなる', 'at sm');
+      o += T(200, 244, 'ここ 1 か所でつくれる差はおよそ 200 mOsm（単一効果）', 'at sm');
+    }
+    if (s === 4) {
+      o += T(220, 34, '逆向きだから、差が縦に積み上がる', 'at');
+      for (let i = 0; i < 3; i++) o += op(t, A(XA + 6, TOP + 36 + i * 42, XD + 6, TOP + 58 + i * 42));
+      o += T(330, 120, '200 mOsm の差が', 'at sm') + T(330, 144, '次々に受け渡される', 'at sm');
+      o += T(200, 244, '皮質の 300 から、髄質の先端では 1200 mOsm まで', 'at sm');
+    }
+  }
+  if (s === 5) {
+    o += scale(true) + loop();
+    o += L(286, TOP, 286, BOT, 'st2') + T(286, TOP - 16, '集合管', 'at xs');
+    o += Cc(316, 108, 8, 'nt') + T(316, 92, 'ADH', 'at xs');
+    o += L(344, TOP + 24, 344, BOT - 24, 'st2') + L(368, TOP + 24, 368, BOT - 24, 'st2')
+      + P(`M344 ${f1(BOT - 24)}A12 12 0 0 0 368 ${f1(BOT - 24)}`, 'st2') + T(356, TOP + 12, '直血管', 'at xs');
+    for (let i = 0; i < 3; i++) {
+      const y = TOP + 34 + i * 44;
+      o += Rr(281, y, 10, 12, t > 0.4 ? 'rec on' : 'rec', 2);
+      if (t > 0.4) o += op(t, A(281, y + 6, 246, y + 6) + Cc(lerp(278, 250, t), y - 6, 4, 'elec'));
+    }
+    o += T(200, 232, '勾配があるので、水の通り道を開くだけで水が戻る', 'at sm');
+    o += T(200, 252, '直血管も U 字：対向流交換で勾配を洗い流さない', 'at sm');
+  }
+  return o;
+}
+
 export const ANIMS = {
   replication: { n: 6, draw: replication }, transcription: { n: 4, draw: transcription }, splicing: { n: 5, draw: splicing },
   translation: { n: 6, draw: translation }, folding: { n: 4, draw: folding }, mitosis: { n: 7, draw: mitosis }, meiosis: { n: 7, draw: meiosis },
@@ -971,5 +1050,6 @@ export const ANIMS = {
   induction: { n: 5, draw: induction }, transpiration: { n: 5, draw: transpiration },
   tcell: { n: 6, draw: tcellanim }, 'viral-cycle': { n: 5, draw: viralCycle }, vdj: { n: 6, draw: vdj },
   rnai: { n: 6, draw: rnai }, chromatin: { n: 5, draw: chromatin }, complementation: { n: 5, draw: complementation },
+  countercurrent: { n: 6, draw: countercurrent },
 };
 export function frame(id, s, u) { return DEFS + ANIMS[id].draw(s, u); }
