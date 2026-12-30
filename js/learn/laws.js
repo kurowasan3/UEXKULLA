@@ -258,6 +258,42 @@ const CALC = {
         hlines: [], vlines: [] },
     };
   },
+  ld(P) {
+    const pa = 1 - P.pA, pb = 1 - P.pB, Dmax = Math.min(P.pA * pb, pa * P.pB);
+    const dec = (c, t) => Dmax * Math.pow(1 - c, t);
+    const Dt = dec(P.c, P.t), r2 = (Dt * Dt) / (P.pA * pa * P.pB * pb);
+    const xs = range(0, 400, 120), half = Math.log(0.5) / Math.log(1 - P.c);
+    return {
+      out: [['はじめの D（D′ = 1 とした）', fx(Dmax, 3), '—'], [`${P.t} 世代後の D`, fx(Dt, 3), '—'],
+        ['残っている割合 D/D₀', fx(Math.pow(1 - P.c, P.t) * 100), '%'], ['そのときの r²', fx(r2, 3), '—'],
+        ['半分になる世代', fx(half), '世代'], ['25 年を 1 世代とすると', fx(half * 25), '年']],
+      plot: { x: { label: '世代', min: 0, max: 400 }, y: { label: '残っている偏り D/D₀', min: 0, max: 1.02 },
+        series: [{ pts: xs.map(x => [x, Math.pow(1 - P.c, x)]), label: `選んだ c = ${fx(P.c, 3)}` },
+          { pts: xs.map(x => [x, Math.pow(0.998, x)]), label: 'c = 0.002（近い）', dash: true },
+          { pts: xs.map(x => [x, Math.pow(0.95, x)]), label: 'c = 0.05（遠い）', dash: true }],
+        hlines: [0.5], vlines: [P.t] },
+    };
+  },
+  'life-table'(P) {
+    const X = 40, l = [1], m = [];
+    for (let x = 0; x <= X; x++) {
+      if (x > 0) l[x] = l[x - 1] * (x <= P.a ? P.sj : P.sa);
+      m[x] = x >= P.a ? P.m : 0;
+    }
+    let R0 = 0, S = 0;
+    for (let x = 0; x <= X; x++) { R0 += l[x] * m[x]; S += x * l[x] * m[x]; }
+    const T = R0 > 0 ? S / R0 : 0, r = R0 > 0 && T > 0 ? Math.log(R0) / T : 0;
+    const ax = range(0, X, X + 1);
+    return {
+      out: [['一生に残す娘の数 R₀', fx(R0, 2), '—'], ['世代時間 T', fx(T, 1), '年'],
+        ['増える速さ r ≒ ln R₀ / T', fx(r, 3), '1/年'], ['1 年あたり λ = eʳ', fx(Math.exp(r), 3), '—'],
+        [`成熟（${P.a} 歳）まで生き残る割合`, fx(l[P.a] * 100, 2), '%']],
+      plot: { x: { label: '年齢（年）', min: 0, max: X }, y: { label: '生き残る割合 lₓ（対数）', min: 1e-4, max: 1, log: true },
+        series: [{ pts: ax.filter(x => l[Math.round(x)] >= 1e-4).map(x => [x, l[Math.round(x)]]), label: 'lₓ 生存曲線' }], vlines: [P.a] },
+      plot2: { x: { label: '年齢（年）', min: 0, max: X }, y: { label: 'lₓmₓ（その年齢の寄与）', min: 0, max: Math.max(0.01, ...ax.map(x => l[Math.round(x)] * m[Math.round(x)])) * 1.15 },
+        series: [{ pts: ax.map(x => [x, l[Math.round(x)] * m[Math.round(x)]]), label: 'lₓmₓ' }], vlines: [T] },
+    };
+  },
 };
 export const LAW_CALC = CALC;
 
