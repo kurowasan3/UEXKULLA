@@ -790,6 +790,178 @@ function vdj(s, u) {
   return o;
 }
 
+// ---------------------------------------------------------------- 遺伝学・クロマチン
+// RNA 干渉：二本鎖 RNA からガイド鎖へ、切るか止めるか
+function rnai(s, u) {
+  const t = ease(u);
+  let o = '';
+  const ds = (x1, x2, y) => ladder(x1, x2, y, y + 18, 'rna', 'rna');
+  if (s === 0) {
+    o += T(200, 34, '細胞に「ふだんは無い形」が現れる', 'at');
+    o += ds(120, 290, 120);
+    o += T(200, 166, '二本鎖 RNA', 'at sm');
+    o += T(200, 206, 'ウイルスの複製中間体・トランスポゾン・', 'at sm');
+    o += T(200, 228, '折り返して対合した転写産物（miRNA の前駆体）', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 34, 'ダイサーが 21〜23 塩基に切りそろえる', 'at');
+    const n = 1 + Math.floor(t * 2.99);
+    for (let i = 0; i < 3; i++) {
+      const gap = i < n ? 8 : 0;
+      o += ds(110 + i * 62 + gap, 162 + i * 62, 120);
+    }
+    o += Cc(lerp(104, 296, t), 102, 13, 'enz') + T(lerp(104, 296, t), 84, 'ダイサー', 'at xs');
+    o += T(200, 180, '両端に 2 塩基の突出が残る', 'at sm');
+    o += T(200, 216, 'この突出が「次の装置へ渡す目印」になる', 'at sm');
+  }
+  if (s === 2) {
+    o += T(200, 34, 'RISC に組み込み、片方の鎖だけ残す', 'at');
+    o += Cc(200, 130, 42, 'phago') + T(200, 136, 'RISC', 'at sm') + T(200, 114, 'Argonaute', 'at xs');
+    o += L(166, 150, 234, 150, 'rna') + T(258, 154, 'ガイド鎖', 'at sm', 'start');
+    o += op(t, L(lerp(180, 104, t), lerp(162, 206, t), lerp(240, 164, t), lerp(162, 206, t), 'rna'));
+    o += op(t, T(134, 228, '捨てられる鎖', 'at sm'));
+    o += T(200, 60, '末端の結合が弱い方の鎖が残る', 'at sm');
+  }
+  if (s === 3) {
+    o += T(200, 34, '完全に合えば、その 1 か所を切る', 'at');
+    o += Cc(136, 112, 30, 'phago') + L(118, 134, 154, 134, 'rna');
+    const cut = t > 0.5;
+    o += L(30, 150, cut ? 186 : 370, 150, 'rna') + (cut ? L(lerp(186, 214, t), 150, 370, 150, 'rna') : '');
+    for (let i = 0; i < 6; i++) o += L(120 + i * 12, 142, 120 + i * 12, 148, 'rung');
+    o += T(200, 186, cut ? '切られた mRNA は速やかに分解される' : 'mRNA（標的）', 'at sm');
+    o += T(200, 222, '植物や siRNA の多くはこの道', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 34, '部分的に合うだけなら、切らずに止める', 'at');
+    o += Cc(120, 114, 28, 'phago') + L(104, 134, 136, 134, 'rna');
+    o += L(30, 150, 370, 150, 'rna');
+    for (let i = 0; i < 4; i++) o += L(108 + i * 10, 142, 108 + i * 10, 148, 'rung');
+    o += T(120, 80, '種配列（2〜8 番目）', 'at xs');
+    o += op(1 - t, Cc(250, 136, 16, 'ribo') + T(250, 108, 'リボソーム', 'at xs'));
+    o += op(t, T(250, 120, '翻訳が進まない', 'at sm'));
+    o += T(200, 192, 'ポリ A 鎖が短くなり、分解も早まる', 'at sm');
+    o += T(200, 224, '1 つの miRNA が何百もの遺伝子を加減できる', 'at sm');
+  }
+  if (s === 5) {
+    o += T(200, 34, '道具として使う：ノックダウン', 'at');
+    for (let i = 0; i < 2; i++) {
+      const x = 118 + i * 164, kd = i === 1;
+      o += Rr(x - 46, 140, 92, kd ? 26 : 64, 'prod', 4);
+      o += T(x, 226, kd ? 'ノックダウン' : '野生型', 'at sm');
+      o += T(x, 246, kd ? '量が減る（加減できる）' : 'mRNA の量', 'at xs');
+    }
+    o += T(200, 74, '遺伝子を壊すのではなく、mRNA を減らす', 'at sm');
+    o += T(200, 104, '必須の遺伝子も調べられるが、効き方は一定でない', 'at sm');
+  }
+  return o;
+}
+// クロマチン：2 m を核に収め、必要なところだけ開ける
+function chromatin(s, u) {
+  const t = ease(u);
+  let o = '';
+  const bead = (x, y, cls = 'nuc') => Cc(x, y, 13, cls);
+  if (s === 0) {
+    o += T(200, 36, '二重らせん：直径 2 nm', 'at');
+    o += ladder(40, 360, 120, 142);
+    o += T(200, 186, 'ヒト 1 細胞の DNA をつなぐと約 2 m', 'at sm');
+    o += T(200, 218, 'これを直径 10 μm ほどの核に収める', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 34, 'ヌクレオソーム：ビーズとひも', 'at');
+    for (let i = 0; i < 4; i++) {
+      const x = 76 + i * 83;
+      o += L(x - 41, 120, x + 41, 120, 'st1');
+      o += op(t, bead(x, 120) + P(`M${f1(x - 16)} 112A16 10 0 1 0 ${f1(x + 16)} 112`, 'st2'));
+    }
+    o += T(200, 170, 'ヒストン八量体（H2A・H2B・H3・H4 が 2 つずつ）', 'at sm');
+    o += T(200, 200, '147 塩基対が約 1.65 回巻く', 'at sm');
+    o += T(200, 230, 'ヒストンの正電荷と DNA の負電荷が引き合う', 'at sm');
+  }
+  if (s === 2) {
+    o += T(200, 34, 'コヒーシンが送り込んでループをつくる', 'at');
+    const w = lerp(18, 60, t);
+    for (let i = 0; i < 2; i++) {
+      const x = 110 + i * 180;
+      o += P(`M${f1(x - w)} 150C${f1(x - w)} 80 ${f1(x + w)} 80 ${f1(x + w)} 150`, 'st1');
+      o += Cc(x, 150, 11, 'cring');
+    }
+    o += L(20, 150, 380, 150, 'st1');
+    o += T(110, 184, 'コヒーシン', 'at xs') + T(290, 184, 'コヒーシン', 'at xs');
+    o += Rr(192, 142, 16, 16, 'cargo', 2) + T(200, 182, 'CTCF', 'at xs');
+    o += T(200, 220, '30 nm 繊維は、生きた核の中でははっきりしない', 'at sm');
+  }
+  if (s === 3) {
+    o += T(200, 34, '分裂期：コンデンシンで 1 万分の 1 に', 'at');
+    const len = lerp(344, 110, t), amp = lerp(7, 32, t), x0 = 200 - len / 2, n = 8;
+    let d = `M${f1(x0)} 140`;
+    for (let i = 1; i <= n; i++) d += `Q${f1(x0 + len * (i - 0.5) / n)} ${f1(140 + (i % 2 ? -amp : amp))} ${f1(x0 + len * i / n)} 140`;
+    o += P(d, 'chromatin cA');
+    o += op(t, Cc(200, 140, 7, 'cen') + T(200, 196, '動原体', 'at xs'));
+    o += T(200, 228, 'この形では読めないが、分け損ねずに運べる', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 32, '修飾で開け閉めする', 'at');
+    for (let i = 0; i < 4; i++) o += bead(72 + i * 32, 110, 'nuc') + op(t, Cc(72 + i * 32, 92, 5, 'hyd'));
+    o += T(136, 150, 'アセチル化（HAT）', 'at sm') + T(136, 174, '緩んで読める', 'at sm');
+    for (let i = 0; i < 4; i++) o += bead(252 + i * 22, 110, 'nuc dense');
+    o += op(t, Cc(292, 86, 7, 'chap') + T(292, 72, 'HP1', 'at xs'));
+    o += T(290, 150, 'H3K9 のメチル化', 'at sm') + T(290, 174, '閉じて読めない', 'at sm');
+    o += T(200, 220, 'DNA の配列は変わらないのに、読めるかどうかが変わる', 'at sm');
+  }
+  return o;
+}
+// 相補性検定：F1 の見た目で「同じ遺伝子か」を決める
+function complementation(s, u) {
+  const t = ease(u);
+  let o = '';
+  const geno = (x, y, top, bot, cls = 'cell') => Rr(x - 44, y, 88, 40, cls, 5) + T(x, y + 17, top, 'at sm') + T(x, y + 34, bot, 'at sm');
+  const plant = (x, y, ok) => Cc(x, y, 16, ok ? 'prod' : 'cell') + T(x, y + 34, ok ? '野生型' : '変異型', 'at sm');
+  if (s === 0) {
+    o += T(200, 32, '同じ見た目の劣性変異体を掛け合わせる', 'at');
+    o += plant(110, 80, false) + plant(290, 80, false);
+    o += geno(110, 136, 'a a', '＋ ＋') + geno(290, 136, '？ ？', '？ ？');
+    o += T(200, 118, '×', 'at');
+    o += T(200, 212, '同じ遺伝子の変異か、別の遺伝子の変異かを決めたい', 'at sm');
+    o += T(200, 240, '見るのは F1 だけでよい', 'at sm');
+  }
+  if (s === 1) {
+    o += T(200, 32, '別の遺伝子なら F1 は野生型（相補した）', 'at');
+    o += geno(96, 70, 'a a', 'B B') + geno(304, 70, 'A A', 'b b');
+    o += A(130, 116, 186, 140) + A(270, 116, 214, 140);
+    o += op(t, geno(200, 146, 'A a', 'B b') + Cc(152, 166, 8, 'prod'));
+    o += op(t, T(200, 212, 'A も B も正常なものを 1 つずつ持つ', 'at sm'));
+    o += op(t, T(200, 240, '両方のはたらきがそろう → 野生型', 'at'));
+  }
+  if (s === 2) {
+    o += T(200, 32, '同じ遺伝子なら F1 も変異型（相補しない）', 'at');
+    o += geno(96, 70, 'a¹ a¹', 'B B') + geno(304, 70, 'a² a²', 'B B');
+    o += A(130, 116, 186, 140) + A(270, 116, 214, 140);
+    o += op(t, geno(200, 146, 'a¹ a²', 'B B', 'cell'));
+    o += op(t, T(200, 212, 'A の正常な対立遺伝子を 1 つも持たない', 'at sm'));
+    o += op(t, T(200, 240, '相補しないものをまとめた群の数＝遺伝子の数', 'at sm'));
+  }
+  if (s === 3) {
+    o += T(200, 30, '使える条件と、判定を誤る場合', 'at');
+    o += T(200, 60, 'どちらも劣性で、別々に生じた変異であること', 'at sm');
+    o += Rr(28, 92, 160, 70, 'cell', 6) + T(108, 116, '優性阻害', 'at sm');
+    o += Cc(88, 140, 11, 'prod') + Cc(128, 140, 11, 'cargo') + L(99, 140, 117, 140, 'chain');
+    o += T(108, 180, '変異したサブユニットが', 'at xs') + T(108, 196, '正常なものを巻き添えにする', 'at xs');
+    o += Rr(212, 92, 160, 70, 'cell', 6) + T(292, 116, '分子内相補', 'at sm');
+    o += Cc(272, 140, 11, 'sub') + Cc(312, 140, 11, 'sub') + L(283, 140, 301, 140, 'chain');
+    o += T(292, 180, '同じ遺伝子でも壊れた場所が', 'at xs') + T(292, 196, '違えば補い合うことがある', 'at xs');
+    o += T(200, 232, 'どちらも「F1 の見た目」からの推論を誤らせる', 'at sm');
+  }
+  if (s === 4) {
+    o += T(200, 32, '相補と上位（エピスタシス）は別の問い', 'at');
+    o += Rr(24, 70, 164, 120, 'cell', 8) + T(106, 100, '相補性検定', 'at') + T(106, 130, '同じ遺伝子か', 'at sm');
+    o += T(106, 158, '見るもの：F1', 'at sm') + T(106, 180, '前提：劣性', 'at sm');
+    o += Rr(212, 70, 164, 120, 'cell', 8) + T(294, 100, 'エピスタシス', 'at') + T(294, 130, 'どちらが先か', 'at sm');
+    o += T(294, 158, '見るもの：二重変異体', 'at sm') + T(294, 180, '前提：同じ経路', 'at sm');
+    o += T(200, 224, '問いが違うので、使う交配も見るものも違う', 'at sm');
+  }
+  return o;
+}
+
 export const ANIMS = {
   replication: { n: 6, draw: replication }, transcription: { n: 4, draw: transcription }, splicing: { n: 5, draw: splicing },
   translation: { n: 6, draw: translation }, folding: { n: 4, draw: folding }, mitosis: { n: 7, draw: mitosis }, meiosis: { n: 7, draw: meiosis },
@@ -798,5 +970,6 @@ export const ANIMS = {
   resting: { n: 3, draw: resting }, action: { n: 5, draw: action }, synaptic: { n: 6, draw: synaptic },
   induction: { n: 5, draw: induction }, transpiration: { n: 5, draw: transpiration },
   tcell: { n: 6, draw: tcellanim }, 'viral-cycle': { n: 5, draw: viralCycle }, vdj: { n: 6, draw: vdj },
+  rnai: { n: 6, draw: rnai }, chromatin: { n: 5, draw: chromatin }, complementation: { n: 5, draw: complementation },
 };
 export function frame(id, s, u) { return DEFS + ANIMS[id].draw(s, u); }

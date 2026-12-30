@@ -1722,6 +1722,126 @@
      "explain": "NAD⁺ を再生できないので解糖も止まる。酸素がないところでは増えられない（偏性好気性）。"
     }
    ]
+  },
+  {
+   "id": "pathway-order",
+   "title": "合成経路の順番とエピスタシス",
+   "desc": "色素をつくる経路。どの酵素を失うと何が溜まり、何が消えるかで、はたらく順番が決まる。",
+   "concepts": [
+    "genetic-pathway",
+    "complementation"
+   ],
+   "sources": [
+    "openstax-bio2e",
+    "ncbi-bookshelf"
+   ],
+   "nodes": [
+    {
+     "id": "ea",
+     "label": "酵素 A（遺伝子 A）",
+     "col": 0,
+     "row": 0
+    },
+    {
+     "id": "mid",
+     "label": "中間体の量",
+     "col": 1,
+     "row": 1.4
+    },
+    {
+     "id": "eb",
+     "label": "酵素 B（遺伝子 B）",
+     "col": 2,
+     "row": 0
+    },
+    {
+     "id": "pig",
+     "label": "色素",
+     "col": 1,
+     "row": 2.8
+    },
+    {
+     "id": "col",
+     "label": "花の色（表現型）",
+     "col": 1,
+     "row": 4
+    },
+    {
+     "id": "fb",
+     "label": "前駆体の取り込み",
+     "col": 0,
+     "row": 2.8
+    }
+   ],
+   "edges": [
+    {
+     "from": "ea",
+     "to": "mid",
+     "sign": 1,
+     "note": "前駆体から中間体をつくる"
+    },
+    {
+     "from": "eb",
+     "to": "mid",
+     "sign": -1,
+     "note": "中間体を使って色素にする（使われるので減る）"
+    },
+    {
+     "from": "eb",
+     "to": "pig",
+     "sign": 1
+    },
+    {
+     "from": "mid",
+     "to": "pig",
+     "sign": 1,
+     "note": "材料が無ければ色素もできない"
+    },
+    {
+     "from": "pig",
+     "to": "col",
+     "sign": 1
+    },
+    {
+     "from": "ea",
+     "to": "fb",
+     "sign": 1
+    },
+    {
+     "from": "pig",
+     "to": "ea",
+     "sign": -1,
+     "note": "終産物による負のフィードバック",
+     "fb": true
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "lose-a",
+     "title": "酵素 A を失った変異体",
+     "start": "ea",
+     "dir": -1,
+     "ask": [
+      "mid",
+      "pig",
+      "col",
+      "fb"
+     ],
+     "explain": "上流を失うと、中間体も色素もできない。溜まるものが無いので、どこで止まったかは中間体を与える実験で確かめる（与えて回復すれば、その手前で止まっている）。"
+    },
+    {
+     "id": "lose-b",
+     "title": "酵素 B を失った変異体",
+     "start": "eb",
+     "dir": -1,
+     "ask": [
+      "mid",
+      "pig",
+      "col"
+     ],
+     "explain": "下流を失うと、その手前の中間体が溜まり、色素は消える。「溜まったものの 1 つ手前まではできている」から順番が決まる。二重変異体の見た目が上流の変異体と同じになること（上位）も同じ理屈。"
+    }
+   ]
   }
  ]
 }
