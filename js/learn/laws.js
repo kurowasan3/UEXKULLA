@@ -104,6 +104,76 @@ const CALC = {
       plot2: { id: 'ph', x: { label: '被食者 N', min: 0, max: Math.max(...r.N) * 1.1 }, y: { label: '捕食者 P', min: 0, max: Math.max(...r.P) * 1.1 }, series: [{ pts: r.N.map((n, i) => [n, r.P[i]]) }], marks: [{ x: P.d / P.c, y: P.a / P.b, text: '平衡点' }] },
     };
   },
+  'morphogen-gradient'(P) {
+    const lam = Math.sqrt(P.D / P.k), xmax = Math.max(20, Math.min(400, 5 * lam));
+    const xs = range(0, xmax), xth = P.C0 > P.th ? lam * Math.log(P.C0 / P.th) : null;
+    return {
+      out: [['勾配の長さ λ = √(D/k)', fx(lam), 'μm'], ['閾値 θ を越える範囲', xth === null ? '0（源でも閾値以下）' : fx(xth), 'μm'],
+        ['C₀ を 2 倍にしたときのずれ λln2', fx(lam * Math.LN2), 'μm'], ['源で合成が止まってから消えるまで 1/k', fx(1 / P.k), 's']],
+      plot: { x: { label: '源からの距離 x（μm）', min: 0, max: xmax }, y: { label: '濃度 C', min: 0, max: P.C0 * 1.05 },
+        series: [{ pts: xs.map(x => [x, P.C0 * Math.exp(-x / lam)]), label: 'C(x)' }, { pts: xs.map(x => [x, 2 * P.C0 * Math.exp(-x / lam)]), label: 'C₀ が 2 倍', dash: true }],
+        hlines: [P.th], vlines: xth !== null && xth <= xmax ? [xth] : [] },
+    };
+  },
+  hamilton(P) {
+    const xs = range(0, 10), ok = P.r * P.B - P.C;
+    return {
+      out: [['rB（血縁者を通じた得）', fx(P.r * P.B), '子'], ['rB − C（包括適応度の変化）', fx(ok), '子'],
+        ['広がるか', ok > 0 ? '広がる（rB > C）' : '広がらない', ''], ['割に合う B/C の下限 1/r', P.r > 0 ? fx(1 / P.r) : '∞', '倍']],
+      plot: { x: { label: '受け手の得 B（子の数）', min: 0, max: 10 }, y: { label: '行い手の損 C（子の数）', min: 0, max: 2 },
+        series: [{ pts: xs.map(b => [b, P.r * b]), label: '境界 C = rB' }],
+        marks: [{ x: P.B, y: P.C, text: ok > 0 ? '広がる' : '広がらない' }] },
+    };
+  },
+  kleiber(P) {
+    const B = P.a * Math.pow(P.M, P.b), xs = range(-2, 4, 120).map(e10 => Math.pow(10, e10));
+    return {
+      out: [['代謝速度 B', fx(B), 'W'], ['体重あたり B/M', fx(B / P.M), 'W/kg'],
+        ['体重が 2 倍のとき B は', fx(Math.pow(2, P.b)), '倍'], ['体重が 2 倍のとき B/M は', fx(Math.pow(2, P.b - 1)), '倍']],
+      plot: { x: { label: '体重 M（kg、対数）', min: 0.01, max: 1e4, log: true }, y: { label: '代謝速度 B（W、対数）', min: 0.01, max: 1e5, log: true },
+        series: [{ pts: xs.map(m => [m, P.a * Math.pow(m, P.b)]), label: `b = ${P.b}` }, { pts: xs.map(m => [m, P.a * m]), label: 'b = 1', dash: true }],
+        vlines: [P.M] },
+    };
+  },
+  'weber-fechner'(P) {
+    const xs = range(1, 1000, 200);
+    return {
+      out: [['気づける最小の差 ΔI = kI', fx(P.k * P.I), '刺激の単位'], ['I が 10 倍のときの ΔI', fx(P.k * P.I * 10), '刺激の単位'],
+        ['感じる大きさ S = c ln(I/I₀)', fx(P.c * Math.log(P.I)), ''], ['I を 2 倍にしたときの S の増分 c ln2', fx(P.c * Math.LN2), '']],
+      plot: { x: { label: '刺激の強さ I（対数）', min: 1, max: 1000, log: true }, y: { label: '感じる大きさ S', min: 0, max: P.c * Math.log(1000) * 1.05 },
+        series: [{ pts: xs.map(i => [i, P.c * Math.log(i)]), label: 'S = c ln(I/I₀)' }], vlines: [P.I] },
+    };
+  },
+  breeders(P) {
+    const R = P.h2 * P.S, gs = range(0, 10, 10);
+    return {
+      out: [['選抜反応 R = h²S', fx(R), '形質の単位'], ['次世代の平均', fx(P.mu + R), '形質の単位'],
+        ['10 世代後（h² が変わらなければ）', fx(P.mu + 10 * R), '形質の単位'], ['選んだ親の平均', fx(P.mu + P.S), '形質の単位']],
+      plot: { x: { label: '世代', min: 0, max: 10 }, y: { label: '集団の平均', min: P.mu - 5, max: P.mu + Math.max(10, 10 * P.S) * 1.05 },
+        series: [{ pts: gs.map(g => [g, P.mu + g * R]), label: `h² = ${P.h2}` }, { pts: gs.map(g => [g, P.mu + g * P.S]), label: 'h² = 1 なら', dash: true }],
+        hlines: [P.mu] },
+    };
+  },
+  diffusion(P) {
+    const t = P.x * P.x / (2 * P.D), xs = range(-1, 3, 120).map(e10 => Math.pow(10, e10));
+    const Dse = 1.380649e-23 * 310 / (6 * Math.PI * 1e-3 * P.r * 1e-9) * 1e12;
+    return {
+      out: [['x まで広がる時間 t = x²/2D', fx(t), 's'], ['10 倍の距離では', fx(100 * t), 's'],
+        ['半径 r の球の D（37 °C・水）', fx(Dse), 'μm²/s'], ['1 s で広がる距離 √(2D)', fx(Math.sqrt(2 * P.D)), 'μm']],
+      plot: { x: { label: '距離 x（μm、対数）', min: 0.1, max: 1000, log: true }, y: { label: '時間 t（s、対数）', min: 1e-5, max: 1e5, log: true },
+        series: [{ pts: xs.map(x => [x, x * x / (2 * P.D)]), label: `D = ${P.D} μm²/s` }], vlines: [P.x], hlines: [t] },
+    };
+  },
+  'water-potential'(P) {
+    const RT = 2.479, Ps = -P.C / 1000 * RT, Pg = 0.0098 * P.h, Pw = Ps + P.Pp + Pg, xs = range(0, 500, 100);
+    return {
+      out: [['溶質ポテンシャル Ψs', fx(Ps), 'MPa'], ['重力の項 Ψg', fx(Pg), 'MPa'], ['水ポテンシャル Ψw', fx(Pw), 'MPa'],
+        ['純水（Ψw = 0）との間で水は', Pw < 0 ? 'この細胞・溶液へ入る' : Pw > 0 ? '出ていく' : '動かない', '']],
+      plot: { x: { label: '溶質濃度（mM）', min: 0, max: 500 }, y: { label: 'Ψ（MPa）', min: -1.5, max: 1.1 },
+        series: [{ pts: xs.map(c => [c, -c / 1000 * RT + P.Pp + Pg]), label: 'Ψw' }, { pts: xs.map(c => [c, -c / 1000 * RT]), label: 'Ψs', dash: true }],
+        hlines: [0], vlines: [P.C] },
+    };
+  },
 };
 export const LAW_CALC = CALC;
 

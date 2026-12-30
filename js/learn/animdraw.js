@@ -490,11 +490,126 @@ function stepGraph(x0, y0, w, h, n, s, u, fn, ticks, label) {
   return o + T(x0, y0 - 10, label, 'at xs', 'start');
 }
 
+// ---------------------------------------------------------------- 発生・植物
+// 誘導：シュペーマン＝マンゴルトの移植実験と、BMP を打ち消す分子のしくみ
+const embryo = (cx, cy, r) => {
+  const dy = r * 0.3, hw = Math.sqrt(Math.max(0, r * r - dy * dy));
+  return Cc(cx, cy, r, 'cell') + P(`M${f1(cx - hw)} ${f1(cy + dy)}A${f1(r)} ${f1(r)} 0 0 0 ${f1(cx + hw)} ${f1(cy + dy)}Z`, 'sub');
+};
+function induction(s, u) {
+  const t = ease(u);
+  let o = '';
+  if (s === 0) {
+    o += embryo(130, 128, 74) + T(130, 222, '胞胚', 'at');
+    const px = lerp(104, 170, t), py = lerp(66, 92, t);
+    o += Cc(104, 66, 9, 'nuc') + op(t, Cc(px, py, 9, 'nuc'));
+    o += A(116, 58, 168, 80);
+    o += T(394, 96, '予定外胚葉を切り取って', 'at sm', 'end') + T(394, 112, '別の場所へ移すと、', 'at sm', 'end')
+      + T(394, 128, '移した先の運命に従う', 'at sm', 'end') + T(394, 150, '＝まだ決定されていない', 'at', 'end');
+  }
+  if (s === 1) {
+    o += embryo(160, 128, 74) + T(160, 222, '原腸胚のはじめ', 'at');
+    o += op(t, Cc(228, 150, 8, 'cargo') + A(236, 150, 212, 136));
+    o += op(t, T(246, 182, '原口背唇部', 'at sm', 'start') + T(246, 198, '（背側のへり）', 'at xs', 'start'));
+    o += T(246, 120, '細胞が内側へ', 'at sm', 'start') + T(246, 136, '入り込みはじめる', 'at sm', 'start');
+  }
+  if (s === 2) {
+    o += embryo(92, 130, 58) + T(92, 206, '提供する胚', 'at sm');
+    o += embryo(300, 130, 58) + T(300, 206, '宿主の胚', 'at sm');
+    const x = lerp(145, 254, t), y = lerp(147, 160, t) - 46 * Math.sin(Math.PI * t);
+    o += Cc(145, 147, 8, 'cargo') + Cc(x, y, 8, 'cargo');
+    o += T(200, 44, '原口背唇部を腹側へ移植する', 'at');
+  }
+  if (s === 3) {
+    o += embryo(170, 128, 76);
+    o += P(`M${f1(170 - 54)} 74A76 76 0 0 1 ${f1(170 + 54)} 74`, 'chromatin cB');
+    o += T(170, 42, '一次の神経板（宿主）', 'at sm');
+    o += op(t, P('M128 180A76 76 0 0 0 212 180', 'chromatin cB') + T(170, 226, '二次の神経板（宿主の細胞）', 'at sm'));
+    o += op(t, Cc(170, 166, 8, 'cargo') + T(248, 166, '← 移植片は脊索に', 'at sm', 'start'));
+    o += T(394, 112, '移植片は自分が変わるのでなく、', 'at sm', 'end') + T(394, 128, 'まわりの運命を変えた', 'at sm', 'end')
+      + T(394, 150, '＝形成体', 'at', 'end');
+  }
+  if (s === 4) {
+    o += T(200, 26, '外胚葉は放っておくと神経になる（既定モデル）', 'at');
+    const org = 352, on = (i) => i >= 4 && t > 0.45;
+    for (let i = 0; i < 5; i++) {
+      const x = 54 + i * 62;
+      o += Rr(x - 26, 158, 52, 36, on(i) ? 'nuc' : 'sub', 4);
+      o += T(x, 210, on(i) ? '神経' : '表皮', 'at sm');
+      if (!on(i)) o += Cc(x, lerp(104, 150, t), 7, 'trans');
+      else o += Cc(x, 128, 7, 'chap');
+    }
+    o += Cc(org, 100, 13, 'cargo') + T(org, 80, '形成体', 'at sm');
+    o += Cc(lerp(org - 14, 300, t), lerp(106, 128, t), 7, 'chap');
+    o += Cc(26, 100, 7, 'trans') + T(38, 104, 'BMP', 'at sm', 'start') + Cc(26, 132, 7, 'chap') + T(38, 136, 'コーディン', 'at sm', 'start');
+    o += T(200, 240, 'BMP が届けば表皮、コーディンが BMP を捕まえた側は神経', 'at sm');
+  }
+  return o;
+}
+// 蒸散流：根から葉まで、水ポテンシャルの差で引き上げられる水
+function plantScene() {
+  let o = Rr(0, 212, 400, 48, 'gbox', 0) + T(22, 238, '土', 'at sm');
+  o += Rr(190, 76, 20, 136, 'cell', 3) + L(196, 76, 196, 212, 'al') + L(204, 76, 204, 212, 'al');
+  o += P('M200 212L168 246M200 212L232 246M200 232L182 254M200 232L218 254', 'al');
+  o += P('M194 86C150 56 112 64 106 82C112 100 158 98 194 86Z', 'prod');
+  o += P('M206 86C250 56 288 64 294 82C288 100 242 98 206 86Z', 'prod');
+  return o;
+}
+function transpiration(s, u) {
+  const t = ease(u);
+  let o = (s === 1 || s === 4) ? '' : plantScene();   // 拡大して見る段階は全体図を描かない
+  if (s === 0) {
+    for (let i = 0; i < 3; i++) o += Cc(lerp(150 + i * 26, 190 + i * 7, t), lerp(246 - i * 4, 220, t), 5, 'elec');
+    o += A(120, 240, 164, 232) + A(286, 240, 236, 232);
+    o += T(70, 206, '土　Ψ = −0.3 MPa', 'at sm', 'start') + T(240, 196, '根　Ψ = −0.6 MPa', 'at sm', 'start');
+    o += T(200, 36, '水は Ψ の高い土から、低い根へ入る', 'at');
+  }
+  if (s === 1) {
+    o += T(200, 30, '内皮のカスパリー線で、必ず細胞膜を通らされる', 'at') + T(200, 52, '根の内皮（拡大）', 'at sm');
+    const y0 = 86, w = 64, st = 70;
+    for (let i = 0; i < 4; i++) o += Rr(56 + i * st, y0, w, 58, 'cell', 3);
+    for (let i = 1; i < 4; i++) o += L(56 + i * st - 3, y0, 56 + i * st - 3, y0 + 58, 'psd');
+    o += T(200, 206, 'カスパリー線（ろう質の帯）', 'at sm') + A(200, 192, 196, y0 + 64);
+    o += Cc(lerp(20, 128, t), y0 + 29, 6, 'elec');
+    o += T(14, y0 - 14, 'すき間を通ってきた水も　→', 'at sm', 'start');
+    o += T(200, 232, 'ここで必ず細胞膜を通るので、何を通すかを選べる', 'at sm');
+  }
+  if (s === 2) {
+    for (let i = 0; i < 4; i++) {
+      const y = 206 - ((t + i * 0.25) % 1) * 120;
+      o += Cc(200, y, 5, 'elec');
+    }
+    o += A(236, 200, 236, 110) + T(244, 154, '張力で引かれる', 'at sm', 'start');
+    o += T(104, 140, '水分子どうしの', 'at sm', 'start') + T(104, 156, '水素結合（凝集力）で', 'at sm', 'start') + T(104, 172, '水柱が切れない', 'at sm', 'start');
+    o += T(200, 36, '道管を水柱のまま上がる', 'at');
+  }
+  if (s === 3) {
+    o += Cc(252, 104, 7, 'phago') + Cc(268, 104, 7, 'phago');
+    for (let i = 0; i < 3; i++) o += op(1 - t * 0.3, Cc(260 + (i - 1) * 14, lerp(100, 56, (t + i * 0.3) % 1), 4, 'elec'));
+    o += T(200, 36, '葉で蒸発し、気孔から大気へ出る', 'at');
+    o += T(316, 112, '気孔', 'at sm', 'start');
+    o += T(60, 130, '葉　Ψ = −1.5 MPa', 'at sm', 'start') + T(60, 150, '大気　Ψ < −100 MPa', 'at sm', 'start');
+  }
+  if (s === 4) {
+    o += T(200, 30, '乾くとアブシシン酸がはたらき、気孔が閉じる', 'at') + T(200, 52, '気孔（拡大）', 'at sm');
+    const gap = lerp(18, 2, t), cy = 126;
+    o += P(`M148 ${f1(cy)}C170 ${f1(cy - 34)} 230 ${f1(cy - 34)} 252 ${f1(cy)}C230 ${f1(cy - gap)} 170 ${f1(cy - gap)} 148 ${f1(cy)}Z`, 'phago');
+    o += P(`M148 ${f1(cy)}C170 ${f1(cy + 34)} 230 ${f1(cy + 34)} 252 ${f1(cy)}C230 ${f1(cy + gap)} 170 ${f1(cy + gap)} 148 ${f1(cy)}Z`, 'phago');
+    o += T(200, cy + 56, '孔辺細胞', 'at sm');
+    o += ion(lerp(186, 112, t), lerp(cy - 14, cy - 46, t), 'k') + ion(lerp(214, 288, t), lerp(cy + 14, cy + 46, t), 'k');
+    o += Cc(60, 70, 8, 'nt') + T(74, 74, 'アブシシン酸', 'at sm', 'start');
+    o += T(200, 204, 'K⁺ が出る → 水が抜ける → 膨圧が下がる → 閉じる', 'at sm');
+    o += T(200, 228, '水は守れるが、CO₂ も入らなくなる', 'at sm');
+  }
+  return o;
+}
+
 export const ANIMS = {
   replication: { n: 6, draw: replication }, transcription: { n: 4, draw: transcription }, splicing: { n: 5, draw: splicing },
   translation: { n: 6, draw: translation }, folding: { n: 4, draw: folding }, mitosis: { n: 7, draw: mitosis }, meiosis: { n: 7, draw: meiosis },
   apoptosis: { n: 5, draw: apoptosis }, endoexo: { n: 6, draw: endoexo }, enzyme: { n: 4, draw: enzyme }, atpsynthase: { n: 4, draw: atpsynthase },
   glycolysis: { n: GLY.rx.length, draw: pathway(GLY, false) }, tca: { n: TCA.rx.length, draw: pathway(TCA, true) }, etc: { n: 5, draw: etc },
   resting: { n: 3, draw: resting }, action: { n: 5, draw: action }, synaptic: { n: 6, draw: synaptic },
+  induction: { n: 5, draw: induction }, transpiration: { n: 5, draw: transpiration },
 };
 export function frame(id, s, u) { return DEFS + ANIMS[id].draw(s, u); }
