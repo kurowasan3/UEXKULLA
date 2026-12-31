@@ -375,6 +375,11 @@ finally:
 cov = A.coverage(now, problems, figs, checks)
 ok(cov['D']['problems_with_check'] == 1 and cov['D']['subitems_checked'] == 2 and cov['D']['formula_review_status'] == {'unreviewed': 2},
    f'検査の範囲：D は 1 問・2 小問、式は人の確認前（{cov["D"]}）')
-ok(cov['C']['checkable_rate'] == f"{cov['C']['checkable']}/{cov['C']['figure_problem_pairs']}" and cov['B']['bars'] == 2, '検査の範囲：C の検査できた割合と、B の対象を出す')
+bars_expected = sum(1 for f in figs.values() if f.get('kind') == 'bars')   # 図の数は増えるので、固定値ではなく独立に数えて照合する
+ok(cov['C']['checkable_rate'] == f"{cov['C']['checkable']}/{cov['C']['figure_problem_pairs']}"
+   and cov['B']['bars'] == bars_expected and bars_expected > 0
+   and cov['B']['bars_with_error_bars'] <= cov['B']['bars']
+   and cov['B']['bars_with_stat'] <= cov['B']['bars'],
+   f"検査の範囲：C の検査できた割合と、B の対象を出す（棒グラフ {cov['B']['bars']} 枚・誤差棒 {cov['B']['bars_with_error_bars']}・統計量 {cov['B']['bars_with_stat']}）")
 print(f'audit_bio_test: {passed} 件 OK' + (f'、{failed} 件失敗' if failed else ''))
 sys.exit(1 if failed else 0)
